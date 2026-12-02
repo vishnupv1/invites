@@ -418,7 +418,7 @@ export function LotusInvite({
 
       <section className="ll-sec" style={{ background: "#FBF3EC" }}>
         <img loading="lazy" className="ll-cor tl" src={ART.corner} alt="" />
-        <img loading="lazy" className="ll-cor br" src={ART.corner} alt="" />
+        <img loading="lazy" className="ll-cor is-br" src={ART.corner} alt="" />
         <span className="ll-k">The celebrations</span>
         <h2>Three days of joy</h2>
         <p className="ll-lead" style={{ position: "relative", zIndex: 2 }}>{fields.message}</p>
