@@ -258,7 +258,7 @@ export function LotusEngageInvite({
   lang?: EngageLang;
   onLang?: (lang: EngageLang) => void;
 }) {
-  useFonts("Mrs Saint Delafield", "Pinyon Script", "Great Vibes", "Allura", "Cinzel", "Cormorant Garamond", "Noto Sans Malayalam");
+  useFonts("Mrs Saint Delafield", "Pinyon Script", "Allura", "Cinzel", "Cormorant Garamond", "Noto Sans Malayalam");
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
