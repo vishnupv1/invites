@@ -131,7 +131,7 @@ export function LotusEngageInvite({
   onReply?: (reply: Reply) => void | Promise<void>;
   quiet?: boolean;
 }) {
-  useFonts("Pinyon Script", "Cinzel", "Cormorant Garamond");
+  useFonts("Mrs Saint Delafield", "Pinyon Script", "Cinzel", "Cormorant Garamond");
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);

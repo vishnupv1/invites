@@ -46,7 +46,15 @@
   text-align: center;
   gap: 6px;
 }
-.le-intro .le-names { font-family: "Pinyon Script", cursive; font-size: 44px; line-height: 1.05; color: var(--ink); }
+.le-intro .le-names {
+  font-family: "Mrs Saint Delafield", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 58px;
+  line-height: 1.05;
+  color: var(--ink);
+  padding: 0.08em 16px 0;
+}
 .le-intro .le-sub { font-family: Cinzel, serif; font-weight: 600; font-size: 11px; letter-spacing: 0.3em; color: var(--ink); }
 .le-intro .le-stamp { font-weight: 500; letter-spacing: 0.24em; }
 .le-tap {
@@ -187,8 +195,16 @@
 .le-std.is-in .le-txt > :nth-child(4) { animation-delay: 1.6s; }
 .le-std.is-in .le-txt > :nth-child(5) { animation-delay: 1.9s; }
 .le-big { font-family: "Pinyon Script", cursive; font-size: 64px; color: var(--ink); line-height: 1.05; padding: 0.08em 0.2em 0; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
-.le-std .le-couple { font-family: "Pinyon Script", cursive; font-size: 40px; color: var(--ink); line-height: 1.1; }
-.le-std .le-couple i { font-style: normal; font-size: 0.55em; margin: 0 0.2em; color: var(--lotus); }
+.le-std .le-couple {
+  font-family: "Mrs Saint Delafield", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 52px;
+  color: var(--ink);
+  line-height: 1.05;
+  padding: 0.06em 8px 0;
+}
+.le-std .le-couple i { font-style: normal; font-size: 0.85em; margin: 0 0.04em; color: inherit; }
 .le-dates { display: flex; align-items: center; gap: 14px; font-family: Cinzel, serif; font-weight: 600; font-size: 15px; color: var(--ink); }
 .le-dates span { letter-spacing: 0.2em; }
 .le-dates b { font-weight: 600; padding: 2px 14px; border-left: 1px solid rgba(107, 63, 74, 0.4); border-right: 1px solid rgba(107, 63, 74, 0.4); }
@@ -290,7 +306,7 @@
 .le-venue-photo { height: 190px; background: url("/lotus-engage/garden.webp") center 60% / cover no-repeat; }
 .le-venue-copy { padding: 20px 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .le-venue-copy b { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 40px; line-height: 1.1; }
-.le-btn {
+.le button.le-btn {
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -305,7 +321,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
 }
-.le-btn.line { background: transparent; border: 1.5px solid currentColor; color: var(--ink); }
+.le button.le-btn.line { background: transparent; border: 1.5px solid currentColor; color: var(--ink); }
 .le-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .le-form {
   width: 100%;
@@ -389,6 +405,11 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.le-foot .le-script {
+  font-family: "Mrs Saint Delafield", cursive;
+  font-style: normal;
+  font-weight: 400;
+}
 .le-made { color: var(--soft); opacity: 0.75; font-size: 9.5px; text-decoration: none; }
 .le:not(.is-open) .le-std,
 .le:not(.is-open) .le-sec,
@@ -397,7 +418,7 @@
 @container lotus-engage (min-width: 900px) {
   .le-board { --hin: 620px; }
   .le-intro { top: 120px; }
-  .le-intro .le-names { font-size: 64px; }
+  .le-intro .le-names { font-size: 84px; }
   .le-tap { top: 290px; }
   .le-ph { left: 656px; top: 447px; width: 128px; --ej: -190px; --zy: -74px; --zs: 3.6; }
   .le-mono span { font-size: 28px; }
@@ -427,7 +448,7 @@
   .le-fall.extra { display: block; }
   .le-txt { top: 225px; }
   .le-big { font-size: 104px; }
-  .le-std .le-couple { font-size: 58px; }
+  .le-std .le-couple { font-size: 72px; }
   .le-dates { font-size: 22px; }
   .le-sec { padding: 100px 120px; gap: 16px; }
   .le h2 { font-size: 62px; }
