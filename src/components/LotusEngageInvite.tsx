@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { assetUrl } from "../api";
-import { packOf } from "../data/custom";
+import { eventName, packOf } from "../data/custom";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
@@ -98,6 +98,15 @@ function rsvpFor(date: string, rsvpBy: string) {
   return isoOf(addDays(deadline, delta));
 }
 
+function clockTime(value: string) {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
+  if (!match) return value.trim();
+  const hours = Number(match[1]);
+  const suffix = hours >= 12 ? "PM" : "AM";
+  const hour = hours % 12 || 12;
+  return `${hour}:${match[2]} ${suffix}`;
+}
+
 function cityOf(address: string) {
   const bits = address.split(",").map((part) => part.trim()).filter(Boolean);
   if (bits.length > 1) return bits[bits.length - 2];
@@ -113,7 +122,15 @@ function Frame({ src, alt, mark, lazy = false }: { src?: string; alt?: string; m
       ) : (
         <div className="le-mono">
           <img src={ART.wreath} alt="" loading={loading} />
-          <span>{mark}</span>
+          <span>
+            {mark?.includes("&") ? (
+              <>
+                {mark.split("&")[0]}
+                <i>&amp;</i>
+                {mark.split("&")[1]}
+              </>
+            ) : mark}
+          </span>
         </div>
       )}
       <img className="le-fr" src={ART.frame} alt="" loading={loading} />
@@ -156,30 +173,25 @@ export function LotusEngageInvite({
   const when = whenOf(fields.date);
   const wedding = new Date(`${fields.date}T12:00:00`);
   const weddingOk = !Number.isNaN(wedding.getTime());
-  const source = pack.programme?.length
-    ? pack.programme
-    : [
-        { kick: "18 APR", title: "The Engagement", time: "5:00 PM onwards", text: "The Lotus Courtyard" },
-      ];
   const year = weddingOk ? wedding.getFullYear() : 2027;
-  const parsed = source.map((item) => ({
-    n: item.title,
-    t: item.time,
-    v: item.text,
-    at: parseKick(item.kick || "", year),
-  }));
-  const anchor = parsed.find((item) => /wedding/i.test(item.n) && item.at) ?? parsed.find((item) => item.at);
-  const delta = weddingOk && anchor?.at ? Math.round((wedding.getTime() - anchor.at.getTime()) / 86400000) : 0;
-  const shown = parsed.map((item) => {
-    const at = item.at ? addDays(item.at, delta) : weddingOk ? wedding : null;
+  const main = {
+    d: when.d,
+    m: when.mon,
+    n: eventName(fields.lines, "ceremonyName", "The Engagement"),
+    t: fields.time ? clockTime(fields.time) : "",
+    v: fields.venue || "",
+  };
+  const extras = (pack.programme ?? []).slice(1).filter((item) => item.title.trim()).map((item) => {
+    const at = parseKick(item.kick || "", year);
     return {
-      d: at ? String(at.getDate()).padStart(2, "0") : when.d,
-      m: at ? MONTHS[at.getMonth()] : when.mon,
-      n: item.n,
-      t: item.t,
-      v: item.v,
+      d: at ? String(at.getDate()).padStart(2, "0") : "",
+      m: at ? MONTHS[at.getMonth()] : "",
+      n: item.title.trim(),
+      t: item.time,
+      v: item.text,
     };
   });
+  const shown = [main, ...extras].filter((item) => item.n.trim());
   const replyBy = rsvpFor(fields.date, fields.rsvpBy);
   const sameMonth = shown.length > 0 && shown.every((item) => item.m === shown[0].m);
   const dayNums = shown.map((item) => Number.parseInt(item.d, 10)).filter((day) => !Number.isNaN(day));
@@ -193,7 +205,9 @@ export function LotusEngageInvite({
   const first = couple[0] || "Aarohi";
   const second = couple[1] || "Vihaan";
   const mark = `${first.charAt(0)}&${second.charAt(0)}`;
-  const shots = [0, 1, 2].map((index) => (fields.photos[index] ? assetUrl(fields.photos[index]) : PHOTOS[index]));
+  const photoAt = (index: number) => (fields.photos[index] ? assetUrl(fields.photos[index]) : PHOTOS[index % PHOTOS.length]);
+  const opening = [0, 1, 2].map(photoAt);
+  const later = [3, 4, 5].map(photoAt);
   const place = [fields.venue, cityOf(fields.address)].filter(Boolean).join(" · ").toUpperCase();
   const left = Math.max(0, new Date(`${fields.date}T${fields.time || "18:00"}:00+05:30`).getTime() - now);
   const countdown = {
@@ -351,7 +365,7 @@ export function LotusEngageInvite({
             </div>
             <img className="le-room le-room-m" src={ART.room} alt="" />
             <img className="le-room le-room-d" src={ART.roomD} alt="" />
-            {shots.map((src, index) => (
+            {opening.map((src, index) => (
               <div key={index} className={`le-drop le-drop-${index + 1}`}>
                 <Frame src={src} alt={`${first} and ${second}`} />
               </div>
@@ -437,7 +451,7 @@ export function LotusEngageInvite({
         <span className="le-k">Little moments</span>
         <h2>Us, so far</h2>
         <div className="le-fan">
-          {shots.map((src) => <Frame key={src} src={src} alt={`${first} and ${second}`} lazy />)}
+          {later.map((src, index) => <Frame key={index} src={src} alt={`${first} and ${second}`} lazy />)}
         </div>
       </section>
 

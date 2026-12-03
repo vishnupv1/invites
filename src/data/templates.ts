@@ -451,7 +451,7 @@ export const TEMPLATES: Template[] = [
     events: ["engagement"],
     tagline: "Engagement",
     description: "A courtyard engagement. Guests tap the camera, the window opens, and the evening by the lake follows.",
-    asks: { photos: 3, audio: false, location: true },
+    asks: { photos: 6, audio: false, location: true },
     meta: META.lotusengage,
     samples: {
       engagement: sample("engagement", {
