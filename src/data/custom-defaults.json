@@ -588,6 +588,11 @@
       { "kick": "30 NOV", "title": "Reception", "time": "8:00 PM onwards", "text": "The Palace Lawns", "note": "" }
     ]
   },
+  "lotusengage": {
+    "programme": [
+      { "kick": "18 APR", "title": "The Engagement", "time": "5:00 PM onwards", "text": "The Lotus Courtyard", "note": "" }
+    ]
+  },
   "goa": {
     "people": [
       { "name": "Mrs. Kavita & Mr. Sunil Mehta", "role": "D/o" },

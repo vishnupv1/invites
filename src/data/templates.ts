@@ -8,6 +8,7 @@ const META = catalogMeta as Record<string, TemplateMeta>;
 
 /** When each design was first added. Newer dates sort first in every catalog. */
 const TEMPLATE_CREATED: Record<string, string> = {
+  lotusengage: "2026-12-03T23:00:00+05:30",
   deepam: "2026-11-23T11:53:00+05:30",
   peony: "2026-11-22T22:16:00+05:30",
   sage: "2026-11-21T23:31:00+05:30",
@@ -438,6 +439,34 @@ export const TEMPLATES: Template[] = [
         dress: "",
         rsvpBy: "2027-09-30",
         lines: linesFor("lotus"),
+      }),
+    },
+  },
+  {
+    id: "lotusengage",
+    name: "Lotus Engagement",
+    style: "lotusengage",
+    price: 199,
+    free: false,
+    events: ["engagement"],
+    tagline: "Engagement",
+    description: "A courtyard engagement. Guests tap the camera, the window opens, and the evening by the lake follows.",
+    asks: { photos: 3, audio: false, location: true },
+    meta: META.lotusengage,
+    samples: {
+      engagement: sample("engagement", {
+        hosts: "Together with their families",
+        names: "Aarohi & Vihaan",
+        title: "A little moment for you",
+        detail: "",
+        date: "2027-04-18",
+        time: "17:00",
+        venue: "The Lotus Courtyard",
+        address: "Lake Pichola, Udaipur, Rajasthan",
+        message: "Join us as we celebrate our engagement by the lake.",
+        dress: "",
+        rsvpBy: "2027-03-18",
+        lines: linesFor("lotusengage"),
       }),
     },
   },

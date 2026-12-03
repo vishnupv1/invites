@@ -24,6 +24,7 @@ import { BloomInvite } from "../components/BloomInvite";
 import { LaceInvite } from "../components/LaceInvite";
 import { GoaInvite } from "../components/GoaInvite";
 import { LotusInvite } from "../components/LotusInvite";
+import { LotusEngageInvite } from "../components/LotusEngageInvite";
 import { RoseInvite } from "../components/RoseInvite";
 import { FirstDanceInvite, firstDanceThemeOf } from "../components/FirstDanceInvite";
 import { SatinBowInvite } from "../components/SatinBowInvite";
@@ -1736,6 +1737,8 @@ export function Editor({
                     <GoaInvite fields={previewFields} />
                   ) : template.style === "lotus" ? (
                     <LotusInvite fields={previewFields} />
+                  ) : template.style === "lotusengage" ? (
+                    <LotusEngageInvite fields={previewFields} />
                   ) : template.style === "rose" ? (
                     <RoseInvite fields={previewFields} />
                   ) : template.style === "firstdance" ? (

@@ -1317,6 +1317,26 @@
       { "id": "rsvp", "label": "Kindly reply", "configurable": true, "fields": ["rsvpBy"] }
     ]
   },
+  "lotusengage": {
+    "names": "couple",
+    "ceremony": "The engagement",
+    "themes": [{ "id": "lotusengage", "name": "Lotus blush" }],
+    "defaultTheme": "lotusengage",
+    "shots": [{ "label": "Our photo" }, { "label": "Our photo" }, { "label": "Our photo" }],
+    "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
+    "components": [
+      { "id": "opening", "label": "The camera", "configurable": false, "fields": [] },
+      { "id": "hosts", "label": "Blessing", "configurable": true, "fields": ["hosts"] },
+      { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
+      { "id": "message", "label": "Welcome", "configurable": true, "fields": ["message"] },
+      { "id": "when", "label": "Engagement day", "configurable": true, "fields": ["date", "time"] },
+      { "id": "ceremony", "label": "The Lotus Courtyard", "configurable": true, "fields": ["venue", "address", "lat", "lng"] },
+      { "id": "gallery", "label": "Photographs", "configurable": true, "fields": ["photos"] },
+      { "id": "countdown", "label": "Countdown", "configurable": false, "fields": [] },
+      { "id": "programme", "label": "The celebration", "configurable": true, "fields": ["lines"] },
+      { "id": "rsvp", "label": "Kindly reply", "configurable": true, "fields": ["rsvpBy"] }
+    ]
+  },
   "goa": {
     "names": "couple",
     "ceremony": "The wedding",

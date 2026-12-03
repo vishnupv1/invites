@@ -20,6 +20,7 @@ import { BloomInvite } from "./BloomInvite";
 import { LaceInvite } from "./LaceInvite";
 import { GoaInvite } from "./GoaInvite";
 import { LotusInvite } from "./LotusInvite";
+import { LotusEngageInvite } from "./LotusEngageInvite";
 import { RoseInvite } from "./RoseInvite";
 import { FirstDanceInvite } from "./FirstDanceInvite";
 import { SatinBowInvite } from "./SatinBowInvite";
@@ -264,6 +265,8 @@ export function InviteView({ template, fields, live = false, demo = false }: { t
       return <GoaInvite fields={fields} quiet={!live} />;
     case "lotus":
       return <LotusInvite fields={fields} quiet={!live} />;
+    case "lotusengage":
+      return <LotusEngageInvite fields={fields} quiet={!live} />;
     case "rose":
       return <RoseInvite fields={fields} quiet={!live} />;
     case "firstdance":

@@ -28,6 +28,7 @@ import { BloomInvite } from "./BloomInvite";
 import { LaceInvite } from "./LaceInvite";
 import { GoaInvite } from "./GoaInvite";
 import { LotusInvite } from "./LotusInvite";
+import { LotusEngageInvite } from "./LotusEngageInvite";
 import { RoseInvite } from "./RoseInvite";
 import { FirstDanceInvite, firstDanceThemeOf } from "./FirstDanceInvite";
 import { SatinBowInvite } from "./SatinBowInvite";
@@ -433,6 +434,9 @@ export function InviteSite({
   }
   if (template.style === "lotus") {
     return <LotusInvite fields={fields} onReply={onReply} />;
+  }
+  if (template.style === "lotusengage") {
+    return <LotusEngageInvite fields={fields} onReply={onReply} />;
   }
   if (template.style === "rose") {
     return <RoseInvite fields={fields} onReply={onReply} />;

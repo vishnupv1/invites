@@ -35,6 +35,7 @@ import { BloomInvite } from "../components/BloomInvite";
 import { LaceInvite } from "../components/LaceInvite";
 import { GoaInvite } from "../components/GoaInvite";
 import { LotusInvite } from "../components/LotusInvite";
+import { LotusEngageInvite } from "../components/LotusEngageInvite";
 import { RoseInvite } from "../components/RoseInvite";
 import { FirstDanceInvite, firstDanceThemeOf } from "../components/FirstDanceInvite";
 import { SatinBowInvite } from "../components/SatinBowInvite";
@@ -137,6 +138,8 @@ function GuestPreview({ template, fields, swatch, lang }: { template: Template; 
       return <GoaInvite fields={fields} />;
     case "lotus":
       return <LotusInvite fields={fields} />;
+    case "lotusengage":
+      return <LotusEngageInvite fields={fields} />;
     case "rose":
       return <RoseInvite fields={fields} />;
     case "firstdance":

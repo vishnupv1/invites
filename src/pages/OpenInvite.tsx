@@ -23,6 +23,7 @@ import { BloomInvite } from "../components/BloomInvite";
 import { LaceInvite } from "../components/LaceInvite";
 import { GoaInvite } from "../components/GoaInvite";
 import { LotusInvite } from "../components/LotusInvite";
+import { LotusEngageInvite } from "../components/LotusEngageInvite";
 import { RoseInvite } from "../components/RoseInvite";
 import { FirstDanceInvite } from "../components/FirstDanceInvite";
 import { SatinBowInvite } from "../components/SatinBowInvite";
@@ -87,6 +88,7 @@ export function OpenInvite() {
       {template.style === "lace" ? <LaceInvite fields={fields} /> : null}
       {template.style === "goa" ? <GoaInvite fields={fields} /> : null}
       {template.style === "lotus" ? <LotusInvite fields={fields} /> : null}
+      {template.style === "lotusengage" ? <LotusEngageInvite fields={fields} /> : null}
       {template.style === "rose" ? <RoseInvite fields={fields} /> : null}
       {template.style === "firstdance" ? <FirstDanceInvite fields={fields} /> : null}
       {template.style === "satinbow" ? <SatinBowInvite fields={fields} /> : null}

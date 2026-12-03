@@ -129,6 +129,7 @@ export type TemplateStyle =
   | "lace"
   | "goa"
   | "lotus"
+  | "lotusengage"
   | "rose"
   | "firstdance"
   | "satinbow"

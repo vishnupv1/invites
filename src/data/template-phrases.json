@@ -7,6 +7,14 @@
     ],
     "hook": "with a courtyard window that opens onto the days by the lake"
   },
+  "lotusengage": {
+    "style": "Courtyard",
+    "occasion": "Engagement",
+    "languages": [
+      "English"
+    ],
+    "hook": "with a courtyard window that opens onto an engagement by the lake"
+  },
   "goa": {
     "style": "Garden Gate",
     "occasion": "Wedding",
