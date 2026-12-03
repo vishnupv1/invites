@@ -154,9 +154,9 @@ export function BrowsePage({ backHref = "/" }: { backHref?: string }) {
             </Link>
           ))}
           {ready && visible.length === 0 ? <p className="ir-browse-empty">No templates in this filter.</p> : null}
+          <SiteFooter />
         </div>
         </div>
-        <SiteFooter />
       </div>
     </IrApp>
   );

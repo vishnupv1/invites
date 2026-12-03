@@ -1,6 +1,6 @@
 .ir-browse-mobilebar {
   position: sticky;
-  top: 72px;
+  top: 64px;
   z-index: 8;
   background: var(--paper);
 }
@@ -22,6 +22,7 @@
   overflow-x: auto;
   padding: 0 20px;
   border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
 }
 
 .ir-browse-tabs button {
@@ -76,12 +77,15 @@
   padding: 16px 20px 0;
 }
 
-.ir-browse-side h1 {
+.ir-app .ir-browse-side h1 {
   margin: 0 0 8px;
+  font-family: var(--ir-sans);
   font-size: 34px;
-  font-weight: 500;
-  font-style: italic;
+  font-weight: 800;
+  font-style: normal;
   line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--emerald-dark);
 }
 
 .ir-browse-side-rest { display: none; }
@@ -92,7 +96,32 @@
   gap: 22px 14px;
   align-items: start;
   min-width: 0;
-  padding: 18px 20px 40px;
+  padding: 18px 16px 40px;
+}
+
+.ir-browse-grid > footer {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+}
+
+.ir-browse .ir-home-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0 28px;
+}
+
+.ir-browse .ir-home-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.ir-browse .ir-home-foot a {
+  color: var(--soft);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
 }
 
 .ir-browse-card {
@@ -110,9 +139,9 @@
   display: block;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 16px;
-  background: var(--paper-2);
-  box-shadow: 0 10px 24px rgba(44, 27, 34, 0.08);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 14px 32px rgba(12, 78, 58, 0.08);
 }
 
 .ir-browse-shot img {
@@ -141,13 +170,15 @@
   justify-content: space-between;
   gap: 8px;
   font-family: var(--ir-display);
-  font-weight: 500;
-  font-style: italic;
+  font-weight: 800;
+  font-style: normal;
   font-size: 16px;
+  color: var(--emerald-dark);
 }
 
 .ir-browse-name span {
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .ir-browse-name b {
@@ -156,7 +187,7 @@
   padding: 3px 8px;
   border-radius: 999px;
   background: var(--marigold-light);
-  color: var(--ink);
+  color: var(--emerald-dark);
   font-size: 12px;
   line-height: 1.3;
   white-space: nowrap;
@@ -205,7 +236,7 @@
 
   .ir-browse-body {
     display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
     flex: 1;
     min-height: 0;
     overflow: hidden;
@@ -230,8 +261,8 @@
   .ir-browse-side h1 {
     margin: 0;
     max-width: 100%;
-    font-size: 48px;
-    line-height: 0.96;
+    font-size: clamp(32px, 3vw, 44px);
+    line-height: 1.05;
     overflow-wrap: break-word;
   }
 
@@ -265,11 +296,27 @@
   }
 
   .ir-browse-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
     min-height: 0;
     overflow: auto;
-    padding: 32px 40px 56px 28px;
+    padding: 28px 28px 40px 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ir-browse-body {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  }
+
+  .ir-browse-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .ir-browse-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

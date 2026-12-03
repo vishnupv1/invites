@@ -1,10 +1,10 @@
 .ir-hero {
   background:
-    radial-gradient(ellipse 55% 42% at 50% 62%, rgba(198, 161, 90, 0.16), transparent 70%),
+    radial-gradient(ellipse 48% 36% at 50% 42%, rgba(212, 162, 74, 0.16), transparent 70%),
     var(--paper);
   color: var(--ink);
   padding-bottom: 36px;
-  text-align: left;
+  text-align: center;
 }
 
 .ir-hero-kicker {
@@ -14,40 +14,81 @@
 .ir-hero-main {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
   gap: 0;
-  width: min(1120px, 100%);
+  width: min(760px, 100%);
   margin: 0 auto;
-  padding: 22px 22px 0;
+  padding: 36px 22px 0;
+}
+
+.ir-hero-copy {
+  width: 100%;
 }
 
 .ir-hero h1 {
   margin: 12px 0 0;
-  font-size: clamp(38px, 12vw, 46px);
-  font-weight: 500;
+  font-size: clamp(34px, 10vw, 52px);
+  font-weight: 800;
   font-style: normal;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--emerald-dark);
+  overflow-wrap: break-word;
 }
 
 .ir-hero h1 span {
   display: block;
 }
 
+.ir-hero h1 .ir-em {
+  display: inline-block;
+  background-image: linear-gradient(var(--marigold), var(--marigold));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.16em;
+}
+
 .ir-hero-sub {
-  max-width: 34ch;
-  margin: 16px 0 0;
+  max-width: 38ch;
+  margin: 16px auto 0;
   color: var(--soft);
   font-size: 16px;
   line-height: 1.5;
+}
+
+.ir-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ir-hero-actions .ir-btn {
+  width: auto;
+  min-width: 0;
+}
+
+@media (max-width: 520px) {
+  .ir-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(280px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ir-hero-actions .ir-btn {
+    width: 100%;
+  }
 }
 
 .ir-hero-stage {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: 28px;
+  width: 100%;
+  margin-top: 8px;
   padding: 12px 0 18px;
 }
 
@@ -59,20 +100,20 @@
   width: min(220px, 62%);
   height: 36px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(84, 31, 41, 0.2), transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(22, 24, 26, 0.22), transparent 72%);
   pointer-events: none;
 }
 
 .ir-hero-phone {
   position: relative;
   z-index: 1;
-  width: min(250px, 70%);
+  width: min(280px, 78%, calc(68svh * 390 / 844));
   min-width: 0;
 }
 
 .ir-hero-phone .ir-phone {
   width: 100%;
-  box-shadow: 0 28px 50px rgba(84, 31, 41, 0.16);
+  box-shadow: 0 28px 50px rgba(22, 24, 26, 0.2);
 }
 
 .ir-hero-phone .ir-preview,
@@ -128,8 +169,8 @@
   height: 46px;
   border: 0;
   border-radius: 50%;
-  background: var(--marigold);
-  color: var(--emerald);
+  background: var(--emerald);
+  color: #fff;
   cursor: pointer;
 }
 
@@ -187,32 +228,51 @@
 
 .ir-sec-head {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin-bottom: 8px;
+  text-align: center;
 }
 
 .ir-sec-head .ir-overline {
   color: var(--emerald);
 }
 
+.ir-home-sec h1,
+.ir-home-sec h2 {
+  overflow-wrap: break-word;
+}
+
 .ir-home-sec h2 {
   margin: 4px 0 0;
-  font-size: 36px;
-  font-weight: 500;
+  font-size: clamp(28px, 4.4vw, 44px);
+  font-weight: 800;
   font-style: normal;
-  text-align: left;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  text-align: center;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--emerald-dark);
+}
+
+.ir-home-sec h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: var(--marigold);
 }
 
 .ir-sec-lead {
   max-width: 38rem;
-  margin: 8px 0 22px;
+  margin: 8px auto 22px;
   color: var(--soft);
   font-size: 16px;
   line-height: 1.5;
+  text-align: center;
 }
 
 .ir-sec-link {
@@ -258,23 +318,26 @@
   display: block;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 16px;
-  background: var(--paper-2);
-  box-shadow: 0 10px 24px rgba(44, 27, 34, 0.08);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 14px 32px rgba(12, 78, 58, 0.08);
 }
 
 .ir-home-card-name {
   font-family: var(--ir-display);
-  font-weight: 500;
+  font-weight: 800;
   font-style: normal;
-  font-size: 18px;
-  line-height: 1.1;
+  font-size: 16px;
+  line-height: 1.15;
+  color: var(--emerald-dark);
+  overflow-wrap: break-word;
 }
 
 .ir-home-card-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   color: var(--soft);
   font-size: 13px;
@@ -286,7 +349,7 @@
   padding: 3px 8px;
   border-radius: 999px;
   background: var(--marigold-light);
-  color: var(--ink);
+  color: var(--emerald-dark);
   font-size: 12px;
   line-height: 1.3;
   white-space: nowrap;
@@ -295,40 +358,52 @@
 .ir-steps {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 0;
+  gap: 14px;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
   border: 0;
 }
 
 .ir-steps li {
+  position: relative;
   display: block;
-  padding: 20px 0 6px;
+  padding: 22px 22px 20px;
   border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 12px 30px rgba(12, 78, 58, 0.06);
 }
 
 .ir-steps span {
+  position: absolute;
+  top: 14px;
+  right: 20px;
   display: block;
   width: auto;
   height: auto;
-  margin: 0 0 6px;
+  margin: 0;
   border-radius: 0;
   background: none;
-  color: var(--emerald);
+  color: rgba(21, 122, 92, 0.22);
   font-family: var(--ir-display);
-  font-size: 28px;
-  font-weight: 500;
+  font-size: 40px;
+  font-weight: 800;
   line-height: 1;
+}
+
+.ir-steps li > div {
+  min-width: 0;
+  padding-right: 46px;
 }
 
 .ir-steps h3 {
   margin: 2px 0 4px;
-  font-size: 22px;
-  font-weight: 500;
+  font-family: var(--ir-sans);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 800;
+  color: var(--emerald-dark);
+  overflow-wrap: break-word;
 }
 
 .ir-steps p,
@@ -342,15 +417,15 @@
 
 .ir-priceband {
   display: block;
-  width: 100%;
-  margin: 48px 0 12px;
-  padding: 56px 22px;
+  width: min(1120px, calc(100% - 32px));
+  margin: 56px auto 12px;
+  padding: 36px 22px;
   border: 0;
-  border-radius: 0;
+  border-radius: 28px;
   box-shadow: none;
-  background: var(--emerald-dark);
-  color: var(--card);
-  text-align: left;
+  background: var(--paper-2);
+  color: var(--ink);
+  text-align: center;
 }
 
 .ir-priceband-inner {
@@ -365,41 +440,45 @@
 }
 
 .ir-priceband .ir-overline {
-  color: var(--marigold);
+  color: var(--emerald);
 }
 
 .ir-priceband h2 {
   margin: 8px 0;
-  font-size: 56px;
+  font-size: clamp(34px, 8vw, 64px);
   font-style: normal;
-  letter-spacing: -0.02em;
-  color: var(--card);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--emerald-dark);
+  overflow-wrap: break-word;
 }
 
 .ir-priceband h2::after { display: none; }
 
 .ir-priceband p {
   max-width: 36rem;
-  color: rgba(255, 250, 244, 0.78);
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--soft);
   margin-bottom: 18px;
 }
 
 .ir-points,
 .ir-topics {
   display: grid;
-  gap: 0;
-  margin: 12px 0 0;
+  gap: 12px;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .ir-points li,
 .ir-topics li {
-  padding: 16px 0;
+  padding: 18px 18px 16px;
   border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 10px 24px rgba(12, 78, 58, 0.05);
   color: var(--ink);
   font-size: 16px;
   line-height: 1.45;
@@ -408,10 +487,10 @@
 .ir-topics a {
   display: inline-block;
   margin-bottom: 4px;
-  color: var(--ink);
+  color: var(--emerald-dark);
   font-family: var(--ir-display);
-  font-size: 26px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 800;
   line-height: 1.1;
   text-decoration: none;
 }
@@ -443,9 +522,19 @@
   text-decoration: none;
 }
 
+.ir-faqs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
 .ir-faqs details {
-  border-top: 1px solid var(--line);
-  padding: 12px 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  padding: 4px 18px;
+  box-shadow: 0 8px 20px rgba(12, 78, 58, 0.04);
 }
 
 .ir-faqs summary {
@@ -453,9 +542,12 @@
   display: flex;
   align-items: center;
   font-family: var(--ir-display);
-  font-size: 22px;
-  font-weight: 500;
+  font-size: clamp(16px, 2.4vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--emerald-dark);
   cursor: pointer;
+  overflow-wrap: break-word;
 }
 
 .ir-faqs p {
@@ -510,32 +602,29 @@
   .ir-home-card-meta span { display: none; }
 }
 
+@media (min-width: 700px) and (max-width: 1099px) {
+  .ir-home-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 900px) {
   .ir-hero {
     padding-bottom: 28px;
   }
 
   .ir-hero-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
-    column-gap: 48px;
-    row-gap: 0;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    padding: 48px 40px 12px;
+    padding: 64px 40px 12px;
   }
 
-  .ir-hero-copy { grid-column: 1; grid-row: 1; }
-  .ir-namecard {
-    grid-column: 1;
-    grid-row: 2;
-    margin: 32px 0 0;
-  }
+  .ir-hero-copy { max-width: 680px; }
+  .ir-namecard { margin: 28px auto 0; }
   .ir-hero-stage {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    margin-top: 0;
-    padding: 12px 0 24px;
+    margin-top: 12px;
+    padding: 18px 0 24px;
   }
 
   .ir-hero-phone {
@@ -546,7 +635,7 @@
 
   .ir-hero h1 {
     margin: 14px 0 0;
-    font-size: 64px;
+    font-size: clamp(46px, 6vw, 64px);
   }
 
   .ir-hero-sub { font-size: 18px; }
@@ -557,33 +646,20 @@
     padding-right: 40px;
   }
 
-  .ir-home-sec h2 { font-size: 48px; }
+  .ir-home-sec h2 { font-size: clamp(36px, 4vw, 48px); }
 
   .ir-points,
   .ir-topics {
     grid-template-columns: 1fr 1fr;
-    gap: 0 40px;
+    gap: 14px;
   }
 
   .ir-points {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 28px;
-    margin-top: 20px;
-  }
-
-  .ir-points li {
-    border-top: 0;
-    padding: 0 8px 0 22px;
-    border-left: 1px solid var(--line);
-  }
-
-  .ir-points li:first-child {
-    padding-left: 0;
-    border-left: 0;
   }
 
   .ir-home-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px 20px;
   }
 
@@ -594,7 +670,7 @@
   .ir-home-card:hover { transform: translateY(-8px); }
 
   .ir-home-card:hover .ir-home-shot {
-    box-shadow: 0 22px 40px rgba(84, 31, 41, 0.16);
+    box-shadow: 0 22px 40px rgba(12, 78, 58, 0.14);
   }
 
   .ir-steps {
@@ -608,15 +684,62 @@
     flex: 1;
   }
 
-  .ir-steps span { margin: 0 0 8px; font-size: 32px; }
+  .ir-steps span { top: 16px; right: 18px; font-size: 36px; }
 
-  .ir-priceband { margin-top: 72px; padding: 72px 40px; }
+  .ir-priceband { margin-top: 72px; padding: 64px 40px; }
 
-  .ir-priceband h2 { font-size: 72px; }
+  .ir-priceband h2 { font-size: clamp(44px, 6vw, 64px); }
 
   .ir-home-sticky { display: none; }
 
   .ir-home-foot { padding-bottom: 48px; }
+}
+
+@media (min-width: 1100px) {
+  .ir-hero-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+    align-items: center;
+    column-gap: 48px;
+    width: min(1120px, 100%);
+    padding: 56px 40px 12px;
+    text-align: left;
+  }
+
+  .ir-hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .ir-hero-sub {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .ir-hero-actions {
+    justify-content: flex-start;
+  }
+
+  .ir-namecard {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 28px 0 0;
+  }
+
+  .ir-hero-stage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+
+  .ir-hero-phone {
+    width: min(300px, 100%);
+  }
+
+  .ir-home-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1440px) {
@@ -626,7 +749,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ir-hero-phone { animation: none; }
+  .ir-hero-phone { animation: ir-float 3.2s ease-in-out infinite alternate; }
 }
 
 @media (prefers-reduced-motion: reduce) {

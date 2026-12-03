@@ -103,7 +103,7 @@ export function Home({ focus }: { focus?: string }) {
     const card = nameCard.current;
     if (!card) return;
     const observer = new IntersectionObserver(([entry]) => {
-      setShowSticky(entry.intersectionRatio === 0);
+      setShowSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0);
     }, { threshold: [0, 0.6, 1] });
     observer.observe(card);
     return () => observer.disconnect();
@@ -211,6 +211,10 @@ export function Home({ focus }: { focus?: string }) {
               <p className="ir-hero-sub">
                 Envelope, seal, and an RSVP for every function. Made in minutes, then shared on WhatsApp.
               </p>
+              <div className="ir-hero-actions">
+                <PrimaryButton href="/browse">Browse templates</PrimaryButton>
+                <PrimaryButton variant="outline" href="/how">See how it works</PrimaryButton>
+              </div>
             </div>
 
             <div className="ir-hero-stage">
@@ -286,7 +290,7 @@ export function Home({ focus }: { focus?: string }) {
             <p className="ir-overline">Pricing</p>
             <h2 className="ir-display">₹199, paid once</h2>
             <p>Every design. Previewing stays free, and guests are never charged.</p>
-            <PrimaryButton variant="marigold" href="/browse">Browse templates</PrimaryButton>
+            <PrimaryButton href="/browse">Browse templates</PrimaryButton>
           </div>
         </section>
 

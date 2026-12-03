@@ -1,22 +1,22 @@
 /* Shell tokens. They live on .ir-app so :root and invitation templates stay as they are. */
 
 .ir-app {
-  --paper: #f6efe6;
-  --paper-2: #eadfce;
-  --card: #fffaf4;
-  --ink: #2c1b22;
-  --soft: #7a655c;
-  --faint: #b3a297;
-  --line: rgba(44, 27, 34, 0.12);
-  --emerald: #7a2e3b;
-  --emerald-dark: #541f29;
-  --marigold: #c6a15a;
-  --marigold-light: #f3e4c4;
+  --paper: #f7f1e6;
+  --paper-2: #eadcc6;
+  --card: #fffdf8;
+  --ink: #1c2823;
+  --soft: #4e5a54;
+  --faint: #8d978f;
+  --line: rgba(12, 78, 58, 0.1);
+  --emerald: #157a5c;
+  --emerald-dark: #0c4e3a;
+  --marigold: #d4a24a;
+  --marigold-light: #f3e6c4;
   --vermilion: #a33b45;
   --success: #1c8a4e;
   --whatsapp: #1faf5a;
   --ir-sans: Outfit, "Segoe UI", sans-serif;
-  --ir-display: "Cormorant Garamond", Palatino, "Times New Roman", serif;
+  --ir-display: Outfit, "Segoe UI", sans-serif;
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--paper);
@@ -29,17 +29,17 @@
 
 .ir-app .ir-display {
   font-family: var(--ir-display);
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.08;
-  color: inherit;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--emerald-dark);
 }
 
 .ir-app .ir-em {
-  font-family: var(--ir-display);
-  font-style: italic;
-  font-weight: 500;
-  color: var(--emerald);
+  font-family: var(--ir-sans);
+  font-style: normal;
+  font-weight: 800;
+  color: inherit;
 }
 
 .ir-app .is-emerald .ir-em,

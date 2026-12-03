@@ -1,4 +1,4 @@
-.acct-wait { min-height: 100vh; background: #f6efe6; display: grid; place-items: center; }
+.acct-wait { min-height: 100vh; background: #f7f1e6; display: grid; place-items: center; }
 
 .ir-app h1,
 .ir-app h2,
@@ -10,16 +10,16 @@
 }
 
 .ir-app .solid {
-  background: #7a2e3b;
+  background: #157a5c;
   color: #fffaf4;
-  border-color: #7a2e3b;
+  border-color: #157a5c;
   border-radius: 999px;
 }
 
 .ir-app .ghost {
   border-radius: 999px;
-  border-color: #7a2e3b;
-  color: #7a2e3b;
+  border-color: #157a5c;
+  color: #157a5c;
 }
 
 .ir-app .topic-lead,
@@ -32,8 +32,8 @@
 }
 
 :root {
-  color: #2c1b22;
-  background: #f6efe6;
+  color: #1c2823;
+  background: #f7f1e6;
   font-family: Outfit, "Segoe UI", sans-serif;
   color-scheme: light;
   font-weight: 400;
