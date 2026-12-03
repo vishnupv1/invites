@@ -395,12 +395,15 @@
 .ed-shot-copy label span { font-size: 12px; font-weight: 700; color: #7a655c; }
 .ed-shot-copy .ed-input { min-height: 38px; padding: 8px 12px; font-size: 14px; }
 .ed-shot img,
-.ed-shot-empty {
+.ed-shot-empty,
+.ed-shot-thumb {
   width: 64px;
   height: 64px;
   border-radius: 10px;
   flex: none;
 }
+.ed-shot-thumb { display: block; overflow: hidden; }
+.ed-shot .ed-shot-thumb img { width: 100%; height: 100%; border-radius: 0; }
 .ed-shot img { object-fit: cover; display: block; }
 .ed-shot-empty { background: #fffaf4; border: 1px dashed #eadfce; }
 .ed-shot-busy {
@@ -414,6 +417,54 @@
 .ed-shot b { display: block; font-size: 14px; }
 .ed-shot-actions { display: flex; gap: 8px; margin-top: 4px; }
 .ed-shot-actions button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #2c1b22;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ed-adjust { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 2px; }
+.ed-adjust p { margin: 0; font-size: 12px; line-height: 1.4; color: #7a655c; }
+.ed-adjust-frame {
+  position: relative;
+  width: 168px;
+  aspect-ratio: 360 / 432;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.ed-adjust-frame:active { cursor: grabbing; }
+.ed-adjust-frame:focus-visible { outline: 2px solid #157a5c; outline-offset: 3px; }
+.ed-adjust-photo {
+  position: absolute;
+  left: 11.1%;
+  top: 8.8%;
+  width: 77.8%;
+  height: 64.1%;
+  overflow: hidden;
+  background: #f6efe6;
+}
+.ed-shot .ed-adjust-photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ed-shot .ed-adjust-art {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  pointer-events: none;
+}
+.ed-adjust-zoom { display: flex; align-items: center; gap: 8px; width: 100%; }
+.ed-adjust-zoom span { width: 40px; font-size: 12px; font-weight: 700; color: #7a655c; }
+.ed-adjust-zoom input { flex: 1; min-width: 0; accent-color: #2c1b22; }
+.ed-adjust-reset {
   border: 0;
   background: transparent;
   padding: 0;

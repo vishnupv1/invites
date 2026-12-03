@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { assetUrl } from "../api";
 import { eventName, packOf } from "../data/custom";
+import { photoCropAt, type PhotoCrop } from "../data/photos";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
@@ -207,12 +208,23 @@ function cityOf(address: string) {
   return bits[0] || "";
 }
 
-function Frame({ src, alt, mark, lazy = false }: { src?: string; alt?: string; mark?: string; lazy?: boolean }) {
+function Frame({ src, alt, mark, lazy = false, crop }: { src?: string; alt?: string; mark?: string; lazy?: boolean; crop?: PhotoCrop }) {
   const loading = lazy ? "lazy" as const : undefined;
+  const x = crop?.x ?? 50;
+  const y = crop?.y ?? 50;
+  const zoom = crop?.zoom ?? 1;
   return (
     <div className="le-pol">
       {src ? (
-        <img className="le-in" src={src} alt={alt || ""} loading={loading} />
+        <div className="le-fit" style={{ ["--ox" as string]: `${x}%`, ["--oy" as string]: `${y}%` }}>
+          <img
+            className="le-in"
+            src={src}
+            alt={alt || ""}
+            loading={loading}
+            style={{ objectPosition: `${x}% ${y}%`, transform: zoom > 1 ? `scale(${zoom})` : undefined }}
+          />
+        </div>
       ) : (
         <div className="le-mono">
           <img src={ART.wreath} alt="" loading={loading} />
@@ -492,7 +504,7 @@ export function LotusEngageInvite({
             <img className="le-room le-room-d" src={ART.roomD} alt="" />
             {opening.map((src, index) => (
               <div key={index} className={`le-drop le-drop-${index + 1}`}>
-                <Frame src={src} alt={`${first} and ${second}`} />
+                <Frame src={src} alt={`${first} and ${second}`} crop={photoCropAt(fields.notes, index)} />
               </div>
             ))}
           </div>
@@ -576,7 +588,7 @@ export function LotusEngageInvite({
         <span className={`le-k${ml ? " le-ml" : ""}`}>{copy.moments}</span>
         <h2 className={ml ? "le-ml" : undefined}>{copy.soFar}</h2>
         <div className="le-fan">
-          {later.map((src, index) => <Frame key={index} src={src} alt={`${first} and ${second}`} lazy />)}
+          {later.map((src, index) => <Frame key={index} src={src} alt={`${first} and ${second}`} crop={photoCropAt(fields.notes, index + 3)} lazy />)}
         </div>
       </section>
 

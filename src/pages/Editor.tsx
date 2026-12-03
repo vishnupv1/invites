@@ -52,7 +52,8 @@ import { StarryFairytaleInvite } from "../components/StarryFairytaleInvite";
 import { PeaceInvite } from "../components/PeaceInvite";
 import { SHAADI_SHOTS, SHAADI_STORY_COUNT, festivitiesOf, shaadiPhotoShots, type ShaadiFunction } from "../components/shaadi";
 import { clipStart, librarySong, songFile, SONGS, withClip } from "../data/music";
-import { notesJson, photoNotes, spliceNotes, type PhotoNote } from "../data/photos";
+import { notesJson, photoCrop, photoNotes, spliceNotes, type PhotoNote } from "../data/photos";
+import { PhotoAdjust } from "../components/PhotoAdjust";
 import { InviteView } from "../components/InviteView";
 import { Checkout } from "../components/Checkout";
 import { LiveShare } from "../components/LiveShare";
@@ -795,7 +796,11 @@ export function Editor({
       const limit = shotLimit(current.draft.lines);
       while (next.length < limit) next.push("");
       next[index] = url;
-      patchDraft({ photos: next.slice(0, limit) });
+      const shots = template.id === "shaadi" ? shaadiPhotoShots(current.draft.lines, template.meta.shots) : template.meta.shots;
+      const notes = photoNotes(current.draft.notes, shots).map((item, itemIndex) =>
+        itemIndex === index ? { title: item.title, text: item.text } : item,
+      );
+      patchDraft({ photos: next.slice(0, limit), notes: notesJson(notes) });
       setError("");
     } catch (reason) {
       notify(reason instanceof Error ? reason.message : "Could not add that photo.", "bad");
@@ -809,16 +814,22 @@ export function Editor({
     if (!current || !template) return;
     const shots = template.id === "shaadi" ? shaadiPhotoShots(current.draft.lines, template.meta.shots) : template.meta.shots;
     const next = photoNotes(current.draft.notes, shots).map((item, itemIndex) =>
-      itemIndex === index ? { title: patch.title ?? item.title, text: patch.text ?? item.text } : { title: item.title, text: item.text },
+      itemIndex === index ? { ...item, ...patch } : item,
     );
     patchDraft({ notes: notesJson(next) });
   }
 
   function clearPhoto(index: number) {
-    const next = [...(modelRef.current?.draft.photos ?? [])];
+    const current = modelRef.current;
+    if (!current || !template) return;
+    const next = [...(current.draft.photos ?? [])];
     while (next.length <= index) next.push("");
     next[index] = "";
-    patchDraft({ photos: next });
+    const shots = template.id === "shaadi" ? shaadiPhotoShots(current.draft.lines, template.meta.shots) : template.meta.shots;
+    const notes = photoNotes(current.draft.notes, shots).map((item, itemIndex) =>
+      itemIndex === index ? { title: item.title, text: item.text } : item,
+    );
+    patchDraft({ photos: next, notes: notesJson(notes) });
   }
 
   async function addAudio(file: File) {
@@ -1446,6 +1457,7 @@ export function Editor({
                   {photoShots.map((shot, index) => {
                     const photo = draft.photos[index];
                     const caption = captions[index] ?? { title: shot.label, text: "" };
+                    const crop = photoCrop(caption);
                     const busy = uploading === index;
                     return (
                       <div className={busy ? "ed-shot is-busy" : "ed-shot"} key={`${shot.label}-${index}`}>
@@ -1453,7 +1465,21 @@ export function Editor({
                           <span className="ed-shot-empty ed-shot-busy" role="status" aria-label={`Uploading ${shot.label}`}>
                             <Spinner />
                           </span>
-                        ) : photo ? <img src={assetUrl(photo)} alt="" /> : <span className="ed-shot-empty" aria-hidden="true" />}
+                        ) : photo ? (
+                          template.style === "lotusengage" ? (
+                            <span className="ed-shot-thumb">
+                              <img
+                                src={assetUrl(photo)}
+                                alt=""
+                                style={{
+                                  objectPosition: `${crop.x}% ${crop.y}%`,
+                                  transform: crop.zoom > 1 ? `scale(${crop.zoom})` : undefined,
+                                  transformOrigin: `${crop.x}% ${crop.y}%`,
+                                }}
+                              />
+                            </span>
+                          ) : <img src={assetUrl(photo)} alt="" />
+                        ) : <span className="ed-shot-empty" aria-hidden="true" />}
                         <div className="ed-shot-copy">
                           <label>
                             <span>Title</span>
@@ -1463,6 +1489,14 @@ export function Editor({
                             <span>Description</span>
                             <input className="ed-input" aria-label={`Description for ${shot.label}`} value={caption.text} placeholder="A line about this photograph" onChange={(event) => patchNote(index, { text: event.target.value })} />
                           </label>
+                          {template.style === "lotusengage" && photo ? (
+                            <PhotoAdjust
+                              src={assetUrl(photo)}
+                              crop={crop}
+                              place={index < 3 ? "In the window, after the camera opens" : "In Us, so far"}
+                              onChange={(next) => patchNote(index, next)}
+                            />
+                          ) : null}
                           <div className="ed-shot-actions">
                             <button
                               type="button"
