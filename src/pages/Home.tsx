@@ -62,7 +62,7 @@ function HeroPhone({ template, className = "" }: { template: Template; className
         }
         return;
       }
-      opener.click();
+      opener.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
       again = window.setTimeout(() => setTake((value) => value + 1), 3000);
     };
     play = window.setTimeout(attempt, 40);
