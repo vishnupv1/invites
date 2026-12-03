@@ -28,6 +28,8 @@ export function PhotoAdjust({
     const box = photo?.getBoundingClientRect();
     const node = event.currentTarget;
     if (!box) return;
+    const width = box.width;
+    const height = box.height;
     const origin = { x: event.clientX, y: event.clientY, crop };
     try {
       node.setPointerCapture(event.pointerId);
@@ -35,8 +37,8 @@ export function PhotoAdjust({
       /* A drag still tracks the pointer if capture is unavailable. */
     }
     function onMove(move: PointerEvent) {
-      const dx = ((move.clientX - origin.x) / box.width) * 100;
-      const dy = ((move.clientY - origin.y) / box.height) * 100;
+      const dx = ((move.clientX - origin.x) / width) * 100;
+      const dy = ((move.clientY - origin.y) / height) * 100;
       onChange({
         x: clamp(origin.crop.x - dx / origin.crop.zoom, 0, 100),
         y: clamp(origin.crop.y - dy / origin.crop.zoom, 0, 100),
