@@ -197,7 +197,7 @@ export function Auth() {
       window.location.assign("/admin");
       return;
     }
-    window.location.assign(publishDestination(next) || accountReturn(next) || "/studio");
+    window.location.assign(publishDestination(next) || accountReturn(next) || "/templates");
   }
 
   async function onSubmit(event: FormEvent) {
@@ -303,14 +303,14 @@ export function Auth() {
               <h1>Account created</h1>
               <p>Your account is ready. You can pick up where you left off.</p>
               <button type="button" className="si-go" onClick={continueOn}>
-                <span>{publishTo || safeReturn(params.get("next")) ? "Continue" : "Go to dashboard"}</span>
+                <span>{publishTo || safeReturn(params.get("next")) ? "Continue" : "See templates"}</span>
                 <b aria-hidden="true"><ArrowIcon /></b>
               </button>
             </div>
           ) : (
             <form onSubmit={onSubmit}>
               <h1>{publishing ? <>One step<br />to <i>publish.</i></> : login ? "Log in" : "Create your account"}</h1>
-              <p>{publishing ? "Sign in so RSVPs reach you and your invitation stays safe. Takes 20 seconds." : "Sign in to open your dashboard."}</p>
+              <p>{publishing ? "Sign in so RSVPs reach you and your invitation stays safe. Takes 20 seconds." : "Sign in to open the templates."}</p>
               <button type="button" className="si-swap" onClick={() => switchMode(login ? "signup" : "login")}>
                 {login ? "New here? Create account" : "Already have an account? Log in"}
               </button>

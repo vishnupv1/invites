@@ -104,6 +104,10 @@ export function WelcomeSignIn() {
       window.location.assign("/admin");
       return;
     }
+    if (!window.location.pathname.startsWith("/create") && window.location.pathname !== "/templates") {
+      window.location.assign("/templates");
+      return;
+    }
     setOpen(false);
   }
 
