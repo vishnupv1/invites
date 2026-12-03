@@ -121,6 +121,15 @@
 .le-hit { position: absolute; inset: 0; z-index: 9; border: none; background: transparent; }
 .le-a2 { position: absolute; inset: 0; z-index: 1; opacity: 0; }
 .le-view { position: absolute; left: 76.6px; top: 151.4px; width: 240.8px; height: 488.6px; background: url("/lotus-engage/view.webp") 50% 62% / cover no-repeat; }
+.le-title {
+  position: absolute;
+  left: 90px;
+  top: 228px;
+  width: 214px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(70, 36, 12, 0.35));
+}
 .le-win { position: absolute; left: 76.6px; top: 151.4px; width: 240.8px; height: 488.6px; perspective: 1200px; }
 .le-leaf { position: absolute; top: 0; height: 100%; width: 50%; transform-style: preserve-3d; }
 .le-leaf img { width: 100%; height: 100%; object-fit: cover; filter: drop-shadow(0 6px 10px rgba(60, 40, 20, 0.25)); }
@@ -473,6 +482,7 @@
   .le-hands { left: 496px; top: 403px; width: 420px; }
   .le-view,
   .le-win { left: 373.8px; top: 52.6px; width: 690.5px; height: 721.1px; }
+  .le-title { left: 478px; top: 150px; width: 480px; }
   .le img.le-shutter-m { display: none; }
   .le img.le-shutter-d { display: block; }
   .le img.le-room-m { display: none; }

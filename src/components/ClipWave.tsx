@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
-import { CLIP_SECONDS, clock } from "../data/music";
+import { clock } from "../data/music";
 import "./clip-wave.css";
 
 const BARS = 64;
@@ -58,9 +58,8 @@ export function ClipWave({
   const trackRef = useRef<HTMLDivElement>(null);
   const [peaks, setPeaks] = useState<number[]>(() => cache.get(src) ?? []);
   const [head, setHead] = useState(start);
-  const length = duration > CLIP_SECONDS ? duration : Math.max(duration, CLIP_SECONDS);
-  const maxStart = Math.max(0, length - CLIP_SECONDS);
-  const windowRatio = Math.min(1, CLIP_SECONDS / length);
+  const length = duration > 0 ? duration : 0;
+  const maxStart = length > 1 ? Math.floor(length - 1) : 0;
 
   useEffect(() => {
     const saved = cache.get(src);
@@ -101,28 +100,21 @@ export function ClipWave({
     return () => cancelAnimationFrame(frame);
   }, [playing, start, audioRef]);
 
-  function moveTo(clientX: number, grabRatio: number) {
+  function moveTo(clientX: number) {
     const track = trackRef.current;
     if (!track || maxStart <= 0) return;
     const rect = track.getBoundingClientRect();
-    const fraction = (clientX - rect.left) / rect.width - grabRatio;
+    const fraction = (clientX - rect.left) / rect.width;
     const next = Math.round(Math.min(maxStart, Math.max(0, fraction * length)));
     onStart(next);
   }
 
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (maxStart <= 0) return;
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const press = (event.clientX - rect.left) / rect.width;
-    const windowStart = start / length;
-    const inside = press >= windowStart && press <= windowStart + windowRatio;
-    const grab = inside ? press - windowStart : windowRatio / 2;
     event.currentTarget.setPointerCapture(event.pointerId);
-    moveTo(event.clientX, grab);
+    moveTo(event.clientX);
     function onMove(move: PointerEvent) {
-      moveTo(move.clientX, grab);
+      moveTo(move.clientX);
     }
     function onUp(up: PointerEvent) {
       event.currentTarget.releasePointerCapture(up.pointerId);
@@ -134,23 +126,22 @@ export function ClipWave({
   }
 
   const bars = peaks.length ? peaks : Array.from({ length: BARS }, () => 0.25);
-  const end = Math.min(start + CLIP_SECONDS, length);
+  const from = length > 0 ? start / length : 0;
   const headRatio = length > 0 ? Math.min(1, Math.max(0, head / length)) : 0;
-  const headInside = head >= start && head <= end;
 
   return (
     <div className="clip-wave">
-      <span className="clip-len" aria-hidden="true">30s</span>
+      <span className="clip-len" aria-hidden="true">{clock(start)}</span>
       <div
         className="clip-track"
         ref={trackRef}
         role="slider"
         tabIndex={0}
-        aria-label="30 second clip"
+        aria-label="Song start"
         aria-valuemin={0}
         aria-valuemax={Math.round(maxStart)}
         aria-valuenow={start}
-        aria-valuetext={`${clock(start)} to ${clock(end)}`}
+        aria-valuetext={`Starts at ${clock(start)}`}
         onPointerDown={onPointerDown}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") onStart(Math.min(maxStart, start + 1));
@@ -160,8 +151,8 @@ export function ClipWave({
         <span className="clip-bars" aria-hidden="true">
           {bars.map((peak, index) => {
             const at = (index + 0.5) / bars.length;
-            const inside = at >= start / length && at <= end / length;
-            const tint = inside ? (at - start / length) / windowRatio : 0;
+            const inside = length > 0 && at >= from;
+            const tint = inside ? (at - from) / Math.max(0.001, 1 - from) : 0;
             return (
               <i
                 key={index}
@@ -173,10 +164,10 @@ export function ClipWave({
             );
           })}
         </span>
-        <span className="clip-window" style={{ left: `${(start / length) * 100}%`, width: `${windowRatio * 100}%` }} />
-        {playing && headInside ? <span className="clip-head" style={{ left: `${headRatio * 100}%` }} /> : null}
+        {length > 0 ? <span className="clip-mark" style={{ left: `${from * 100}%` }} /> : null}
+        {playing ? <span className="clip-head" style={{ left: `${headRatio * 100}%` }} /> : null}
       </div>
-      <button type="button" className={playing ? "clip-pause" : "clip-pause is-play"} aria-label={playing ? "Pause clip" : "Play clip"} onClick={onToggle}>
+      <button type="button" className={playing ? "clip-pause" : "clip-pause is-play"} aria-label={playing ? "Pause song" : "Play song"} onClick={onToggle}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d={playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5l11 7-11 7z"} />
         </svg>

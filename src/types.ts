@@ -60,7 +60,8 @@ export type ComponentId =
   | "gift"
   | "rsvp"
   | "wishes"
-  | "music";
+  | "music"
+  | "titleart";
 
 export type TemplateComponent = {
   id: ComponentId;

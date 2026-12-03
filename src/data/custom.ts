@@ -37,6 +37,8 @@ export type CustomPack = {
   airport?: string;
   stay?: string;
   gift?: string;
+  /** Lotus Engagement gold title. Absent means shown. */
+  titleArt?: boolean;
 };
 
 const DEFAULTS = defaults as Record<string, CustomPack>;
@@ -62,6 +64,31 @@ export function eventName(lines: string | undefined, key: "ceremonyName" | "rece
   } catch {
     return fallback;
   }
+}
+
+export function titleArtOn(lines: string | undefined) {
+  if (!lines?.trim() || lines.trim().startsWith("[")) return true;
+  try {
+    const parsed = JSON.parse(lines) as { titleArt?: unknown };
+    return parsed.titleArt !== false;
+  } catch {
+    return true;
+  }
+}
+
+export function withTitleArt(lines: string | undefined, on: boolean) {
+  let parsed: Record<string, unknown> = {};
+  if (lines?.trim() && !lines.trim().startsWith("[")) {
+    try {
+      const current = JSON.parse(lines) as unknown;
+      if (current && typeof current === "object" && !Array.isArray(current)) parsed = { ...(current as Record<string, unknown>) };
+    } catch {
+      parsed = {};
+    }
+  }
+  if (on) delete parsed.titleArt;
+  else parsed.titleArt = false;
+  return JSON.stringify(parsed);
 }
 
 export function withEventName(lines: string | undefined, key: "ceremonyName" | "receptionName", value: string) {

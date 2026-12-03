@@ -51,7 +51,7 @@ import { WeddingRideInvite } from "../components/WeddingRideInvite";
 import { StarryFairytaleInvite } from "../components/StarryFairytaleInvite";
 import { PeaceInvite } from "../components/PeaceInvite";
 import { SHAADI_SHOTS, SHAADI_STORY_COUNT, festivitiesOf, shaadiPhotoShots, type ShaadiFunction } from "../components/shaadi";
-import { CLIP_SECONDS, clipStart, librarySong, songFile, SONGS, withClip } from "../data/music";
+import { clipStart, librarySong, songFile, SONGS, withClip } from "../data/music";
 import { notesJson, photoNotes, spliceNotes, type PhotoNote } from "../data/photos";
 import { InviteView } from "../components/InviteView";
 import { Checkout } from "../components/Checkout";
@@ -59,7 +59,7 @@ import { LiveShare } from "../components/LiveShare";
 import { GuestAuthDialog } from "../components/GuestAuthDialog";
 import { ArrowIcon, BackIcon, CheckIcon, PencilIcon, PlayIcon } from "../components/shell/marks";
 import { getEvent } from "../data/events";
-import { eventName, withEventName } from "../data/custom";
+import { eventName, titleArtOn, withEventName, withTitleArt } from "../data/custom";
 import { DateField, TimeField } from "../components/WhenFields";
 import { PackFields } from "./PackFields";
 import { formatPrice, getTemplate, hasComponent, sampleFor, usesField } from "../data/templates";
@@ -92,7 +92,7 @@ type Model = {
   sections: Section[];
 };
 
-const HIDEABLE = new Set(["dress", "gallery", "music", "message", "reception"]);
+const HIDEABLE = new Set(["dress", "gallery", "music", "message", "reception", "titleart"]);
 
 const TABS: { id: Tab; icon: string }[] = [
   { id: "Details", icon: "M4 4h16v16H4zM8 9h8M8 13h8M8 17h5" },
@@ -181,7 +181,9 @@ function sectionsFor(template: Template, draft: InviteFields): Section[] {
           ? Boolean(draft.receptionVenue || draft.receptionTime)
           : component.id === "message"
             ? Boolean(draft.message)
-            : true,
+            : component.id === "titleart"
+              ? titleArtOn(draft.lines)
+              : true,
   }));
 }
 
@@ -873,6 +875,7 @@ export function Editor({
     }
     const on = !section.on;
     update({
+      draft: id === "titleart" ? { ...model.draft, lines: withTitleArt(model.draft.lines, on) } : model.draft,
       sections: model.sections.map((item) => (item.id === id ? { ...item, on } : item)),
       receptionOn: id === "reception" ? on : model.receptionOn,
     });
@@ -1560,7 +1563,7 @@ export function Editor({
             <div className="ed-stack">
               <div className="ed-intro">
                 <h2>Background music</h2>
-                <p className="ed-lead">{template.id === "thiruvizha" ? "Choose a song, or leave the included nadaswaram. A library song plays for 30 seconds. Guests start it from the music button." : "Choose a song from the library, or add your own. A library song plays for 30 seconds, from the part you pick. Guests start it from the music button."}</p>
+                <p className="ed-lead">{template.id === "thiruvizha" ? "Choose a song, or leave the included nadaswaram. Drag the wave to choose where a library song starts. Guests start it from the music button." : "Choose a song from the library, or add your own. Drag the wave to choose where a library song starts. Guests start it from the music button."}</p>
               </div>
               <div className={draft.audio ? "ed-row ed-track" : "ed-row ed-track on"}>
                 <button type="button" className="ed-play" aria-label="No music" disabled>
@@ -1578,9 +1581,8 @@ export function Editor({
                 const selected = songFile(draft.audio) === song.src;
                 const active = songFile(preview) === song.src && playing;
                 const rawStart = clipStart(draft.audio);
-                const maxStart = songLength > CLIP_SECONDS ? Math.floor(songLength - CLIP_SECONDS) : 0;
+                const maxStart = songLength > 1 ? Math.floor(songLength) - 1 : 0;
                 const start = songLength > 0 ? Math.min(rawStart, maxStart) : rawStart;
-                const end = songLength > 0 ? Math.min(start + CLIP_SECONDS, songLength) : start + CLIP_SECONDS;
                 return (
                   <div className={selected ? "ed-song on" : "ed-song"} key={song.src}>
                     <div className="ed-row ed-track">
@@ -1602,7 +1604,7 @@ export function Editor({
                         <ClipWave
                           src={song.src}
                           start={start}
-                          duration={songLength || end}
+                          duration={songLength}
                           playing={active}
                           audioRef={audioRef}
                           onStart={setClip}

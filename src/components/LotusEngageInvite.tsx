@@ -477,6 +477,7 @@ export function LotusEngageInvite({
         <div className="le-board" ref={boardRef}>
           <div className="le-a2">
             <div className="le-view" />
+            {pack.titleArt !== false ? <img className="le-title" src="/lotus-engage/title.webp" alt="കല്യാണ നിശ്ചയം" /> : null}
             <div className="le-win">
               <div className="le-leaf le-left">
                 <img className="le-shutter-m" src={ART.shutter} alt="" />

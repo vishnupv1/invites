@@ -1,5 +1,3 @@
-export const CLIP_SECONDS = 30;
-
 export const SONGS = [
   { name: "Indian Wedding", by: "Jonas Blakewood", src: "/music/indian-wedding.mp3" },
   { name: "Indian Hindi", by: "Sub Clair", src: "/music/indian-hindi.mp3" },
