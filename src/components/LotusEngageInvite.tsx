@@ -131,7 +131,7 @@ export function LotusEngageInvite({
   onReply?: (reply: Reply) => void | Promise<void>;
   quiet?: boolean;
 }) {
-  useFonts("Mrs Saint Delafield", "Pinyon Script", "Cinzel", "Cormorant Garamond");
+  useFonts("Mrs Saint Delafield", "Pinyon Script", "Allura", "Cinzel", "Cormorant Garamond");
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -405,7 +405,7 @@ export function LotusEngageInvite({
           />
         ))}
         <div className="le-txt">
-          <span className="le-k" style={{ color: "#6B3F4A" }}>{fields.hosts || "Together with their families"}</span>
+          <span className="le-k">{fields.hosts || "Together with their families"}</span>
           <span className="le-big">Save the Date</span>
           <span className="le-couple">{first} <i>&amp;</i> {second}</span>
           <span className="le-dates"><span>{spanMonth}</span><b>{span}</b><span>{when.y}</span></span>
@@ -477,7 +477,7 @@ export function LotusEngageInvite({
             <div className="le-done">
               <div className="le-mark" style={{ width: 120, height: 120 }}>
                 <img loading="lazy" src={ART.wreath} alt="" />
-                <span style={{ fontSize: 30 }}>{first.charAt(0)} &amp; {second.charAt(0)}</span>
+                <span>{first.charAt(0)}<i>&amp;</i>{second.charAt(0)}</span>
               </div>
               <span className="le-script" style={{ fontSize: 42 }}>{attend === "yes" ? `See you there, ${name.trim().split(" ")[0] || "friend"}` : "We’ll miss you"}</span>
               <p className="le-lead" style={{ fontSize: 18 }}>
@@ -538,9 +538,9 @@ export function LotusEngageInvite({
       <footer className="le-foot">
         <div className="le-mark">
           <img loading="lazy" src={ART.wreath} alt="" />
-          <span>{first.charAt(0)} &amp; {second.charAt(0)}</span>
+          <span>{first.charAt(0)}<i>&amp;</i>{second.charAt(0)}</span>
         </div>
-        <span className="le-script" style={{ fontSize: 48 }}>{first} &amp; {second}</span>
+        <span className="le-script">{first} &amp; {second}</span>
         <span className="le-k" style={{ color: "#8C6F6A" }}>{span} · {when.m} · {when.y}{cityOf(fields.address) ? ` · ${cityOf(fields.address).toUpperCase()}` : ""}</span>
         <button type="button" className="le-link" onClick={replay}>↺ CLICK THE PHOTO AGAIN</button>
         <a className="le-k le-made" href={madeWithHref("lotusengage")}>MADE WITH INVITESREADY</a>
