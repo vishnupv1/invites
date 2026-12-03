@@ -330,6 +330,7 @@ export function Editor({
   const [uploading, setUploading] = useState<number | null>(null);
   const [audioBusy, setAudioBusy] = useState(false);
   const [inviteLang, setInviteLang] = useState<ThiruvizhaLang>("both");
+  const [engageLang, setEngageLang] = useState<"en" | "ml">("en");
   const [scale, setScale] = useState(1);
   const [innerHeight, setInnerHeight] = useState(1600);
   const modelRef = useRef(model);
@@ -1236,6 +1237,11 @@ export function Editor({
                       <button type="button" className="ed-chip" aria-pressed={inviteLang === "ta"} onClick={() => setInviteLang("ta")}>தமிழ்</button>
                       <button type="button" className="ed-chip" aria-pressed={inviteLang === "both"} onClick={() => setInviteLang("both")}>Bilingual</button>
                     </>
+                  ) : template.style === "lotusengage" ? (
+                    <>
+                      <button type="button" className="ed-chip" aria-pressed={engageLang === "en"} onClick={() => setEngageLang("en")}>English</button>
+                      <button type="button" className="ed-chip" lang="ml" aria-pressed={engageLang === "ml"} onClick={() => setEngageLang("ml")}>മലയാളം</button>
+                    </>
                   ) : (
                     <>
                       <button type="button" className="ed-chip" aria-pressed="true">English</button>
@@ -1738,7 +1744,7 @@ export function Editor({
                   ) : template.style === "lotus" ? (
                     <LotusInvite fields={previewFields} />
                   ) : template.style === "lotusengage" ? (
-                    <LotusEngageInvite fields={previewFields} />
+                    <LotusEngageInvite fields={previewFields} lang={engageLang} onLang={setEngageLang} />
                   ) : template.style === "rose" ? (
                     <RoseInvite fields={previewFields} />
                   ) : template.style === "firstdance" ? (
@@ -1793,7 +1799,7 @@ export function Editor({
                     <InviteView template={template} fields={previewFields} />
                   )}
                 </div>
-                {previewFields.audio ? <SongControl src={previewFields.audio} /> : null}
+                {previewFields.audio ? <SongControl src={previewFields.audio} autoplay={false} /> : null}
               </div>
               {guestPreview ? (
                 <div className="ed-gp">

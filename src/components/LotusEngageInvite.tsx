@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { assetUrl } from "../api";
 import { eventName, packOf } from "../data/custom";
 import { useFonts } from "../lib/fonts";
@@ -44,6 +45,99 @@ const FALLS = [
 ];
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const MONTHS_ML = ["ജനു", "ഫെബ്", "മാർ", "ഏപ്രി", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗ", "സെപ്", "ഒക്ടോ", "നവം", "ഡിസം"];
+type EngageLang = "en" | "ml";
+
+const COPY = {
+  en: {
+    moment: "A LITTLE MOMENT FOR YOU",
+    saveStamp: "SAVE THE DATE",
+    tap: "TAP TO CLICK A PHOTO",
+    open: "Click the camera to open the invitation",
+    scroll: "SCROLL ↓",
+    hosts: "Together with their families",
+    save: "Save the Date",
+    celebrations: "The celebrations",
+    celebration: "The celebration",
+    moments: "Little moments",
+    soFar: "Us, so far",
+    counting: "Counting down",
+    forever: "Until our forever",
+    days: "DAYS TO GO",
+    hours: "HOURS",
+    minutes: "MINUTES",
+    seconds: "SECONDS",
+    venue: "The venue",
+    maps: "OPEN IN MAPS",
+    calendar: "ADD TO CALENDAR",
+    rsvp: "RSVP",
+    there: "Will you be there?",
+    replyBy: "Kindly let us know by",
+    fullName: "FULL NAME",
+    nameError: "PLEASE ENTER YOUR NAME",
+    accept: "Joyfully accept",
+    decline: "Regretfully decline",
+    guests: "GUESTS",
+    fewer: "Fewer guests",
+    more: "More guests",
+    joining: "JOINING US FOR",
+    note: "A NOTE FOR THE COUPLE",
+    sending: "SENDING…",
+    send: "SEND MY REPLY",
+    seeYou: "See you there",
+    miss: "We’ll miss you",
+    saved: (count: number) => `${count} ${count === 1 ? "seat is" : "seats are"} saved for you.`,
+    thanks: "Thank you for letting us know — your blessings mean the world to us.",
+    change: "CHANGE MY REPLY",
+    again: "↺ CLICK THE PHOTO AGAIN",
+    made: "MADE WITH INVITESREADY",
+    engagement: "The Engagement",
+  },
+  ml: {
+    moment: "നിങ്ങൾക്കായി ഒരു നിമിഷം",
+    saveStamp: "തീയതി കുറിക്കുക",
+    tap: "ഫോട്ടോ എടുക്കാൻ തൊടുക",
+    open: "ക്ഷണം തുറക്കാൻ ക്യാമറയിൽ തൊടുക",
+    scroll: "താഴേക്ക് ↓",
+    hosts: "കുടുംബങ്ങളോടൊപ്പം",
+    save: "തീയതി കുറിക്കുക",
+    celebrations: "ആഘോഷങ്ങൾ",
+    celebration: "ആഘോഷം",
+    moments: "ചെറിയ നിമിഷങ്ങൾ",
+    soFar: "ഇതുവരെ ഞങ്ങൾ",
+    counting: "എണ്ണം തുടങ്ങി",
+    forever: "നമ്മുടെ എന്നേക്കുമായി",
+    days: "ദിവസം ബാക്കി",
+    hours: "മണിക്കൂർ",
+    minutes: "മിനിറ്റ്",
+    seconds: "സെക്കൻഡ്",
+    venue: "വേദി",
+    maps: "മാപ്പിൽ തുറക്കുക",
+    calendar: "കലണ്ടറിൽ ചേർക്കുക",
+    rsvp: "മറുപടി",
+    there: "നിങ്ങൾ വരുമോ?",
+    replyBy: "ദയവായി അറിയിക്കുക",
+    fullName: "പൂർണ്ണ പേര്",
+    nameError: "ദയവായി പേര് നൽകുക",
+    accept: "സന്തോഷത്തോടെ സ്വീകരിക്കുന്നു",
+    decline: "ഖേദത്തോടെ നിരസിക്കുന്നു",
+    guests: "അതിഥികൾ",
+    fewer: "അതിഥികൾ കുറയ്ക്കുക",
+    more: "അതിഥികൾ കൂട്ടുക",
+    joining: "ഏതിനൊക്കെ വരും",
+    note: "ദമ്പതികൾക്ക് ഒരു കുറിപ്പ്",
+    sending: "അയയ്ക്കുന്നു…",
+    send: "മറുപടി അയയ്ക്കുക",
+    seeYou: "അവിടെ കാണാം",
+    miss: "നിങ്ങളില്ലാതെ ഞങ്ങൾക്ക് മടുപ്പായിരിക്കും",
+    saved: (count: number) => `${count} സീറ്റ് നിങ്ങൾക്കായി സൂക്ഷിച്ചിരിക്കുന്നു.`,
+    thanks: "അറിയിച്ചതിന് നന്ദി — നിങ്ങളുടെ ആശീർവാദം ഞങ്ങൾക്ക് വിലപ്പെട്ടതാണ്.",
+    change: "മറുപടി മാറ്റുക",
+    again: "↺ വീണ്ടും ഫോട്ടോ എടുക്കുക",
+    made: "ഇൻവൈറ്റ്സ് റെഡി ഉപയോഗിച്ച്",
+    engagement: "നിശ്ചയം",
+  },
+} as const;
 const SAMPLE_DATE = "2027-04-18";
 const SAMPLE_RSVP = "2027-03-18";
 
@@ -58,10 +152,10 @@ function whenOf(iso: string) {
   };
 }
 
-function pretty(iso: string) {
+function pretty(iso: string, language: EngageLang = "en") {
   const day = new Date(`${iso}T12:00:00`);
   if (Number.isNaN(day.getTime())) return iso;
-  return day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  return day.toLocaleDateString(language === "ml" ? "ml-IN" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
 function parseKick(kick: string, year: number) {
@@ -142,13 +236,17 @@ export function LotusEngageInvite({
   fields,
   onReply,
   quiet = false,
+  lang: langProp,
+  onLang,
 }: {
   fields: InviteFields;
   wishes?: { name: string; note: string }[];
   onReply?: (reply: Reply) => void | Promise<void>;
   quiet?: boolean;
+  lang?: EngageLang;
+  onLang?: (lang: EngageLang) => void;
 }) {
-  useFonts("Mrs Saint Delafield", "Pinyon Script", "Allura", "Cinzel", "Cormorant Garamond");
+  useFonts("Mrs Saint Delafield", "Pinyon Script", "Allura", "Cinzel", "Cormorant Garamond", "Noto Sans Malayalam");
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -168,6 +266,14 @@ export function LotusEngageInvite({
   const [nameError, setNameError] = useState(false);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  const [lang, setLang] = useState<EngageLang>(langProp ?? "en");
+  const language = langProp ?? lang;
+  const copy = COPY[language];
+  const monthName = (index: number) => (language === "ml" ? MONTHS_ML : MONTHS)[index] ?? "";
+  function chooseLang(next: EngageLang) {
+    onLang?.(next);
+    if (langProp === undefined) setLang(next);
+  }
 
   const pack = packOf("lotusengage", fields.lines);
   const when = whenOf(fields.date);
@@ -176,7 +282,7 @@ export function LotusEngageInvite({
   const year = weddingOk ? wedding.getFullYear() : 2027;
   const main = {
     d: when.d,
-    m: when.mon,
+    mi: weddingOk ? wedding.getMonth() : 0,
     n: eventName(fields.lines, "ceremonyName", "The Engagement"),
     t: fields.time ? clockTime(fields.time) : "",
     v: fields.venue || "",
@@ -185,7 +291,7 @@ export function LotusEngageInvite({
     const at = parseKick(item.kick || "", year);
     return {
       d: at ? String(at.getDate()).padStart(2, "0") : "",
-      m: at ? MONTHS[at.getMonth()] : "",
+      mi: at ? at.getMonth() : -1,
       n: item.title.trim(),
       t: item.time,
       v: item.text,
@@ -193,14 +299,19 @@ export function LotusEngageInvite({
   });
   const shown = [main, ...extras].filter((item) => item.n.trim());
   const replyBy = rsvpFor(fields.date, fields.rsvpBy);
-  const sameMonth = shown.length > 0 && shown.every((item) => item.m === shown[0].m);
+  const sameMonth = shown.length > 0 && shown.every((item) => item.mi === shown[0].mi);
   const dayNums = shown.map((item) => Number.parseInt(item.d, 10)).filter((day) => !Number.isNaN(day));
   const span = !sameMonth && shown.length > 1
-    ? `${Number(shown[0].d)} ${shown[0].m} – ${Number(shown[shown.length - 1].d)} ${shown[shown.length - 1].m}`
+    ? `${Number(shown[0].d)} ${monthName(shown[0].mi)} – ${Number(shown[shown.length - 1].d)} ${monthName(shown[shown.length - 1].mi)}`
     : dayNums.length > 1
       ? `${Math.min(...dayNums)} – ${Math.max(...dayNums)}`
       : shown[0]?.d || when.d;
-  const spanMonth = sameMonth ? (shown[0]?.m || when.mon) : "";
+  const spanMonth = sameMonth ? monthName(shown[0]?.mi ?? (weddingOk ? wedding.getMonth() : 0)) : "";
+  const hosts = !fields.hosts || fields.hosts === "Together with their families" ? copy.hosts : fields.hosts;
+  const titleOf = (value: string) => (language === "ml" && value === "The Engagement" ? copy.engagement : value);
+  const ml = language === "ml";
+  const stampMonth = ml ? monthName(weddingOk ? wedding.getMonth() : 0) : when.m;
+  const [dock, setDock] = useState<HTMLElement | null>(null);
   const couple = fields.names.split("&").map((part) => part.trim());
   const first = couple[0] || "Aarohi";
   const second = couple[1] || "Vihaan";
@@ -292,6 +403,11 @@ export function LotusEngageInvite({
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  useLayoutEffect(() => {
+    const screen = rootRef.current?.closest(".ed-screen");
+    if (screen instanceof HTMLElement) setDock(screen);
+  }, []);
+
   function open() {
     if (phase !== "closed") return;
     if (reduce) {
@@ -343,12 +459,20 @@ export function LotusEngageInvite({
     }
   }
 
+  const langSwitch = (
+    <div className={`le-lang${fields.audio ? " has-music" : ""}`} role="group" aria-label={ml ? "ഭാഷ" : "Language"}>
+      <button type="button" aria-pressed={language === "en"} onClick={() => chooseLang("en")}>EN</button>
+      <button type="button" lang="ml" aria-pressed={language === "ml"} onClick={() => chooseLang("ml")}>മലയാളം</button>
+    </div>
+  );
   return (
     <div
       ref={rootRef}
-      className={`le${phase !== "closed" ? " is-go" : ""}${phase === "open" ? " is-open" : ""}`}
+      className={`le${ml ? " is-ml" : ""}${phase !== "closed" ? " is-go" : ""}${phase === "open" ? " is-open" : ""}`}
+      lang={ml ? "ml" : "en"}
       data-motion={reduce ? "off" : "on"}
     >
+      {dock ? createPortal(langSwitch, dock) : langSwitch}
       <section className="le-stage" ref={stageRef} aria-label="Opening">
         <div className="le-board" ref={boardRef}>
           <div className="le-a2">
@@ -377,11 +501,11 @@ export function LotusEngageInvite({
             <img className="le-spray" src={ART.spray} alt="" />
             <img className="le-spray side-r le-mirror" src={ART.spray} alt="" />
             <div className="le-intro">
-              <span className="le-sub">A LITTLE MOMENT FOR YOU</span>
+              <span className={`le-sub${ml ? " le-ml" : ""}`}>{copy.moment}</span>
               <span className="le-names">{first} &amp; {second}</span>
-              <span className="le-sub le-stamp">SAVE THE DATE · {when.d} · {when.m} · {when.y}</span>
+              <span className={`le-sub le-stamp${ml ? " le-ml" : ""}`}>{copy.saveStamp} · {when.d} · {stampMonth} · {when.y}</span>
             </div>
-            <span className="le-tap">TAP TO CLICK A PHOTO</span>
+            <span className={`le-tap${ml ? " le-ml" : ""}`}>{copy.tap}</span>
             <div className="le-ph">
               <Frame mark={mark} />
             </div>
@@ -391,9 +515,9 @@ export function LotusEngageInvite({
           </div>
         </div>
         {phase === "closed" ? (
-          <button type="button" className="le-hit" onClick={open} aria-label="Click the camera to open the invitation" />
+          <button type="button" className="le-hit" onClick={open} aria-label={copy.open} />
         ) : null}
-        {phase === "open" ? <a className="le-scroll" href="#le-std">SCROLL ↓</a> : null}
+        {phase === "open" ? <a className={`le-scroll${ml ? " le-ml" : ""}`} href="#le-std">{copy.scroll}</a> : null}
       </section>
 
       <section className={`le-std${seen ? " is-in" : ""}`} id="le-std" ref={stdRef}>
@@ -419,10 +543,10 @@ export function LotusEngageInvite({
           />
         ))}
         <div className="le-txt">
-          <span className="le-k">{fields.hosts || "Together with their families"}</span>
-          <span className="le-big">Save the Date</span>
+          <span className={`le-k${ml ? " le-ml" : ""}`}>{hosts}</span>
+          <span className={`le-big${ml ? " le-ml" : ""}`}>{copy.save}</span>
           <span className="le-couple">{first} <i>&amp;</i> {second}</span>
-          <span className="le-dates"><span>{spanMonth}</span><b>{span}</b><span>{when.y}</span></span>
+          <span className="le-dates"><span className={ml ? "le-ml" : undefined}>{spanMonth}</span><b>{span}</b><span>{when.y}</span></span>
           <span className="le-place">{place}</span>
         </div>
       </section>
@@ -430,15 +554,15 @@ export function LotusEngageInvite({
       <section className="le-sec" style={{ background: "#FBF3EC" }}>
         <img loading="lazy" className="le-cor tl" src={ART.corner} alt="" />
         <img loading="lazy" className="le-cor is-br" src={ART.corner} alt="" />
-        <span className="le-k">The celebrations</span>
-        <h2>The celebration</h2>
+        <span className={`le-k${ml ? " le-ml" : ""}`}>{copy.celebrations}</span>
+        <h2 className={ml ? "le-ml" : undefined}>{copy.celebration}</h2>
         <p className="le-lead" style={{ position: "relative", zIndex: 2 }}>{fields.message}</p>
         <div className="le-evs">
           {shown.map((item) => (
             <div className="le-ev" key={`${item.d}-${item.n}`}>
-              <div className="le-dd"><b>{item.d}</b><span>{item.m}</span></div>
+              <div className="le-dd"><b>{item.d}</b><span className={ml ? "le-ml" : undefined}>{monthName(item.mi)}</span></div>
               <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <span className="le-name">{item.n}</span>
+                <span className={`le-name${ml && titleOf(item.n) !== item.n ? " le-ml" : ""}`}>{titleOf(item.n)}</span>
                 <span className="le-time">{item.t}</span>
                 <span className="le-where">{item.v}</span>
               </div>
@@ -448,34 +572,34 @@ export function LotusEngageInvite({
       </section>
 
       <section className="le-sec le-gal">
-        <span className="le-k">Little moments</span>
-        <h2>Us, so far</h2>
+        <span className={`le-k${ml ? " le-ml" : ""}`}>{copy.moments}</span>
+        <h2 className={ml ? "le-ml" : undefined}>{copy.soFar}</h2>
         <div className="le-fan">
           {later.map((src, index) => <Frame key={index} src={src} alt={`${first} and ${second}`} lazy />)}
         </div>
       </section>
 
       <section className="le-sec" style={{ background: "linear-gradient(180deg,#FBF3EC,#F7E6E4)" }}>
-        <span className="le-k">Counting down</span>
-        <h2>Until our forever</h2>
+        <span className={`le-k${ml ? " le-ml" : ""}`}>{copy.counting}</span>
+        <h2 className={ml ? "le-ml" : undefined}>{copy.forever}</h2>
         <div className="le-clock">
           <img loading="lazy" src={ART.wreath} alt="" />
-          <div className="le-clock-face"><b>{countdown.days}</b><span>DAYS TO GO</span></div>
+          <div className="le-clock-face"><b>{countdown.days}</b><span className={ml ? "le-ml" : undefined}>{copy.days}</span></div>
         </div>
         <div className="le-row">
-          {([[countdown.hours, "HOURS"], [countdown.minutes, "MINUTES"], [countdown.seconds, "SECONDS"]] as const).map(([value, label]) => (
-            <div className="le-box" key={label}><b>{String(value).padStart(2, "0")}</b><span>{label}</span></div>
+          {([[countdown.hours, copy.hours], [countdown.minutes, copy.minutes], [countdown.seconds, copy.seconds]] as const).map(([value, label]) => (
+            <div className="le-box" key={label}><b>{String(value).padStart(2, "0")}</b><span className={ml ? "le-ml" : undefined}>{label}</span></div>
           ))}
         </div>
         <div className="le-venue">
           <div className="le-venue-photo" />
           <div className="le-venue-copy">
-            <span className="le-k">The venue</span>
+            <span className={`le-k${ml ? " le-ml" : ""}`}>{copy.venue}</span>
             <b>{fields.venue}</b>
             <span className="le-lead" style={{ fontSize: 17, fontStyle: "italic" }}>{fields.address}</span>
             <div className="le-actions" style={{ marginTop: 10 }}>
-              <button type="button" className="le-btn" onClick={directions}>OPEN IN MAPS</button>
-              <button type="button" className="le-btn line" onClick={addCal}>ADD TO CALENDAR</button>
+              <button type="button" className={`le-btn${ml ? " le-ml" : ""}`} onClick={directions}>{copy.maps}</button>
+              <button type="button" className={`le-btn line${ml ? " le-ml" : ""}`} onClick={addCal}>{copy.calendar}</button>
             </div>
           </div>
         </div>
@@ -483,9 +607,9 @@ export function LotusEngageInvite({
 
       <section className="le-sec" id="le-rsvp" style={{ background: "#FBF3EC" }}>
         <img loading="lazy" className="le-cor tl" src={ART.corner} alt="" />
-        <span className="le-k">RSVP</span>
-        <h2>Will you be there?</h2>
-        {replyBy ? <span className="le-k" style={{ color: "#8C6F6A" }}>Kindly let us know by {pretty(replyBy)}</span> : null}
+        <span className={`le-k${ml ? " le-ml" : ""}`}>{copy.rsvp}</span>
+        <h2 className={ml ? "le-ml" : undefined}>{copy.there}</h2>
+        {replyBy ? <span className={`le-k${ml ? " le-ml" : ""}`} style={{ color: "#8C6F6A" }}>{copy.replyBy} {pretty(replyBy, language)}</span> : null}
         <form className="le-form" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
           {done ? (
             <div className="le-done">
@@ -493,46 +617,45 @@ export function LotusEngageInvite({
                 <img loading="lazy" src={ART.wreath} alt="" />
                 <span>{first.charAt(0)}<i>&amp;</i>{second.charAt(0)}</span>
               </div>
-              <span className="le-script" style={{ fontSize: 42 }}>{attend === "yes" ? `See you there, ${name.trim().split(" ")[0] || "friend"}` : "We’ll miss you"}</span>
-              <p className="le-lead" style={{ fontSize: 18 }}>
-                {attend === "yes"
-                  ? `${guests} ${guests === 1 ? "seat is" : "seats are"} saved for you.`
-                  : "Thank you for letting us know — your blessings mean the world to us."}
+              <span className={`le-script${ml ? " le-ml" : ""}`} style={{ fontSize: ml ? 28 : 42 }}>{attend === "yes" ? `${copy.seeYou}, ${name.trim().split(" ")[0] || (ml ? "സുഹൃത്തേ" : "friend")}` : copy.miss}</span>
+              <p className={`le-lead${ml ? " le-ml" : ""}`} style={{ fontSize: 18 }}>
+                {attend === "yes" ? copy.saved(guests) : copy.thanks}
               </p>
-              <button type="button" className="le-link" onClick={() => setDone(false)}>CHANGE MY REPLY</button>
+              <button type="button" className={`le-link${ml ? " le-ml" : ""}`} onClick={() => setDone(false)}>{copy.change}</button>
             </div>
           ) : (
             <>
               <div>
-                <label className="le-lab" htmlFor={nameId}>FULL NAME</label>
+                <label className={`le-lab${ml ? " le-ml" : ""}`} htmlFor={nameId}>{copy.fullName}</label>
                 <input id={nameId} className="le-field" value={name} onChange={(event) => { setName(event.target.value); setNameError(false); }} />
-                {nameError ? <span className="le-err">PLEASE ENTER YOUR NAME</span> : null}
+                {nameError ? <span className={`le-err${ml ? " le-ml" : ""}`}>{copy.nameError}</span> : null}
               </div>
               <div className="le-seg">
-                <button type="button" className="le-opt" aria-pressed={attend === "yes"} onClick={() => setAttend("yes")}>Joyfully accept</button>
-                <button type="button" className="le-opt" aria-pressed={attend === "no"} onClick={() => setAttend("no")}>Regretfully decline</button>
+                <button type="button" className={`le-opt${ml ? " le-ml" : ""}`} aria-pressed={attend === "yes"} onClick={() => setAttend("yes")}>{copy.accept}</button>
+                <button type="button" className={`le-opt${ml ? " le-ml" : ""}`} aria-pressed={attend === "no"} onClick={() => setAttend("no")}>{copy.decline}</button>
               </div>
               {attend === "yes" ? (
                 <>
                   <div className="le-step">
-                    <span className="le-lab">GUESTS</span>
+                    <span className={`le-lab${ml ? " le-ml" : ""}`}>{copy.guests}</span>
                     <div>
-                      <button type="button" aria-label="Fewer guests" onClick={() => setGuests((count) => Math.max(1, count - 1))}>−</button>
+                      <button type="button" aria-label={copy.fewer} onClick={() => setGuests((count) => Math.max(1, count - 1))}>−</button>
                       <b aria-live="polite">{guests}</b>
-                      <button type="button" aria-label="More guests" onClick={() => setGuests((count) => Math.min(10, count + 1))}>+</button>
+                      <button type="button" aria-label={copy.more} onClick={() => setGuests((count) => Math.min(10, count + 1))}>+</button>
                     </div>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                    <span className="le-lab">JOINING US FOR</span>
+                    <span className={`le-lab${ml ? " le-ml" : ""}`}>{copy.joining}</span>
                     <div className="le-chips">
                       {shown.map((item) => (
                         <button
                           key={item.n}
                           type="button"
+                          className={ml && titleOf(item.n) !== item.n ? "le-ml" : undefined}
                           aria-pressed={!off.includes(item.n)}
                           onClick={() => setOff((current) => current.includes(item.n) ? current.filter((title) => title !== item.n) : [...current, item.n])}
                         >
-                          {item.n}
+                          {titleOf(item.n)}
                         </button>
                       ))}
                     </div>
@@ -540,10 +663,10 @@ export function LotusEngageInvite({
                 </>
               ) : null}
               <div>
-                <label className="le-lab" htmlFor={noteId}>A NOTE FOR THE COUPLE</label>
+                <label className={`le-lab${ml ? " le-ml" : ""}`} htmlFor={noteId}>{copy.note}</label>
                 <textarea id={noteId} className="le-field" value={note} onChange={(event) => setNote(event.target.value)} />
               </div>
-              <button type="submit" className="le-btn" style={{ minHeight: 52 }} disabled={sending}>{sending ? "SENDING…" : "SEND MY REPLY"}</button>
+              <button type="submit" className={`le-btn${ml ? " le-ml" : ""}`} style={{ minHeight: 52 }} disabled={sending}>{sending ? copy.sending : copy.send}</button>
             </>
           )}
         </form>
@@ -555,9 +678,9 @@ export function LotusEngageInvite({
           <span>{first.charAt(0)}<i>&amp;</i>{second.charAt(0)}</span>
         </div>
         <span className="le-script">{first} &amp; {second}</span>
-        <span className="le-k" style={{ color: "#8C6F6A" }}>{span} · {when.m} · {when.y}{cityOf(fields.address) ? ` · ${cityOf(fields.address).toUpperCase()}` : ""}</span>
-        <button type="button" className="le-link" onClick={replay}>↺ CLICK THE PHOTO AGAIN</button>
-        <a className="le-k le-made" href={madeWithHref("lotusengage")}>MADE WITH INVITESREADY</a>
+        <span className={`le-k${ml ? " le-ml" : ""}`} style={{ color: "#8C6F6A" }}>{span} · {stampMonth} · {when.y}{cityOf(fields.address) ? ` · ${cityOf(fields.address).toUpperCase()}` : ""}</span>
+        <button type="button" className={`le-link${ml ? " le-ml" : ""}`} onClick={replay}>{copy.again}</button>
+        <a className={`le-k le-made${ml ? " le-ml" : ""}`} href={madeWithHref("lotusengage")}>{copy.made}</a>
       </footer>
     </div>
   );

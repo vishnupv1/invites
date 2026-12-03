@@ -516,6 +516,78 @@
   .le-scroll { bottom: 27%; }
 }
 
+.le-lang {
+  position: fixed;
+  z-index: 81;
+  top: calc(14px + env(safe-area-inset-top));
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  margin: 0;
+  padding: 3px;
+  border: 1.5px solid #2c1b22;
+  border-radius: 999px;
+  background: #fffaf4;
+  box-sizing: border-box;
+}
+.le-lang.has-music { right: 62px; }
+.ed-screen > .le-lang { position: absolute; }
+.le-lang button {
+  border: 0;
+  background: transparent;
+  color: #2c1b22;
+  border-radius: 999px;
+  height: 32px;
+  padding: 0 10px;
+  font-family: "Noto Sans Malayalam", Outfit, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+.le-lang button[aria-pressed="true"] { background: #2c1b22; color: #fffaf4; }
+
+.le .le-ml,
+.le button.le-btn.le-ml,
+.le button.le-link.le-ml,
+.le a.le-link.le-ml,
+.le .le-chips button.le-ml {
+  font-family: "Noto Sans Malayalam", sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.le.is-ml .le-k { letter-spacing: 0; font-size: 13px; }
+.le.is-ml .le-intro .le-sub { font-size: 12px; letter-spacing: 0; max-width: 340px; line-height: 1.45; }
+.le.is-ml .le-tap { font-size: 13px; letter-spacing: 0; padding: 12px 16px; }
+.le.is-ml .le-scroll { font-size: 13px; letter-spacing: 0; }
+.le.is-ml .le-big { font-size: 40px; line-height: 1.4; }
+.le.is-ml h2 { font-size: 34px; line-height: 1.4; }
+.le.is-ml .le-ev .le-name.le-ml { font-size: 26px; line-height: 1.35; }
+.le.is-ml .le-dates span.le-ml { letter-spacing: 0; font-family: "Noto Sans Malayalam", sans-serif; }
+.le.is-ml .le-dd { width: 76px; }
+.le.is-ml .le-dd span { letter-spacing: 0; font-size: 12px; }
+.le.is-ml .le-clock-face span { font-size: 13px; letter-spacing: 0; max-width: 140px; text-align: center; line-height: 1.35; }
+.le.is-ml .le-box { width: auto; min-width: 84px; padding-left: 8px; padding-right: 8px; }
+.le.is-ml .le-box span { font-size: 12px; letter-spacing: 0; }
+.le.is-ml .le-seg { grid-template-columns: 1fr; }
+.le.is-ml .le-opt { font-size: 15px; line-height: 1.35; padding: 8px 14px; }
+.le.is-ml .le-btn,
+.le.is-ml .le-link,
+.le.is-ml .le-lab,
+.le.is-ml .le-err { letter-spacing: 0; }
+.le.is-ml .le-btn { font-size: 13px; }
+.le.is-ml .le-chips button.le-ml { font-size: 14px; }
+.le.is-ml .le-foot .le-k { max-width: 340px; }
+
+@container lotus-engage (min-width: 900px) {
+  .le.is-ml .le-big { font-size: 56px; }
+  .le.is-ml h2 { font-size: 46px; }
+  .le.is-ml .le-intro .le-sub { max-width: 640px; font-size: 16px; }
+}
+
 @keyframes ll-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @keyframes ll-out { to { opacity: 0; visibility: hidden; } }
 @keyframes ll-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

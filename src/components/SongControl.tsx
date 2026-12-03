@@ -3,11 +3,11 @@ import { assetUrl } from "../api";
 import { songFile } from "../data/music";
 import "./song-control.css";
 
-export function SongControl({ src }: { src: string }) {
+export function SongControl({ src, autoplay = true }: { src: string; autoplay?: boolean }) {
   const own = useRef<HTMLAudioElement>(null);
-  const want = useRef(true);
+  const want = useRef(autoplay);
   const heard = useRef(false);
-  const [on, setOn] = useState(true);
+  const [on, setOn] = useState(autoplay);
 
   function targets() {
     const file = songFile(src);
@@ -33,16 +33,22 @@ export function SongControl({ src }: { src: string }) {
   }
 
   useEffect(() => {
+    if (!autoplay && !want.current) {
+      setOn(false);
+      targets().forEach((node) => node.pause());
+      return;
+    }
     want.current = true;
     setOn(true);
     heard.current = false;
     play();
+    if (!autoplay) return;
     const onGesture = () => {
       if (want.current) play();
     };
     document.addEventListener("pointerdown", onGesture);
     return () => document.removeEventListener("pointerdown", onGesture);
-  }, [src]);
+  }, [src, autoplay]);
 
   function toggle() {
     const nodes = targets();

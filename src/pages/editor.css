@@ -235,6 +235,7 @@
   color: #7a655c;
   border: 1.5px solid #eadfce;
 }
+.ed-chip[lang="ml"] { font-family: "Noto Sans Malayalam", sans-serif; }
 .ed-chip[aria-pressed="true"] {
   background: #f3e4c4;
   color: #2c1b22;
