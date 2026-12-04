@@ -12,22 +12,22 @@ type Phase = "closed" | "opening" | "open";
 type Reply = { name: string; note: string; attending: boolean };
 
 const ART = {
-  corner: "/lotus-engage/corner.webp",
-  spray: "/lotus-engage/spray.webp",
-  wreath: "/lotus-engage/wreath.webp",
-  hands: "/lotus-engage/hands.webp",
-  frame: "/lotus-engage/frame.webp",
-  shutter: "/lotus-engage/shutter.webp",
-  shutterL: "/lotus-engage/shutter-l.webp",
-  shutterR: "/lotus-engage/shutter-r.webp",
-  room: "/lotus-engage/room.webp",
-  roomD: "/lotus-engage/room-d.webp",
-  dove: "/lotus-engage/dove.webp",
-  garland: "/lotus-engage/garland.webp",
+  corner: "/lotus/corner.webp",
+  spray: "/lotus/spray.webp",
+  wreath: "/lotus/wreath.webp",
+  hands: "/lotus/hands.webp",
+  frame: "/lotus/frame.webp",
+  shutter: "/lotus/shutter.webp",
+  shutterL: "/lotus/shutter-l.webp",
+  shutterR: "/lotus/shutter-r.webp",
+  room: "/lotus/room.webp",
+  roomD: "/lotus/room-d.webp",
+  dove: "/lotus/dove.webp",
+  garland: "/lotus/garland.webp",
 };
 
-const PHOTOS = ["/lotus-engage/photo-1.webp", "/lotus-engage/photo-2.webp", "/lotus-engage/photo-3.webp"];
-const PETALS = ["/lotus-engage/petal-1.webp", "/lotus-engage/petal-2.webp", "/lotus-engage/petal-3.webp"];
+const PHOTOS = ["/lotus/photo-1.webp", "/lotus/photo-2.webp", "/lotus/photo-3.webp"];
+const PETALS = ["/lotus/petal-1.webp", "/lotus/petal-2.webp", "/lotus/petal-3.webp"];
 const FALLS = [
   { left: "5%", size: 22, x: 40, r: 220, dur: 9, delay: 0 },
   { left: "34%", size: 30, x: -46, r: -245, dur: 11.2, delay: 0.9 },
@@ -536,8 +536,8 @@ export function LotusEngageInvite({
       <section className={`le-std${seen ? " is-in" : ""}`} id="le-std" ref={stdRef}>
         <img loading="lazy" className="le-garland" src={ART.garland} alt="" />
         <img loading="lazy" className="le-garland r le-mirror" src={ART.garland} alt="" />
-        <img loading="lazy" className="le-garden le-garden-m" src="/lotus-engage/garden.webp" alt="" />
-        <img loading="lazy" className="le-garden le-garden-d" src="/lotus-engage/garden-d.webp" alt="" />
+        <img loading="lazy" className="le-garden le-garden-m" src="/lotus/garden.webp" alt="" />
+        <img loading="lazy" className="le-garden le-garden-d" src="/lotus/garden-d.webp" alt="" />
         <img loading="lazy" className="le-dove" src={ART.dove} alt="" />
         {FALLS.map((petal, index) => (
           <img loading="lazy"

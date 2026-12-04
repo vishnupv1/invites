@@ -136,7 +136,7 @@
 }
 .le-hit { position: absolute; inset: 0; z-index: 9; border: none; background: transparent; }
 .le-a2 { position: absolute; inset: 0; z-index: 1; opacity: 0; }
-.le-view { position: absolute; left: 76.6px; top: 151.4px; width: 240.8px; height: 488.6px; background: url("/lotus-engage/view.webp") 50% 62% / cover no-repeat; }
+.le-view { position: absolute; left: 76.6px; top: 151.4px; width: 240.8px; height: 488.6px; background: url("/lotus/view.webp") 50% 62% / cover no-repeat; }
 .le-title {
   position: absolute;
   left: 90px;
@@ -203,7 +203,7 @@
   position: relative;
   overflow: hidden;
   min-height: 100dvh;
-  background: url("/lotus-engage/sky.webp") center / cover no-repeat;
+  background: url("/lotus/sky.webp") center / cover no-repeat;
 }
 .le-std img { position: absolute; pointer-events: none; }
 .le-garland { width: 108%; left: -4%; top: -10px; z-index: 2; }
@@ -327,7 +327,7 @@
 .le-ev .le-name { font-family: "Pinyon Script", cursive; font-size: 32px; line-height: 1.1; }
 .le-ev .le-time { font-family: Cinzel, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--lotus); }
 .le-ev .le-where { font-size: 17px; font-style: italic; color: var(--soft); }
-.le-gal { background: url("/lotus-engage/view.webp") center 70% / cover no-repeat; }
+.le-gal { background: url("/lotus/view.webp") center 70% / cover no-repeat; }
 .le-gal::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251, 243, 236, 0.92), rgba(251, 243, 236, 0.55) 45%, rgba(251, 243, 236, 0.15)); }
 .le-gal > * { position: relative; }
 .le-gal { padding-left: 8px; padding-right: 8px; }
@@ -375,7 +375,7 @@
   background: #fff;
   box-shadow: 0 14px 34px rgba(107, 63, 74, 0.12);
 }
-.le-venue-photo { height: 190px; background: url("/lotus-engage/garden.webp") center 60% / cover no-repeat; }
+.le-venue-photo { height: 190px; background: url("/lotus/garden.webp") center 60% / cover no-repeat; }
 .le-venue-copy { padding: 20px 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .le-venue-copy b { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 40px; line-height: 1.1; }
 .le button.le-btn {
@@ -522,7 +522,7 @@
   .le-spray { width: 780px; top: 280px; bottom: auto; left: -40px; }
   .le-spray.side-r { display: block; right: -40px; left: auto; }
   .le-spray.front { width: 1000px; left: 220px; bottom: -250px; top: auto; }
-  .le-std { min-height: 900px; background-image: url("/lotus-engage/sky-d.webp"); }
+  .le-std { min-height: 900px; background-image: url("/lotus/sky-d.webp"); }
   .le-garland { width: 54%; left: -1.4%; top: -24px; }
   .le-garland.r { display: block; right: -1.4%; left: auto; }
   .le img.le-garden-m { display: none; }
@@ -546,7 +546,7 @@
   .le-clock { width: 360px; height: 360px; }
   .le-clock-face b { font-size: 68px; }
   .le-venue { max-width: 820px; display: grid; grid-template-columns: 1.1fr 1fr; }
-  .le-venue-photo { height: auto; min-height: 300px; background-image: url("/lotus-engage/garden-d.webp"); }
+  .le-venue-photo { height: auto; min-height: 300px; background-image: url("/lotus/garden-d.webp"); }
   .le-venue-copy { justify-content: center; }
   .le-scroll { bottom: 27%; }
 }

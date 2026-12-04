@@ -89,7 +89,7 @@ export function PhotoAdjust({
             }}
           />
         </div>
-        <img className="ed-adjust-art" src="/lotus-engage/frame.webp" alt="" draggable={false} />
+        <img className="ed-adjust-art" src="/lotus/frame.webp" alt="" draggable={false} />
       </div>
       <label className="ed-adjust-zoom">
         <span>Zoom</span>
