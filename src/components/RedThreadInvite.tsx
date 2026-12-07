@@ -204,7 +204,7 @@ export function RedThreadInvite({
   onReply?: (reply: Reply) => void | Promise<unknown>;
   quiet?: boolean;
 }) {
-  useFonts("Great Vibes");
+  useFonts("Cormorant Garamond", "Playfair Display", "Pinyon Script");
   const couple = coupleOf(fields.names || "Emma & James");
   const names = [couple.left, couple.right].filter(Boolean).join(" & ");
   const headline = fields.title.trim() || "We're getting married!";
@@ -370,20 +370,24 @@ export function RedThreadInvite({
       <div className="rt-scroll" ref={scrollRef}>
         <div className="rt-paper">
           <section className={`rt-section rt-hero${opened ? " is-opened" : ""}`} id="rt-cover">
-            <p className="rt-invited rt-script">You are invited</p>
+            <p className="rt-invited">You are invited</p>
             <Pair scene="opening" ms="280" ratio="1000 / 902" className="rt-opening" label="Bride playfully pulling the groom by his red tie" />
-            <div className="rt-hero-fold">
-              <div className="rt-copy" aria-hidden={!opened}>
-                <p className="rt-eyebrow">Kindly join us</p>
-                <h1 className="rt-script">{withBreaks(headline)}</h1>
+              <div className="rt-hero-fold">
+              <div className="rt-copy">
+                <div className="rt-cover-rest" aria-hidden={!opened}>
+                  <p className="rt-eyebrow">Kindly join us</p>
+                  <h1 className="rt-calligraphy">{withBreaks(headline)}</h1>
+                </div>
                 <Names left={couple.left} right={couple.right} />
                 {when ? <p className="rt-eyebrow">{when}</p> : null}
-                <Divider />
-                <p><em>{note}</em></p>
+                <div className="rt-cover-rest" aria-hidden={!opened}>
+                  <Divider />
+                  <p><em>{note}</em></p>
+                </div>
               </div>
-              <div className="rt-gate">
-                <button className="rt-button is-primary" type="button" onClick={() => setOpened(true)}>Open invitation</button>
-              </div>
+            </div>
+            <div className="rt-gate">
+              <button className="rt-button is-primary" type="button" onClick={() => setOpened(true)}>Open invitation</button>
             </div>
           </section>
 
@@ -410,7 +414,7 @@ export function RedThreadInvite({
                 <Chapter />
                 <Pair scene="waiting" ms="420" ratio="703 / 1000" className="rt-waiting rt-reveal" label="Groom checking his watch and bride waiting" />
                 <div className="rt-copy rt-reveal">
-                  <h2 className="rt-script">Nearly Time!</h2>
+                  <h2 className="rt-title">Nearly Time!</h2>
                   <p className="rt-eyebrow">Left until the wedding</p>
                   <div className="rt-count" aria-label="Time until wedding">
                     {["Days", "Hours", "Minutes", "Seconds"].map((unit, index) => (
