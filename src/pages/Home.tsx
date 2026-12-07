@@ -227,7 +227,7 @@ export function Home({ focus }: { focus?: string }) {
               <button className="ir-namecard-go" type="submit" aria-label="Try it with your names">
                 <ArrowIcon />
               </button>
-              <p className="ir-namecard-chips">5 minutes to make · Free to try · ₹199 to publish</p>
+              <p className="ir-namecard-chips">5 minutes to make · Free to try · ₹25 to ₹230 to publish</p>
             </form>
           </div>
         </header>
@@ -288,8 +288,8 @@ export function Home({ focus }: { focus?: string }) {
         <section id="pricing" className="ir-priceband ir-reveal">
           <div className="ir-priceband-inner">
             <p className="ir-overline">Pricing</p>
-            <h2 className="ir-display">₹199, paid once</h2>
-            <p>Every design. Previewing stays free, and guests are never charged.</p>
+            <h2 className="ir-display">₹25 to ₹230, paid once</h2>
+            <p>Each design has its own price. Previewing stays free, and guests are never charged.</p>
             <PrimaryButton href="/browse">Browse templates</PrimaryButton>
           </div>
         </section>
@@ -346,7 +346,7 @@ export function Home({ focus }: { focus?: string }) {
 
         {showSticky ? (
           <div className="ir-home-sticky">
-            <StickyFooterCTA href="/browse" label="Browse templates" note="₹199, paid once" />
+            <StickyFooterCTA href="/browse" label="Browse templates" note="₹25 to ₹230, paid once" />
             {/* <StickyFooterCTA href="/browse" label="Browse templates" note="Free until you publish" /> */}
           </div>
         ) : null}

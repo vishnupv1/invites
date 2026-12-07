@@ -559,7 +559,7 @@ export function CreateGuest() {
                   ← {event.label} · change
                 </button>
                 <h1>Pick a template you love</h1>
-                <p className="cg-muted">Every template is free to customise. Publishing is ₹199, paid once.</p>
+                <p className="cg-muted">Every template is free to customise. Publishing is ₹25 to ₹230, paid once.</p>
                 {/* <p className="cg-muted">Every template is free to customise. Premium ones are paid only when you publish.</p> */}
               </div>
               {/* <div className="cg-pills" role="group" aria-label="Price">
