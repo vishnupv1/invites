@@ -356,7 +356,7 @@ export function SatinBowInvite({
           <div className="sb-scene">
             <div className="sb-card">
               <img className="sb-card-corner tl" src={`${ART}/corner.webp`} alt="" />
-              <img className="sb-card-corner br" src={`${ART}/corner.webp`} alt="" />
+              <img className="sb-card-corner is-br" src={`${ART}/corner.webp`} alt="" />
               <span className="sb-dear sb-reveal a1">Dear guest</span>
               <span className="sb-serif sb-joy sb-reveal a2">with joy in our hearts,<br />we invite you to celebrate</span>
               <div className="sb-locket sb-reveal a3">
@@ -407,7 +407,7 @@ export function SatinBowInvite({
           <section className="sb-hero" id="sb-hero">
             <Petals far="904px" />
             <img className="sb-hero-corner tl" src={`${ART}/corner.webp`} alt="" />
-            <img className="sb-hero-corner br" src={`${ART}/corner.webp`} alt="" />
+            <img className="sb-hero-corner is-br" src={`${ART}/corner.webp`} alt="" />
             <Flies />
             <span className="sb-kicker">{fields.hosts || "Together with their families"}</span>
             <div className="sb-names">
@@ -518,7 +518,7 @@ export function SatinBowInvite({
 
           <section className="sb-rsvp" id="rsvp">
             <img className="sb-rsvp-corner tl" src={`${ART}/corner.webp`} alt="" />
-            <img className="sb-rsvp-corner br" src={`${ART}/corner.webp`} alt="" />
+            <img className="sb-rsvp-corner is-br" src={`${ART}/corner.webp`} alt="" />
             <div className="sb-rsvp-head">
               <span>Kindly reply</span>
               <h2>Will you join us?</h2>
