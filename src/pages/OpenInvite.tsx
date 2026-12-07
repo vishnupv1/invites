@@ -43,6 +43,7 @@ import { SecretGardenInvite } from "../components/SecretGardenInvite";
 import { SageInvite } from "../components/SageInvite";
 import { PeonyInvite } from "../components/PeonyInvite";
 import { DeepamInvite } from "../components/DeepamInvite";
+import { RedThreadInvite } from "../components/RedThreadInvite";
 import { WeddingRideInvite } from "../components/WeddingRideInvite";
 import { StarryFairytaleInvite } from "../components/StarryFairytaleInvite";
 import { PeaceInvite } from "../components/PeaceInvite";
@@ -108,6 +109,7 @@ export function OpenInvite() {
       {template.style === "sage" ? <SageInvite fields={fields} /> : null}
       {template.style === "peony" ? <PeonyInvite fields={fields} /> : null}
       {template.style === "deepam" ? <DeepamInvite fields={fields} /> : null}
+      {template.style === "redthread" ? <RedThreadInvite fields={fields} /> : null}
       {template.style === "raas" ? <RaasInvite fields={fields} /> : null}
       {template.style === "starryfairytale" ? <StarryFairytaleInvite fields={fields} /> : null}
     </div>

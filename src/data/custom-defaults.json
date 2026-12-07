@@ -1,4 +1,16 @@
 {
+  "redthread": {
+    "story": [
+      { "year": "", "title": "The allotment", "text": "We met on a rainy Saturday at a friend's allotment, both holding the wrong end of a hosepipe." },
+      { "year": "", "title": "The years between", "text": "Coffee turned into dinner, and dinner turned into seven years of long walks, burnt toast and far too many houseplants." },
+      { "year": "", "title": "The apple tree", "text": "Last spring, under the old apple tree where it all began, James asked and Emma said yes before he had finished the question. We would love you to celebrate with us." }
+    ],
+    "programme": [
+      { "kick": "Please be seated by 13:45", "title": "Ceremony", "time": "14:00", "text": "St Oswald's Chapel" },
+      { "kick": "Canapés and a string quartet on the terrace", "title": "Drinks reception", "time": "15:30", "text": "Ashcombe House" },
+      { "kick": "Dinner, speeches and dancing", "title": "Dinner & dancing", "time": "18:00", "text": "Ashcombe House" }
+    ]
+  },
   "secretgarden": {
     "programme": [
       { "kick": "Saturday, 16 October", "title": "Welcome drinks", "time": "3:30 PM", "text": "Meet us in the gardens.", "note": "" },

@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { InviteView } from "../components/InviteView";
 import { getTemplate, sampleFor } from "../data/templates";
 
-const OPENER = /^(break the seal|open invitation|open the invitation|tear open|untie the ribbon|light the lantern|pull the rope|open the doors|enter the invitation|lift the veil|open the door|open your gift|reveal the date|tap the bottle|tap the seal)/i;
+const OPENER = /^(break the seal|open invitation|open the invitation|tear open|untie the ribbon|light the lantern|pull the rope|pull to open|open the doors|enter the invitation|lift the veil|open the door|open your gift|reveal the date|tap the bottle|tap the seal)/i;
 const GUARD = Symbol.for("ir.embedScrollGuard");
 
 function controlName(button: HTMLButtonElement) {
@@ -79,7 +79,8 @@ export function EmbedInvite() {
         play = window.setTimeout(attempt, 50);
         return;
       }
-      if (opener) press(opener);
+      if (!opener) return;
+      press(opener);
       again = window.setTimeout(() => setTake((value) => value + 1), 7000);
     };
     play = window.setTimeout(attempt, 400);

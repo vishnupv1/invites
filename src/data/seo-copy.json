@@ -40,6 +40,12 @@
     }
   },
   "templates": {
+    "redthread": {
+      "heading": "The Red Thread wedding invitation",
+      "title": "The Red Thread – Paper Wedding Invitation | InvitesReady",
+      "description": "Pull a red tie and a paper wedding invitation opens. Animated opening, RSVP on the page, share on WhatsApp. ₹199 one-time.",
+      "lead": "A red tie, a paper invitation, and a day drawn in ink. Made for a wedding at St Oswald's Chapel."
+    },
     "gazal": {
       "heading": "Emerald nikah and walima invitation",
       "title": "Gazal – Emerald Nikah Invitation | InvitesReady",
@@ -364,6 +370,7 @@
       "description": "Animated digital wedding invitations. One link for the schedule and venue. Guests RSVP with no app. Share on WhatsApp. ₹199, paid once.",
       "lead": "Digital wedding invitations for a garden, a beach, a floral day, or a palace door. Pick a design, add your details, and share one link. Guests RSVP in the browser.",
       "templates": [
+        "redthread",
         "deepam",
         "peony",
         "sage",

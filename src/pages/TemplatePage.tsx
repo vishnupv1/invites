@@ -55,6 +55,7 @@ import { SecretGardenInvite } from "../components/SecretGardenInvite";
 import { SageInvite } from "../components/SageInvite";
 import { PeonyInvite } from "../components/PeonyInvite";
 import { DeepamInvite } from "../components/DeepamInvite";
+import { RedThreadInvite } from "../components/RedThreadInvite";
 import { WeddingRideInvite } from "../components/WeddingRideInvite";
 import { StarryFairytaleInvite } from "../components/StarryFairytaleInvite";
 import { PeaceInvite } from "../components/PeaceInvite";
@@ -178,6 +179,8 @@ function GuestPreview({ template, fields, swatch, lang }: { template: Template; 
       return <PeonyInvite fields={fields} />;
     case "deepam":
       return <DeepamInvite fields={fields} />;
+    case "redthread":
+      return <RedThreadInvite fields={fields} />;
     case "raas":
       return <RaasInvite fields={fields} />;
     case "weddingride":

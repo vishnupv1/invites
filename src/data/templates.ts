@@ -8,6 +8,7 @@ const META = catalogMeta as Record<string, TemplateMeta>;
 
 /** When each design was first added. Newer dates sort first in every catalog. */
 const TEMPLATE_CREATED: Record<string, string> = {
+  redthread: "2026-12-07T19:11:00+05:30",
   lotusengage: "2026-12-03T23:00:00+05:30",
   deepam: "2026-11-23T11:53:00+05:30",
   peony: "2026-11-22T22:16:00+05:30",
@@ -88,6 +89,37 @@ function sample(
 }
 
 export const TEMPLATES: Template[] = [
+  {
+    id: "redthread",
+    name: "The Red Thread",
+    style: "redthread",
+    price: 199,
+    free: false,
+    events: ["marriage"],
+    tagline: "Wedding",
+    description: "Pull a red tie and a paper wedding invitation opens onto the day, a countdown, photographs, and a reply.",
+    asks: { photos: 3, audio: false, location: false },
+    meta: META.redthread,
+    samples: {
+      marriage: sample("marriage", {
+        hosts: "Together with their\nfamilies",
+        names: "Emma & James",
+        title: "We're getting\nmarried!",
+        detail: "Mr & Mrs David Clarke",
+        date: "2027-11-18",
+        time: "14:00",
+        venue: "St Oswald's Chapel",
+        address: "",
+        message: "We would love you to join us.",
+        dress: "Elegant festive attire · Suits or smart formals",
+        rsvpBy: "2027-11-11",
+        receptionTime: "18:00",
+        receptionVenue: "Ashcombe House",
+        receptionAddress: "",
+        lines: linesFor("redthread"),
+      }),
+    },
+  },
   {
     id: "deepam",
     name: "Deepam",

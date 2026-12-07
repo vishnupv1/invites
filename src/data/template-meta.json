@@ -1,4 +1,34 @@
 {
+  "redthread": {
+    "names": "couple",
+    "ceremony": "Ceremony",
+    "reception": "Dinner & dancing",
+    "themes": [{ "id": "redthread", "name": "The Red Thread" }],
+    "defaultTheme": "redthread",
+    "shots": [
+      { "label": "A quiet walk" },
+      { "label": "The two of us" },
+      { "label": "With everyone" }
+    ],
+    "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
+    "components": [
+      { "id": "opening", "label": "The cover", "configurable": false, "fields": [] },
+      { "id": "line", "label": "Headline", "configurable": true, "fields": ["title"] },
+      { "id": "message", "label": "Cover note", "configurable": true, "fields": ["message"] },
+      { "id": "hosts", "label": "Families", "configurable": true, "fields": ["hosts"] },
+      { "id": "detail", "label": "Parents", "configurable": true, "fields": ["detail"] },
+      { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
+      { "id": "when", "label": "Wedding day", "configurable": true, "fields": ["date", "time"] },
+      { "id": "ceremony", "label": "Ceremony", "configurable": true, "fields": ["venue", "address"] },
+      { "id": "reception", "label": "Dinner & dancing", "configurable": true, "fields": ["receptionTime", "receptionVenue", "receptionAddress"] },
+      { "id": "programme", "label": "The day", "configurable": true, "fields": ["lines"] },
+      { "id": "story", "label": "Our story", "configurable": true, "fields": ["lines"] },
+      { "id": "dress", "label": "Dress code", "configurable": true, "fields": ["dress"] },
+      { "id": "gallery", "label": "Our moments", "configurable": true, "fields": ["photos"] },
+      { "id": "countdown", "label": "Countdown", "configurable": false, "fields": [] },
+      { "id": "rsvp", "label": "Reply", "configurable": true, "fields": ["rsvpBy"] }
+    ]
+  },
   "deepam": {
     "names": "couple",
     "ceremony": "Muhurtham",

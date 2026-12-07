@@ -48,6 +48,7 @@ import { SecretGardenInvite } from "./SecretGardenInvite";
 import { SageInvite } from "./SageInvite";
 import { PeonyInvite } from "./PeonyInvite";
 import { DeepamInvite } from "./DeepamInvite";
+import { RedThreadInvite } from "./RedThreadInvite";
 import { WeddingRideInvite } from "./WeddingRideInvite";
 import { StarryFairytaleInvite } from "./StarryFairytaleInvite";
 import { PeaceInvite } from "./PeaceInvite";
@@ -491,6 +492,9 @@ export function InviteSite({
   }
   if (template.style === "deepam") {
     return <DeepamInvite fields={fields} onReply={onReply} />;
+  }
+  if (template.style === "redthread") {
+    return <RedThreadInvite fields={fields} onReply={onReply} />;
   }
   if (template.style === "raas") {
     return <RaasInvite fields={fields} onReply={onReply} />;

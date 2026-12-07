@@ -32,14 +32,23 @@ const PUFFS = [
   ["110px", "-120px", "1.8", "3.2s", "4.8s"],
 ] as const;
 const FOGS = ["4.6s", "4.78s", "4.96s", "5.14s", "5.32s", "5.5s", "5.68s"];
+const FOG_AT = [
+  ["50%", "48%"],
+  ["16%", "18%"],
+  ["84%", "16%"],
+  ["12%", "78%"],
+  ["88%", "74%"],
+  ["50%", "8%"],
+  ["46%", "92%"],
+] as const;
 const FOG_SHIFT = [
-  ["-82px", "19px"],
-  ["54px", "272px"],
-  ["-160px", "180px"],
-  ["74px", "-107px"],
-  ["-43px", "188px"],
-  ["-140px", "-80px"],
-  ["35px", "240px"],
+  ["-24px", "10px"],
+  ["36px", "-28px"],
+  ["-30px", "24px"],
+  ["20px", "18px"],
+  ["-18px", "-16px"],
+  ["14px", "22px"],
+  ["-12px", "-20px"],
 ] as const;
 const BIRDS = [
   { src: `${ART}/dove.webp`, left: "8%", top: "12%", width: 40, r: "-20deg", a1: "-47px", b1: "64px", a2: "-81px", b2: "38px", a3: "-55px", b3: "72px", dur: "14s", delay: "0s", flap: "0.35s" },
@@ -219,7 +228,7 @@ export function WeddingRideInvite({
             <img key={delay} className="wr-puff" src={`${ART}/puff.webp`} alt="" style={{ ["--px" as string]: px, ["--py" as string]: py, ["--ps" as string]: ps, ["--dur" as string]: dur, ["--delay" as string]: delay }} />
           ))}
           {FOGS.map((delay, index) => (
-            <img key={delay} className="wr-cloud" src={`${ART}/fog.webp`} alt="" style={{ ["--fx" as string]: FOG_SHIFT[index][0], ["--fy" as string]: FOG_SHIFT[index][1], ["--delay" as string]: delay }} />
+            <img key={delay} className="wr-cloud" src={`${ART}/fog.webp`} alt="" style={{ ["--x" as string]: FOG_AT[index][0], ["--y" as string]: FOG_AT[index][1], ["--fx" as string]: FOG_SHIFT[index][0], ["--fy" as string]: FOG_SHIFT[index][1], ["--delay" as string]: delay }} />
           ))}
         </div>
         <div className="wr-details">

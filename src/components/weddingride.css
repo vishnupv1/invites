@@ -57,13 +57,29 @@
 }
 .wr-car img { position: relative; width: 100%; height: auto; animation: wr-idle 0.35s linear infinite; animation-delay: 3.2s; }
 
-.wr-fog { position: absolute; z-index: 7; inset: 0; pointer-events: none; animation: wr-clear 2.4s ease-in forwards; animation-delay: 6.6s; }
+.wr-fog {
+  position: absolute; z-index: 7; inset: 0; overflow: hidden; pointer-events: none;
+  animation: wr-clear 2.4s ease-in forwards; animation-delay: 6.6s;
+}
+.wr-fog::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background-color: #f3eee6;
+  background-image: url("/weddingride/fog.webp"), url("/weddingride/fog.webp"), url("/weddingride/fog.webp");
+  background-repeat: no-repeat;
+  background-size: 170% 78%, 170% 78%, 190% 92%;
+  background-position: center top, center bottom, center center;
+  opacity: 0;
+  animation: wr-mist 1.15s ease forwards;
+  animation-delay: 4.15s;
+}
 .wr-puff, .wr-cloud {
-  position: absolute; left: 61%; top: 28%; opacity: 0;
+  position: absolute; left: var(--x, 61%); top: var(--y, 28%); opacity: 0;
   transform: translate(-50%, -50%) scale(0.12);
 }
 .wr-puff { width: 34%; max-width: 150px; animation: wr-puff var(--dur, 2.4s) ease-out forwards; animation-delay: var(--delay, 3.4s); }
-.wr-cloud { width: 130%; max-width: 560px; animation: wr-fog 2.6s cubic-bezier(.2, .6, .3, 1) forwards; animation-delay: var(--delay, 4.6s); }
+.wr-cloud { width: max(190%, 120vh); max-width: none; animation: wr-fog 2.6s cubic-bezier(.2, .6, .3, 1) forwards; animation-delay: var(--delay, 4.6s); }
 
 .wr-details { position: absolute; inset: 0; z-index: 4; }
 .wr.is-open .wr-details { animation: wr-lift 1.1s cubic-bezier(.6, 0, .4, 1) forwards; }
@@ -98,12 +114,39 @@
 .wr-where { font-size: 12px; color: var(--muted); line-height: 1.45; animation: wr-up 0.8s ease both 9.7s; }
 
 .wr-ribbon {
-  --img-h: 118%;
-  --img-top: -9.8%;
-  position: absolute; z-index: 5; left: 63.3%; top: 0; width: 35.9%; height: 100%; pointer-events: none;
+  --w: min(62vw, 242px);
+  --bow: 50%;
+  position: absolute; z-index: 5; top: 0; height: 100%; pointer-events: none;
+  width: var(--w);
+  left: calc(79% - var(--w) / 2);
 }
 .wr-rib { position: absolute; inset: 0; }
-.wr-rib img { position: absolute; left: 0; top: var(--img-top); width: 100%; height: var(--img-h); object-fit: fill; }
+.wr-rib::before,
+.wr-rib::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-image: url("/weddingride/ribbon.webp");
+  background-repeat: no-repeat;
+}
+.wr-rib::before {
+  top: -4%;
+  height: calc(var(--bow) + 4% - 0.105 * (var(--w) * 1024 / 409));
+  background-position: center top;
+  background-size: 100% 247%;
+}
+.wr-rib::after {
+  top: calc(var(--bow) + 0.09 * (var(--w) * 1024 / 409) - 6px);
+  bottom: -4%;
+  background-position: center bottom;
+  background-size: 100% 250%;
+}
+.wr-rib img {
+  position: absolute; left: 0; width: 100%; height: auto; aspect-ratio: 409 / 1024;
+  top: calc(var(--bow) - 0.51 * (var(--w) * 1024 / 409));
+  clip-path: inset(40.5% 0 40% 0);
+}
 .wr-rib-top { clip-path: inset(0 0 calc(100% - var(--cut)) 0); transform-origin: 50% 0; animation: wr-in 1s ease both 6.6s; }
 .wr-rib-bot { clip-path: inset(var(--cut) 0 0 0); transform-origin: 50% 100%; animation: wr-in 1s ease both 6.6s; }
 .wr.is-snip .wr-rib-top, .wr.is-cut .wr-rib-top, .wr.is-open .wr-rib-top { animation: wr-cutL 1.1s cubic-bezier(.5, 0, .6, 1) forwards; }
@@ -263,8 +306,9 @@
 @keyframes wr-out { to { opacity: 0; visibility: hidden; } }
 @keyframes wr-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes wr-puff { 0% { transform: translate(-50%, -50%) scale(0.12); opacity: 0; } 12% { opacity: 0.95; } 100% { transform: translate(calc(-50% + var(--px)), calc(-50% + var(--py))) scale(var(--ps)); opacity: 0.95; } }
-@keyframes wr-fog { 0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--fx)), calc(-50% + var(--fy))) scale(1.9); opacity: 1; } }
-@keyframes wr-clear { to { opacity: 0; transform: scale(1.15); } }
+@keyframes wr-fog { 0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; } 18% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--fx)), calc(-50% + var(--fy))) scale(2.35); opacity: 1; } }
+@keyframes wr-mist { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wr-clear { to { opacity: 0; transform: scale(1.08); } }
 @keyframes wr-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes wr-pop { 0% { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes wr-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
@@ -293,7 +337,7 @@
   .wr-stage { background-image: url("/weddingride/scene-d.webp"); }
   .wr-car { width: 16%; max-width: 220px; left: 40%; top: 16%; }
   .wr-card { left: 50%; top: 14%; width: 340px; max-width: none; margin-left: -170px; }
-  .wr-ribbon { left: 68.1%; width: 13.9%; }
+  .wr-ribbon { --w: 268px; left: calc(74% - var(--w) / 2); }
   .wr-sci { left: 60%; top: calc(var(--cut) - 8%); width: 24%; }
   .wr-sci img { transform: none; animation-name: wr-nudge-d; }
   .wr.is-snip .wr-sci img { animation-name: wr-snip-d; }
