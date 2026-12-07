@@ -12,9 +12,9 @@ import {
   forgetCapturedPayment,
   keepProofAfterFailure,
   readCapturedPayment,
-  recoveryMode,
   rememberCapturedPayment,
   requestStatus,
+  sameCheckoutQuote,
 } from "../lib/payment-recovery";
 import { useSession } from "../session";
 import type { Template } from "../types";
@@ -151,9 +151,16 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
   const [serverHold, setServerHold] = useState<ServerHold | null>(null);
   const [error, setError] = useState(() => (readCapturedPayment(sessionStorage, template.id) ? RECOVERY : ""));
   const busy = useRef(false);
+  const appliedRef = useRef(applied);
   const listPrice = template.free ? 0 : template.price;
   const saved = discountRupees(listPrice, applied?.percent ?? 0);
   const total = listPrice - saved;
+  const quote = { coupon: applied?.code ?? "", amount: Math.round(total * 100) };
+  const resumeUnpaid = serverHold?.kind === "unpaid" && sameCheckoutQuote(serverHold, quote);
+
+  useEffect(() => {
+    appliedRef.current = applied;
+  }, [applied]);
 
   useEffect(() => {
     if (host?.name) setName((current) => current || host.name);
@@ -173,6 +180,10 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
           setServerHold({ kind: "captured", attemptId: preview.attemptId, coupon: preview.coupon, amount: preview.amount, currency: preview.currency });
           setError(RECOVERY);
         } else if (preview.state === "unpaid") {
+          const offer = appliedRef.current;
+          const due = listPrice - discountRupees(listPrice, offer?.percent ?? 0);
+          const next = { coupon: offer?.code ?? "", amount: Math.round(due * 100) };
+          if (offer && !sameCheckoutQuote({ coupon: preview.coupon, amount: preview.amount }, next)) return;
           setServerHold({
             kind: "unpaid",
             attemptId: preview.attemptId,
@@ -213,7 +224,7 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
     return () => {
       cancel = true;
     };
-  }, [signedIn, template.id]);
+  }, [signedIn, template.id, listPrice]);
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -243,9 +254,14 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
     setCouponError("");
     try {
       const result = await verifyCoupon(code);
+      const next = { code: result.code, percent: result.percent ?? 100 };
+      appliedRef.current = next;
+      const due = listPrice - discountRupees(listPrice, next.percent);
+      const nextQuote = { coupon: next.code, amount: Math.round(due * 100) };
       setCoupon("");
-      setApplied({ code: result.code, percent: result.percent ?? 100 });
+      setApplied(next);
       setError("");
+      setServerHold((current) => (current?.kind === "unpaid" && !sameCheckoutQuote(current, nextQuote) ? null : current));
     } catch (reason) {
       setApplied(null);
       setCouponError(reason instanceof Error ? reason.message : "That code isn’t valid. Check the spelling and try again.");
@@ -270,7 +286,7 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
     if (!beginFinalization(busy)) return;
     setSubmitting(true);
     setError("");
-    const mode = recoveryMode(captured, serverHold && serverHold.kind !== "support" && serverHold.kind !== "wait" && serverHold.kind !== "completed" ? serverHold : serverHold?.kind === "completed" ? { kind: "captured" } : null);
+    let charged = total;
     try {
       if (!getToken()) {
         await ensureSession(email.trim(), name.trim());
@@ -288,19 +304,26 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
             ? { kind: "captured", attemptId: preview.attemptId, coupon: preview.coupon, amount: preview.amount, currency: preview.currency }
             : { kind: "completed", coupon: preview.coupon, amount: preview.amount, currency: preview.currency, paymentId: preview.paymentId });
           setError(RECOVERY);
+          return;
         } else if (preview.state === "unpaid") {
-          setServerHold({
-            kind: "unpaid",
-            attemptId: preview.attemptId,
-            coupon: preview.coupon,
-            orderId: preview.orderId,
-            amount: preview.amount,
-            currency: preview.currency,
-            keyId: preview.keyId,
-          });
-          setError(RESUME);
-        }
-        return;
+          const dueNow = listPrice - discountRupees(listPrice, applied?.percent ?? 0);
+          const nextQuote = { coupon: applied?.code ?? "", amount: Math.round(dueNow * 100) };
+          if (applied && !sameCheckoutQuote({ coupon: preview.coupon, amount: preview.amount }, nextQuote)) {
+            setServerHold(null);
+          } else {
+            setServerHold({
+              kind: "unpaid",
+              attemptId: preview.attemptId,
+              coupon: preview.coupon,
+              orderId: preview.orderId,
+              amount: preview.amount,
+              currency: preview.currency,
+              keyId: preview.keyId,
+            });
+            setError(RESUME);
+            return;
+          }
+        } else return;
       }
       if (serverHold?.kind === "support") return;
       if (serverHold?.kind === "completed" || serverHold?.kind === "captured") {
@@ -328,8 +351,26 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
         });
         return;
       }
+      let offer = applied;
+      if (!offer && coupon.trim()) {
+        try {
+          const result = await verifyCoupon(coupon.trim());
+          offer = { code: result.code, percent: result.percent ?? 100 };
+          appliedRef.current = offer;
+          setCoupon("");
+          setApplied(offer);
+          setCouponError("");
+        } catch (reason) {
+          setApplied(null);
+          setCouponError(reason instanceof Error ? reason.message : "That code isn’t valid. Check the spelling and try again.");
+          return;
+        }
+      }
+      const due = listPrice - discountRupees(listPrice, offer?.percent ?? 0);
+      charged = due;
+      const dueQuote = { coupon: offer?.code ?? "", amount: Math.round(due * 100) };
       const finishing = checkoutAction(captured) === "finalize";
-      if (total === 0 && mode === "new") {
+      if (due === 0 && !finishing) {
         trackEvent("begin_checkout", {
           currency: "INR",
           value: 0,
@@ -337,20 +378,22 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
           template_name: template.name,
           items: checkoutItems(0),
         });
-        await onPurchased(applied?.code);
+        await onPurchased(offer?.code);
         trackPurchase({
           templateId: template.id,
           templateName: template.name,
           value: 0,
           currency: "INR",
-          coupon: applied?.code,
+          coupon: offer?.code,
           items: checkoutItems(0),
         });
         return;
       }
       let payment = captured?.payment;
-      const couponCode = finishing ? captured?.coupon || undefined : serverHold?.kind === "unpaid" ? serverHold.coupon || undefined : applied?.code;
-      if (mode === "unpaid" && serverHold?.kind === "unpaid") {
+      const resume = !finishing && serverHold?.kind === "unpaid" && sameCheckoutQuote(serverHold, dueQuote);
+      const couponCode = finishing ? captured?.coupon || undefined : resume && serverHold?.kind === "unpaid" ? serverHold.coupon || undefined : offer?.code;
+      if (resume && serverHold?.kind === "unpaid") {
+        charged = serverHold.amount / 100;
         await loadRazorpay();
         if (!window.Razorpay) throw new Error("Could not open Razorpay. Try again.");
         payment = await openRazorpay({
@@ -363,27 +406,28 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
         rememberCapturedPayment(sessionStorage, held);
         setCaptured(held);
       } else if (!finishing) {
-      const order = await createPaymentOrder(template.id, applied?.code);
-      if (order.action === "recover") {
-        setServerHold({ kind: "captured", attemptId: order.attemptId, coupon: applied?.code ?? "", amount: total * 100, currency: "INR" });
-        setError(RECOVERY);
-        return;
-      }
-      if (!order.reused && emitsBeginCheckout("new")) {
-        trackEvent("begin_checkout", {
-          currency: "INR",
-          value: total,
-          template_id: template.id,
-          template_name: template.name,
-          items: checkoutItems(total),
-        });
-      }
-      await loadRazorpay();
-      if (!window.Razorpay) throw new Error("Could not open Razorpay. Try again.");
-      payment = await openRazorpay(order, name, email, phone, template.name);
-      const held = { templateId: template.id, coupon: applied?.code ?? "", payment };
-      rememberCapturedPayment(sessionStorage, held);
-      setCaptured(held);
+        const order = await createPaymentOrder(template.id, offer?.code);
+        if (order.action === "recover") {
+          setServerHold({ kind: "captured", attemptId: order.attemptId, coupon: offer?.code ?? "", amount: dueQuote.amount, currency: "INR" });
+          setError(RECOVERY);
+          return;
+        }
+        charged = order.amount / 100;
+        if (!order.reused && emitsBeginCheckout("new")) {
+          trackEvent("begin_checkout", {
+            currency: "INR",
+            value: charged,
+            template_id: template.id,
+            template_name: template.name,
+            items: checkoutItems(charged),
+          });
+        }
+        await loadRazorpay();
+        if (!window.Razorpay) throw new Error("Could not open Razorpay. Try again.");
+        payment = await openRazorpay(order, name, email, phone, template.name);
+        const held = { templateId: template.id, coupon: offer?.code ?? "", payment };
+        rememberCapturedPayment(sessionStorage, held);
+        setCaptured(held);
       }
       if (!payment) throw new Error("Could not open Razorpay. Try again.");
       await verifyPayment(payment);
@@ -393,18 +437,18 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
       trackPurchase({
         templateId: template.id,
         templateName: template.name,
-        value: total,
+        value: charged,
         currency: "INR",
         transactionId: payment.razorpay_payment_id,
         coupon: couponCode,
-        items: checkoutItems(total),
+        items: checkoutItems(charged),
       });
     } catch (reason) {
       const stop = reason as Partial<CheckoutStop>;
       if (stop.outcome === "cancelled" || stop.outcome === "failed") {
         trackPaymentOutcome(stop.outcome, {
           templateId: template.id,
-          value: total,
+          value: charged,
           currency: "INR",
           errorCode: safeErrorCode(stop.errorCode),
         });
@@ -438,7 +482,16 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
         <strong>{applied.code} applied</strong>
         <small>You save {rupees(saved)}</small>
       </span>
-      <button type="button" onClick={() => setApplied(null)}>Remove</button>
+      <button type="button" onClick={() => {
+        const full = { coupon: "", amount: Math.round(listPrice * 100) };
+        const keepUnpaid = serverHold?.kind === "unpaid" && sameCheckoutQuote(serverHold, full);
+        appliedRef.current = null;
+        setApplied(null);
+        if (!keepUnpaid && serverHold?.kind === "unpaid") {
+          setServerHold(null);
+          setError((message) => (message === RESUME ? "" : message));
+        }
+      }}>Remove</button>
     </div>
   ) : (
     <>
@@ -451,6 +504,11 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
           }}
           placeholder="Have a coupon code?"
           autoComplete="off"
+          onKeyDown={(event) => {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            void applyCoupon();
+          }}
           aria-label="Coupon code"
           aria-invalid={couponError ? true : undefined}
           className={couponError ? "is-bad" : undefined}
@@ -471,7 +529,7 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
         ? "Check again"
         : captured || serverHold?.kind === "captured" || serverHold?.kind === "completed"
           ? "Finish unlocking"
-          : serverHold?.kind === "unpaid"
+          : resumeUnpaid
             ? "Continue payment"
             : total
               ? `Pay ${rupees(total)}`

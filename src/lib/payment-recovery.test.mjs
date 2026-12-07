@@ -10,6 +10,7 @@ import {
   readCapturedPayment,
   recoveryMode,
   rememberCapturedPayment,
+  sameCheckoutQuote,
 } from "./payment-recovery.ts";
 import { purchaseEventKey } from "./purchase-event-key.ts";
 
@@ -94,6 +95,14 @@ test("a second finish click is ignored while the first is still running", () => 
   assert.equal(beginFinalization(gate), false);
   assert.equal(checkoutAction(readCapturedPayment(store, "bloom")), "finalize");
   assert.equal(readCapturedPayment(store, "bloom").payment.razorpay_order_id, "order_test");
+});
+
+test("an unpaid order is resumed only when the coupon and amount still match", () => {
+  const full = { coupon: "", amount: 19900 };
+  assert.equal(sameCheckoutQuote(full, { coupon: "", amount: 19900 }), true);
+  assert.equal(sameCheckoutQuote(full, { coupon: "WELCOME27", amount: 0 }), false);
+  assert.equal(sameCheckoutQuote(full, { coupon: "ADITYA50", amount: 9900 }), false);
+  assert.equal(sameCheckoutQuote({ coupon: "ADITYA50", amount: 9900 }, { coupon: "ADITYA50", amount: 9900 }), true);
 });
 
 test("a cleared session recovers from the server attempt and does not start checkout again", () => {

@@ -68,6 +68,13 @@ export function emitsBeginCheckout(mode: RecoveryMode) {
   return mode === "new";
 }
 
+export function sameCheckoutQuote(
+  held: { coupon: string; amount: number },
+  next: { coupon: string; amount: number },
+) {
+  return held.coupon === next.coupon && held.amount === next.amount;
+}
+
 const UNRECOVERABLE_PROOF = new Set([
   "Razorpay could not verify that payment.",
   "That payment does not match this purchase.",
