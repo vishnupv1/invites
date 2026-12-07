@@ -98,6 +98,14 @@
 .rt-waiting { width: min(62%, 240px); }
 .rt-gifts { width: min(100%, 420px); }
 .rt-proposal { width: min(100%, 430px); }
+.rt-scene-art {
+  display: block;
+  width: min(74%, 270px);
+  height: auto;
+  max-height: 36cqh;
+  object-fit: contain;
+}
+.rt-postbox-art { width: min(82%, 300px); max-height: 39cqh; }
 
 .rt-copy {
   display: flex;
@@ -256,7 +264,11 @@
 .rt-count small { font-size: 9px; letter-spacing: 0.12em; }
 
 .rt-timeline { width: min(100%, 430px); display: grid; justify-items: center; }
+.rt-stem { color: var(--red); margin-bottom: -10px; }
+.rt-stem svg { width: 20px; height: 18px; display: block; }
+.rt-stem path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
 .rt-event {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 6px;
@@ -265,20 +277,32 @@
 .rt-event::before {
   content: "";
   display: block;
-  height: 43px;
+  order: -2;
+  height: 36px;
   width: 1px;
   background: var(--red);
-  margin-bottom: 4px;
 }
 .rt-event::after {
   content: "";
+  order: -1;
   height: 7px;
   width: 7px;
   border-radius: 50%;
   background: var(--red);
-  order: -1;
-  margin-bottom: -11px;
+  margin-top: -4px;
   z-index: 1;
+}
+.rt-later {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 14px);
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
 }
 .rt-event time { font-size: 36px; line-height: 1; }
 .rt-event h3 {
@@ -336,7 +360,6 @@
 .rt-menu small { color: var(--muted); }
 .rt-field input#rt-name { font-family: "Great Vibes", cursive; font-size: 32px; line-height: 1.2; }
 
-.rt-stamp { width: 100px; height: 140px; }
 .rt-letter {
   width: min(100%, 440px);
   border: 1px solid var(--line);
@@ -423,16 +446,6 @@
 
 .rt.is-motion .rt-reveal:not(.is-seen) { opacity: 0; transform: translateY(14px); }
 .rt-reveal { transition: opacity 0.65s ease, transform 0.65s ease; }
-.rt.is-motion .rt-step {
-  animation: rt-step-in linear both;
-  animation-timeline: view();
-  animation-range: entry 0% contain 35%;
-}
-.rt.is-paused .rt-step { animation: none; }
-@keyframes rt-step-in {
-  from { opacity: 0; transform: translateY(36px); }
-  to { opacity: 1; transform: none; }
-}
 .rt.is-opening .rt-opening { animation: rt-pull 0.8s ease forwards; }
 .rt.is-paused .rt-opening { animation: none; }
 @keyframes rt-pull { to { transform: translateX(-12px); opacity: 0.65; } }

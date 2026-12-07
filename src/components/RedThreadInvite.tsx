@@ -59,6 +59,22 @@ function clock(value: string) {
   return `${match[1].padStart(2, "0")}:${match[2]}`;
 }
 
+function laterThan(from: string, to: string) {
+  const minutes = (value: string) => {
+    const match = value.match(/(\d{1,2}):(\d{2})/);
+    if (!match) return NaN;
+    return Number(match[1]) * 60 + Number(match[2]);
+  };
+  const diff = minutes(to) - minutes(from);
+  if (!Number.isFinite(diff) || diff <= 0) return "";
+  const hours = Math.floor(diff / 60);
+  const part = diff % 60 === 30 ? "½" : diff % 60 === 15 ? "¼" : diff % 60 === 45 ? "¾" : "";
+  if (diff % 60 && !part) return diff < 60 ? `${diff} minutes later` : `${hours} h ${diff % 60} min later`;
+  if (!hours) return `${part} hour later`;
+  const amount = `${hours}${part}`;
+  return `${amount} ${hours === 1 && !part ? "hour" : "hours"} later`;
+}
+
 function hoursOf(label: string) {
   const match = label.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
   if (!match) return { h: 14, m: 0 };
@@ -406,12 +422,19 @@ export function RedThreadInvite({
                 <Chapter />
                 <Pair scene="gifts" ms="300" ratio="1000 / 899" className="rt-gifts rt-reveal" label="Bride leading groom carrying wedding presents" />
                 <h2 className="rt-script rt-reveal">The day</h2>
-                {fields.date ? <p className="rt-eyebrow rt-step">{dayTitle(fields.date)}</p> : null}
+                {fields.date ? <p className="rt-eyebrow">{dayTitle(fields.date)}</p> : null}
                 <div className="rt-timeline">
-                  {events.map((item) => {
+                  <div className="rt-stem" aria-hidden="true">
+                    <svg viewBox="0 0 32 28">
+                      <path d="M16 26C3 17 2 10 7 6C10 4 14 7 16 11C18 7 22 4 25 6C30 10 29 17 16 26Z" />
+                    </svg>
+                  </div>
+                  {events.map((item, index) => {
                     const maps = item.place ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.place)}` : "";
+                    const wait = index > 0 ? laterThan(events[index - 1].time, item.time) : "";
                     return (
-                      <article className="rt-event rt-step" key={`${item.time}-${item.title}`}>
+                      <article className="rt-event" key={`${item.time}-${item.title}`}>
+                        {wait ? <p className="rt-later">{wait}</p> : null}
                         {item.time ? <time>{item.time}</time> : null}
                         <h3>{item.title}</h3>
                         <p>
@@ -469,6 +492,7 @@ export function RedThreadInvite({
 
               <section className="rt-section" id="rt-gallery">
                 <Chapter />
+                <img className="rt-scene-art rt-reveal" src={`${ART}/gallery-couple.webp`} alt="Bride and groom holding an ornate picture frame together" width="880" height="1100" />
                 <p className="rt-eyebrow">Little moments</p>
                 <h2 className="rt-script rt-reveal">Our moments</h2>
                 <Divider />
@@ -484,14 +508,7 @@ export function RedThreadInvite({
 
               <section className="rt-section" id="rt-rsvp">
                 <Chapter />
-                <svg className="rt-stamp rt-reveal" viewBox="0 0 100 140" stroke="#6a3931" strokeWidth="1.5" aria-hidden="true">
-                  <path d="M18 35Q18 16 50 16T82 35V102H18Z" fill="#a3292b" />
-                  <rect x="12" y="35" width="76" height="10" rx="3" fill="#b9453b" />
-                  <rect x="30" y="55" width="40" height="6" rx="2" fill="#512e29" />
-                  <rect x="33" y="70" width="34" height="17" fill="#f5efe3" />
-                  <path d="M34 102H66V132H34Z" fill="#825a48" />
-                  <text x="50" y="82" textAnchor="middle" fontSize="8" fill="#6a3931" stroke="none">POST</text>
-                </svg>
+                <img className="rt-scene-art rt-postbox-art rt-reveal" src={`${ART}/rsvp-couple-postbox.webp`} alt="Groom carrying the bride as she posts a letter into a vintage red postbox" width="880" height="1100" />
                 <h2 className="rt-script">Kindly reply</h2>
                 {deadline ? <p className="rt-eyebrow">By {deadline}</p> : null}
                 <p><em>We would love to celebrate with you.</em></p>
