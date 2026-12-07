@@ -1,4 +1,33 @@
 {
+  "bettertogether": {
+    "names": "couple",
+    "ceremony": "Wedding celebration",
+    "reception": "Dinner & dancing",
+    "themes": [{ "id": "bettertogether", "name": "Better Together" }],
+    "defaultTheme": "bettertogether",
+    "shots": [
+      { "label": "The ride" },
+      { "label": "A quiet moment" },
+      { "label": "With everyone" }
+    ],
+    "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
+    "components": [
+      { "id": "opening", "label": "The ride", "configurable": false, "fields": [] },
+      { "id": "line", "label": "Headline", "configurable": true, "fields": ["title"] },
+      { "id": "message", "label": "Cover note", "configurable": true, "fields": ["message"] },
+      { "id": "hosts", "label": "Together with", "configurable": true, "fields": ["hosts"] },
+      { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
+      { "id": "when", "label": "Wedding day", "configurable": true, "fields": ["date", "time"] },
+      { "id": "ceremony", "label": "Wedding celebration", "configurable": true, "fields": ["venue", "address"] },
+      { "id": "reception", "label": "Dinner & dancing", "configurable": true, "fields": ["receptionTime", "receptionVenue", "receptionAddress"] },
+      { "id": "programme", "label": "Meet us there", "configurable": true, "fields": ["lines"] },
+      { "id": "story", "label": "How it began", "configurable": true, "fields": ["lines"] },
+      { "id": "dress", "label": "Come as you are", "configurable": true, "fields": ["dress"] },
+      { "id": "gallery", "label": "Little moments", "configurable": true, "fields": ["photos"] },
+      { "id": "countdown", "label": "Countdown", "configurable": false, "fields": [] },
+      { "id": "rsvp", "label": "Reply", "configurable": true, "fields": ["rsvpBy"] }
+    ]
+  },
   "redthread": {
     "names": "couple",
     "ceremony": "Ceremony",

@@ -152,7 +152,8 @@ export type TemplateStyle =
   | "sage"
   | "peony"
   | "deepam"
-  | "redthread";
+  | "redthread"
+  | "bettertogether";
 
 export type Template = {
   id: string;

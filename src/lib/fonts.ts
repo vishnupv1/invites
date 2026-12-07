@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { CALLIGRAPHY_FONTS } from "../data/calligraphy-fonts";
 
 const FAMILIES = {
   "Alex Brush": "Alex+Brush",
@@ -39,7 +40,10 @@ const FAMILIES = {
   "Tiro Devanagari Hindi": "Tiro+Devanagari+Hindi",
 } as const;
 
-export type FontFamily = keyof typeof FAMILIES;
+const QUERIES: Record<string, string> = { ...FAMILIES };
+for (const name of CALLIGRAPHY_FONTS) QUERIES[name] ??= name.replaceAll(" ", "+");
+
+export type FontFamily = keyof typeof FAMILIES | (typeof CALLIGRAPHY_FONTS)[number];
 
 function load(family: FontFamily) {
   const key = `font-${family.replaceAll(" ", "-").toLowerCase()}`;
@@ -47,7 +51,7 @@ function load(family: FontFamily) {
   const link = document.createElement("link");
   link.id = key;
   link.rel = "stylesheet";
-  link.href = `https://fonts.googleapis.com/css2?family=${FAMILIES[family]}&display=swap`;
+  link.href = `https://fonts.googleapis.com/css2?family=${QUERIES[family]}&display=swap`;
   document.head.appendChild(link);
 }
 

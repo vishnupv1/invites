@@ -45,6 +45,7 @@ import { SageInvite } from "../components/SageInvite";
 import { PeonyInvite } from "../components/PeonyInvite";
 import { DeepamInvite } from "../components/DeepamInvite";
 import { RedThreadInvite } from "../components/RedThreadInvite";
+import { BetterTogetherInvite } from "../components/BetterTogetherInvite";
 import { AudioClipGuard } from "../components/AudioClipGuard";
 import { ClipWave } from "../components/ClipWave";
 import { SongControl } from "../components/SongControl";
@@ -118,6 +119,7 @@ const SWATCHES = [
   { id: "noir", name: "Noir", cover: "#1C1718", dot: "#E8C987" },
   { id: "sage", name: "Sage", cover: "#E4EBE3", dot: "#6E8A72" },
   { id: "redthread", name: "The Red Thread", cover: "#F5EFE3", dot: "#A3292B" },
+  { id: "bettertogether", name: "Better Together", cover: "#F7F2E9", dot: "#65775E" },
   { id: "deepam", name: "Deepam", cover: "#F4E7C8", dot: "#1A140E" },
   { id: "peony", name: "Peony", cover: "#F8E4E2", dot: "#7A2A3C" },
   { id: "burgundy", name: "Burgundy & gold", cover: "#4A0716", dot: "#F3DDA8" },
@@ -1821,6 +1823,8 @@ export function Editor({
                     <DeepamInvite fields={previewFields} />
                   ) : template.style === "redthread" ? (
                     <RedThreadInvite fields={previewFields} />
+                  ) : template.style === "bettertogether" ? (
+                    <BetterTogetherInvite fields={previewFields} />
                   ) : template.style === "raas" ? (
                     <RaasInvite fields={previewFields} />
                   ) : template.style === "weddingride" ? (

@@ -41,6 +41,7 @@ import { SageInvite } from "./SageInvite";
 import { PeonyInvite } from "./PeonyInvite";
 import { DeepamInvite } from "./DeepamInvite";
 import { RedThreadInvite } from "./RedThreadInvite";
+import { BetterTogetherInvite } from "./BetterTogetherInvite";
 import { WeddingRideInvite } from "./WeddingRideInvite";
 import { StarryFairytaleInvite } from "./StarryFairytaleInvite";
 import { PeaceInvite } from "./PeaceInvite";
@@ -310,6 +311,8 @@ export function InviteView({ template, fields, live = false, demo = false }: { t
       return <DeepamInvite fields={fields} quiet={!live} />;
     case "redthread":
       return <RedThreadInvite fields={fields} quiet={!live} />;
+    case "bettertogether":
+      return <BetterTogetherInvite fields={fields} quiet={!live} />;
     case "raas":
       return <RaasInvite fields={fields} quiet={!live} />;
     case "home":

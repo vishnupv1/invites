@@ -40,6 +40,12 @@
     }
   },
   "templates": {
+    "bettertogether": {
+      "heading": "Better Together wedding invitation",
+      "title": "Better Together – Garden Wedding Invitation | InvitesReady",
+      "description": "A tandem bicycle carries a garden wedding invitation. Animated opening, RSVP on the page, share on WhatsApp. ₹110 one-time.",
+      "lead": "A tandem bicycle, a garden path, and a day spent together. Made for a wedding in the garden."
+    },
     "redthread": {
       "heading": "The Red Thread wedding invitation",
       "title": "The Red Thread – Paper Wedding Invitation | InvitesReady",
@@ -370,6 +376,7 @@
       "description": "Animated digital wedding invitations. One link for the schedule and venue. Guests RSVP with no app. Share on WhatsApp. ₹25 to ₹230, paid once.",
       "lead": "Digital wedding invitations for a garden, a beach, a floral day, or a palace door. Pick a design, add your details, and share one link. Guests RSVP in the browser.",
       "templates": [
+        "bettertogether",
         "redthread",
         "deepam",
         "peony",
