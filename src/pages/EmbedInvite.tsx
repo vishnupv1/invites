@@ -60,6 +60,7 @@ export function EmbedInvite() {
   const template = getTemplate(id);
   const root = useRef<HTMLDivElement>(null);
   const [take, setTake] = useState(0);
+  const hold = new URLSearchParams(window.location.search).has("hold");
 
   useEffect(() => {
     document.documentElement.classList.add("ir-embed");
@@ -68,7 +69,7 @@ export function EmbedInvite() {
 
   useEffect(() => {
     const node = root.current;
-    if (!node || !template) return;
+    if (hold || !node || !template) return;
     let play = 0;
     let again = 0;
     let tries = 0;
@@ -88,7 +89,7 @@ export function EmbedInvite() {
       window.clearTimeout(play);
       window.clearTimeout(again);
     };
-  }, [take, template]);
+  }, [take, template, hold]);
 
   if (!template) return null;
   return (

@@ -248,6 +248,7 @@ export function RedThreadInvite({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [opened, setOpened] = useState(false);
 
   const target = new Date(`${fields.date || "2027-11-18"}T${fields.time || "14:00"}:00`).getTime();
   const left = Math.max(0, Math.floor(((Number.isNaN(target) ? now : target) - now) / 1000));
@@ -365,18 +366,24 @@ export function RedThreadInvite({
   }
 
   return (
-    <div className={`rt is-open${paused ? " is-paused" : " is-motion"}${quiet ? " is-quiet" : ""}`}>
+    <div className={`rt${opened ? " is-open" : ""}${paused ? " is-paused" : " is-motion"}${quiet ? " is-quiet" : ""}`}>
       <div className="rt-scroll" ref={scrollRef}>
         <div className="rt-paper">
-          <section className="rt-section rt-hero" id="rt-cover">
+          <section className={`rt-section rt-hero${opened ? " is-opened" : ""}`} id="rt-cover">
+            <p className="rt-invited rt-script">You are invited</p>
             <Pair scene="opening" ms="280" ratio="1000 / 902" className="rt-opening" label="Bride playfully pulling the groom by his red tie" />
-            <div className="rt-copy">
-              <p className="rt-eyebrow">Kindly join us</p>
-              <h1 className="rt-script">{withBreaks(headline)}</h1>
-              <Names left={couple.left} right={couple.right} />
-              {when ? <p className="rt-eyebrow">{when}</p> : null}
-              <Divider />
-              <p><em>{note}</em></p>
+            <div className="rt-hero-fold">
+              <div className="rt-copy" aria-hidden={!opened}>
+                <p className="rt-eyebrow">Kindly join us</p>
+                <h1 className="rt-script">{withBreaks(headline)}</h1>
+                <Names left={couple.left} right={couple.right} />
+                {when ? <p className="rt-eyebrow">{when}</p> : null}
+                <Divider />
+                <p><em>{note}</em></p>
+              </div>
+              <div className="rt-gate">
+                <button className="rt-button is-primary" type="button" onClick={() => setOpened(true)}>Open invitation</button>
+              </div>
             </div>
           </section>
 
