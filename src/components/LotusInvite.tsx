@@ -618,7 +618,9 @@ export function LotusInvite({
       </footer>
       {light != null ? (
         <div className="ll-light" role="dialog" aria-modal="true" aria-label="Us, so far" onClick={() => setLight(null)}>
-          <button type="button" className="ll-light-x" aria-label="Close photo" onClick={() => setLight(null)}>×</button>
+          <button type="button" className="ll-light-x" aria-label="Close photo" onClick={() => setLight(null)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
           <button type="button" className="ll-light-nav prev" aria-label="Previous photo" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + later.length - 1) % later.length)); }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
           </button>

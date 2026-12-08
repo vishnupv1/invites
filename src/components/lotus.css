@@ -323,15 +323,19 @@
 .ll-light-nav {
   width: 46px;
   height: 46px;
+  padding: 0;
   border: none;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: rgba(251, 243, 236, 0.95);
   color: var(--ink);
+  line-height: 0;
   cursor: pointer;
 }
-.ll-light-x { position: absolute; top: 16px; right: 16px; font-size: 28px; line-height: 1; }
+.ll-light-x { position: absolute; top: 16px; right: 16px; }
+.ll-light-x svg,
+.ll-light-nav svg { display: block; }
 .ll-light-nav { position: absolute; top: 50%; transform: translateY(-50%); }
 .ll-light-nav.prev { left: 12px; }
 .ll-light-nav.next { right: 12px; }
