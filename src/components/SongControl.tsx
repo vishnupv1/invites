@@ -71,18 +71,12 @@ export function SongControl({ src, autoplay = true }: { src: string; autoplay?: 
   return (
     <>
       <button type="button" className="song-toggle" aria-pressed={on} aria-label={on ? "Mute music" : "Play music"} onClick={toggle}>
-        {on ? (
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-            <circle cx="7" cy="18" r="2.4" />
-            <circle cx="17" cy="16" r="2.4" />
-          </svg>
-        ) : (
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 10v4h3l4 3V7L7 10H4z" fill="currentColor" stroke="none" />
-            <path d="M16 10l4 4M20 10l-4 4" />
-          </svg>
-        )}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <circle cx="7" cy="18" r="2.4" />
+          <circle cx="17" cy="16" r="2.4" />
+          {on ? null : <path d="M5 19 19 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />}
+        </svg>
       </button>
       <audio ref={own} src={assetUrl(src)} loop preload="auto" />
     </>
