@@ -160,7 +160,12 @@ function pretty(iso: string, language: EngageLang = "en") {
 }
 
 function parseKick(kick: string, year: number) {
-  const match = kick.toUpperCase().match(/(\d{1,2})\s+([A-Z]{3,})(?:\s+(\d{4}))?/);
+  const trimmed = kick.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    const date = new Date(`${trimmed}T12:00:00`);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+  const match = trimmed.toUpperCase().match(/(\d{1,2})(?:ST|ND|RD|TH)?\s+([A-Z]{3,})(?:\s+(\d{4}))?/);
   if (!match) return null;
   const month = MONTHS.indexOf(match[2].slice(0, 3));
   const day = Number(match[1]);
@@ -305,7 +310,7 @@ export function LotusEngageInvite({
       d: at ? String(at.getDate()).padStart(2, "0") : "",
       mi: at ? at.getMonth() : -1,
       n: item.title.trim(),
-      t: item.time,
+      t: clockTime(item.time),
       v: item.text,
     };
   });

@@ -1338,7 +1338,7 @@ export function Editor({
                   </div>
                 );
               })}
-              {usesField(template, "lines") && template.id !== "shaadi" ? <PackFields id={template.id} lines={draft.lines} onChange={(lines) => patchDraft({ lines })} /> : null}
+              {usesField(template, "lines") && template.id !== "shaadi" ? <PackFields id={template.id} lines={draft.lines} date={draft.date} onChange={(lines) => patchDraft({ lines })} /> : null}
               {template.id === "shaadi" && usesField(template, "lines")
                 ? festivitiesOf(draft.lines).map((item, index) => (
                     <div className="ed-fn" key={`${SHAADI_SHOTS[SHAADI_STORY_COUNT + index] ?? "festivity"}-${index}`}>

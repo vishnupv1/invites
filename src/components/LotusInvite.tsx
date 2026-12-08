@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { assetUrl } from "../api";
 import { packOf } from "../data/custom";
 import { useFonts } from "../lib/fonts";
+import { formatTime } from "../lib/dates";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
 import "./lotus.css";
@@ -72,7 +73,12 @@ function pretty(iso: string) {
 }
 
 function parseKick(kick: string, year: number) {
-  const match = kick.toUpperCase().match(/(\d{1,2})\s+([A-Z]{3,})(?:\s+(\d{4}))?/);
+  const trimmed = kick.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    const date = new Date(`${trimmed}T12:00:00`);
+    return Number.isNaN(date.getTime()) ? null : { date, absolute: true };
+  }
+  const match = trimmed.toUpperCase().match(/(\d{1,2})(?:ST|ND|RD|TH)?\s+([A-Z]{3,})(?:\s+(\d{4}))?/);
   if (!match) return null;
   const month = MONTHS.indexOf(match[2].slice(0, 3));
   const day = Number(match[1]);
@@ -80,7 +86,7 @@ function parseKick(kick: string, year: number) {
   const parsedYear = match[3] ? Number(match[3]) : year;
   const date = new Date(parsedYear, month, day, 12);
   if (date.getMonth() !== month || date.getDate() !== day) return null;
-  return date;
+  return { date, absolute: false };
 }
 
 function addDays(date: Date, days: number) {
@@ -172,16 +178,20 @@ export function LotusInvite({
         { kick: "30 NOV", title: "Reception", time: "8:00 PM onwards", text: "The Palace Lawns" },
       ];
   const year = weddingOk ? wedding.getFullYear() : 2027;
-  const parsed = source.map((item) => ({
-    n: item.title,
-    t: item.time,
-    v: item.text,
-    at: parseKick(item.kick || "", year),
-  }));
-  const anchor = parsed.find((item) => /wedding/i.test(item.n) && item.at) ?? parsed.find((item) => item.at);
+  const parsed = source.map((item) => {
+    const when = parseKick(item.kick || "", year);
+    return {
+      n: item.title,
+      t: formatTime(item.time),
+      v: item.text,
+      at: when?.date ?? null,
+      absolute: Boolean(when?.absolute),
+    };
+  });
+  const anchor = parsed.find((item) => /wedding/i.test(item.n) && item.at && !item.absolute) ?? parsed.find((item) => item.at && !item.absolute);
   const delta = weddingOk && anchor?.at ? Math.round((wedding.getTime() - anchor.at.getTime()) / 86400000) : 0;
   const shown = parsed.map((item) => {
-    const at = item.at ? addDays(item.at, delta) : weddingOk ? wedding : null;
+    const at = item.at ? (item.absolute ? item.at : addDays(item.at, delta)) : weddingOk ? wedding : null;
     return {
       d: at ? String(at.getDate()).padStart(2, "0") : when.d,
       m: at ? MONTHS[at.getMonth()] : when.mon,
@@ -191,14 +201,7 @@ export function LotusInvite({
     };
   });
   const replyBy = rsvpFor(fields.date, fields.rsvpBy);
-  const sameMonth = shown.length > 0 && shown.every((item) => item.m === shown[0].m);
-  const dayNums = shown.map((item) => Number.parseInt(item.d, 10)).filter((day) => !Number.isNaN(day));
-  const span = !sameMonth && shown.length > 1
-    ? `${Number(shown[0].d)} ${shown[0].m} – ${Number(shown[shown.length - 1].d)} ${shown[shown.length - 1].m}`
-    : dayNums.length > 1
-      ? `${Math.min(...dayNums)} – ${Math.max(...dayNums)}`
-      : shown[0]?.d || when.d;
-  const spanMonth = sameMonth ? (shown[0]?.m || when.mon) : "";
+  const weddingDay = when.d ? String(Number(when.d)) : "";
   const couple = fields.names.split("&").map((part) => part.trim());
   const first = couple[0] || "Aarohi";
   const second = couple[1] || "Vihaan";
@@ -421,7 +424,7 @@ export function LotusInvite({
           <span className="ll-k" style={{ color: "#6B3F4A" }}>{fields.hosts || "Together with their families"}</span>
           <span className="ll-big">Save the Date</span>
           <span className="ll-couple">{first} <i>&amp;</i> {second}</span>
-          <span className="ll-dates"><span>{spanMonth}</span><b>{span}</b><span>{when.y}</span></span>
+          <span className="ll-dates"><span>{when.mon}</span><b>{weddingDay}</b><span>{when.y}</span></span>
           <span className="ll-place">{place}</span>
         </div>
       </section>
@@ -430,7 +433,7 @@ export function LotusInvite({
         <img loading="lazy" className="ll-cor tl" src={ART.corner} alt="" />
         <img loading="lazy" className="ll-cor is-br" src={ART.corner} alt="" />
         <span className="ll-k">The celebrations</span>
-        <h2>Three days of joy</h2>
+        <h2>Days of joy</h2>
         <p className="ll-lead" style={{ position: "relative", zIndex: 2 }}>{fields.message}</p>
         <div className="ll-evs">
           {shown.map((item) => (
@@ -559,7 +562,7 @@ export function LotusInvite({
           <span>{first.charAt(0)} &amp; {second.charAt(0)}</span>
         </div>
         <span className="ll-script" style={{ fontSize: 48 }}>{first} &amp; {second}</span>
-        <span className="ll-k" style={{ color: "#8C6F6A" }}>{span} · {when.m} · {when.y}{cityOf(fields.address) ? ` · ${cityOf(fields.address).toUpperCase()}` : ""}</span>
+        <span className="ll-k" style={{ color: "#8C6F6A" }}>{weddingDay} · {when.m} · {when.y}{cityOf(fields.address) ? ` · ${cityOf(fields.address).toUpperCase()}` : ""}</span>
         <button type="button" className="ll-link" onClick={replay}>↺ CLICK THE PHOTO AGAIN</button>
         <a className="ll-k ll-made" href={madeWithHref("lotus")}>MADE WITH INVITESREADY</a>
       </footer>

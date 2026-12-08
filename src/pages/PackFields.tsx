@@ -1,4 +1,4 @@
-import { TimeField } from "../components/WhenFields";
+import { DateField, TimeField } from "../components/WhenFields";
 import { linesFor, packOf, type CustomPack, type FactItem, type FaqItem, type PersonItem, type ProgrammeItem, type RoomItem, type StoryBeat, type WishItem } from "../data/custom";
 
 function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
@@ -11,8 +11,43 @@ function RemoveButton({ label, onClick }: { label: string; onClick: () => void }
   );
 }
 
-export function PackFields({ id, lines, onChange }: { id: string; lines?: string; onChange: (lines: string) => void }) {
+const KICK_MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+function isoFromKick(kick: string, year: number) {
+  const trimmed = kick.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+  const match = trimmed.toUpperCase().match(/(\d{1,2})(?:ST|ND|RD|TH)?\s+([A-Z]{3,})(?:\s+(\d{4}))?/);
+  if (!match) return "";
+  const month = KICK_MONTHS.indexOf(match[2].slice(0, 3));
+  const day = Number(match[1]);
+  const parsedYear = match[3] ? Number(match[3]) : year;
+  if (month < 0 || !day) return "";
+  const date = new Date(parsedYear, month, day, 12);
+  if (date.getMonth() !== month || date.getDate() !== day) return "";
+  return `${parsedYear}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function clockFrom(value: string) {
+  const trimmed = value.trim();
+  const exact = /^(\d{1,2}):(\d{2})$/.exec(trimmed);
+  if (exact) {
+    const hour = Number(exact[1]);
+    const minute = Number(exact[2]);
+    if (hour <= 23 && minute <= 59) return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+  }
+  const words = /(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(trimmed);
+  if (!words) return "";
+  let hour = Number(words[1]) % 12;
+  if (/pm/i.test(words[3])) hour += 12;
+  const minute = words[2] ? Number(words[2]) : 0;
+  if (minute > 59) return "";
+  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+}
+
+export function PackFields({ id, lines, date, onChange }: { id: string; lines?: string; date?: string; onChange: (lines: string) => void }) {
   const pack = packOf(id, lines || linesFor(id));
+  const year = /^\d{4}/.test(date ?? "") ? Number(date!.slice(0, 4)) : new Date().getFullYear();
+  const dated = id === "lotus" || id === "lotusengage";
   function write(next: CustomPack) {
     onChange(JSON.stringify(next));
   }
@@ -113,13 +148,20 @@ export function PackFields({ id, lines, onChange }: { id: string; lines?: string
                 <input className="ed-input" aria-label={item.kick !== undefined ? "Gathering name" : "Programme title"} value={item.title} onChange={(event) => patchList<ProgrammeItem>("programme", index, { title: event.target.value })} />
                 <RemoveButton label={`Remove ${item.title || "gathering"}`} onClick={() => dropItem("programme", index)} />
               </div>
-              {item.kick !== undefined ? (
+              {dated && item.kick !== undefined ? (
+                <div className="ed-grid-2">
+                  <DateField label="Date" value={isoFromKick(item.kick, year)} onChange={(kick) => patchList<ProgrammeItem>("programme", index, { kick })} />
+                  <TimeField label="Time" value={clockFrom(item.time)} onChange={(time) => patchList<ProgrammeItem>("programme", index, { time })} />
+                </div>
+              ) : item.kick !== undefined ? (
                 <input className="ed-input" aria-label="Occasion" value={item.kick} onChange={(event) => patchList<ProgrammeItem>("programme", index, { kick: event.target.value })} />
               ) : null}
               {item.tamil !== undefined ? (
                 <input className="ed-input" aria-label="Tamil name" lang="ta" value={item.tamil} onChange={(event) => patchList<ProgrammeItem>("programme", index, { tamil: event.target.value })} />
               ) : null}
-              <input className="ed-input" aria-label={item.kick !== undefined ? "When" : "Time"} value={item.time} onChange={(event) => patchList<ProgrammeItem>("programme", index, { time: event.target.value })} />
+              {dated && item.kick !== undefined ? null : (
+                <input className="ed-input" aria-label={item.kick !== undefined ? "When" : "Time"} value={item.time} onChange={(event) => patchList<ProgrammeItem>("programme", index, { time: event.target.value })} />
+              )}
               {item.kick !== undefined ? (
                 <input className="ed-input" aria-label="Venue" value={item.text} onChange={(event) => patchList<ProgrammeItem>("programme", index, { text: event.target.value })} />
               ) : (
