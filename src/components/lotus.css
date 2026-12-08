@@ -175,9 +175,34 @@
 .ll-std img { position: absolute; pointer-events: none; }
 .ll-garland { width: 108%; left: -4%; top: -10px; z-index: 2; }
 .ll-garland.r { display: none; }
-.ll-garden { width: 108%; left: -3%; bottom: 0; z-index: 1; }
+.ll-garden { width: 108%; left: -3%; bottom: 0; z-index: 2; }
+.ll-std-photo {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 8%;
+  height: 46%;
+  z-index: 1;
+  pointer-events: none;
+}
+.ll-std .ll-std-photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 46%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 46%, #000 100%);
+}
 .ll img.ll-garden-d { display: none; }
-.ll-dove { width: min(190px, 48%); left: -52%; top: 25%; z-index: 2; opacity: 0; --fx: 160vw; }
+.ll-dove { position: absolute; z-index: 2; opacity: 0; width: min(108px, 28%); --fx: 150vw; --fy: -36px; }
+.ll-dove img { position: relative; width: 100%; height: auto; animation: ll-flap 0.9s ease-in-out infinite; }
+.ll-dove-1 { left: -36%; top: 14%; --fy: -72px; }
+.ll-dove-2 { left: -50%; top: 36%; width: min(90px, 23%); --fx: 162vw; --fy: -16px; }
+.ll-dove-3 { left: -28%; top: 56%; width: min(82px, 21%); --fx: 146vw; --fy: 28px; }
+.ll-dove-1 img { animation-duration: 0.7s; }
+.ll-dove-2 img { animation-duration: 0.95s; }
+.ll-dove-3 img { animation-duration: 0.8s; }
 .ll-fall { position: absolute; top: -60px; opacity: 0; z-index: 4; --fy: 120vh; }
 .ll-fall.extra { display: none; }
 .ll-txt {
@@ -207,7 +232,10 @@
 .ll-dates span { letter-spacing: 0.2em; }
 .ll-dates b { font-weight: 600; padding: 2px 14px; border-left: 1px solid rgba(107, 63, 74, 0.4); border-right: 1px solid rgba(107, 63, 74, 0.4); }
 .ll-place { font-family: Cinzel, serif; font-size: 11px; letter-spacing: 0.3em; color: var(--ink); }
-.ll-std.is-in .ll-dove { animation: ll-fly 14s linear 0.6s infinite; }
+.ll-std.is-in .ll-dove { animation: ll-fly linear infinite; }
+.ll-std.is-in .ll-dove-1 { animation-duration: 12.5s; animation-delay: 0.4s; }
+.ll-std.is-in .ll-dove-2 { animation-duration: 16.5s; animation-delay: 4.4s; }
+.ll-std.is-in .ll-dove-3 { animation-duration: 14.5s; animation-delay: 8s; }
 .ll-std.is-in .ll-fall { animation: ll-fall linear infinite; }
 
 .ll-sec {
@@ -457,7 +485,10 @@
   .ll-garland.r { display: block; right: -1.4%; left: auto; }
   .ll img.ll-garden-m { display: none; }
   .ll img.ll-garden-d { display: block; width: 106%; left: -2%; }
-  .ll-dove { width: 300px; left: -320px; top: 230px; --fx: 2000px; }
+  .ll-std-photo { left: 0; right: 0; bottom: 72px; height: 480px; }
+  .ll-dove-1 { width: 220px; left: -300px; top: 110px; --fx: 1960px; --fy: -90px; }
+  .ll-dove-2 { width: 180px; left: -380px; top: 300px; --fx: 2100px; --fy: -24px; }
+  .ll-dove-3 { width: 160px; left: -250px; top: 500px; --fx: 1880px; --fy: 46px; }
   .ll-fall.extra { display: block; }
   .ll-txt { top: 225px; }
   .ll-big { font-size: 104px; }
@@ -493,7 +524,8 @@
 @keyframes ll-or { from { transform: rotateY(0); } to { transform: rotateY(-105deg); } }
 @keyframes ll-drop { 0% { opacity: 1; transform: translate(var(--dx), -900px) rotate(var(--r0)); } 100% { opacity: 1; transform: rotate(var(--r1)); } }
 @keyframes ll-handin { from { transform: translateY(var(--hin)); } to { transform: none; } }
-@keyframes ll-fly { 0% { opacity: 0; transform: translate(0, 0); } 6% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--fx), -60px); } }
+@keyframes ll-flap { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+@keyframes ll-fly { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--fx), var(--fy)); } }
 @keyframes ll-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 8% { opacity: 0.95; } 90% { opacity: 0.9; } 100% { opacity: 0; transform: translate(var(--x), var(--fy)) rotate(var(--r)); } }
 .ll[data-motion="off"] * { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {

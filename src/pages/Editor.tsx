@@ -1460,6 +1460,7 @@ export function Editor({
                 <div className="ed-shots">
                   {photoShots.map((shot, index) => {
                     const photo = draft.photos[index];
+                    const sample = !photo && template.id === "lotus" && shot.label === "Couple portrait" ? "/lotus/photo-1.webp" : "";
                     const caption = captions[index] ?? { title: shot.label, text: "" };
                     const crop = photoCrop(caption);
                     const busy = uploading === index;
@@ -1483,8 +1484,13 @@ export function Editor({
                               />
                             </span>
                           ) : <img src={assetUrl(photo)} alt="" />
+                        ) : sample ? (
+                          <img src={sample} alt="" />
                         ) : <span className="ed-shot-empty" aria-hidden="true" />}
                         <div className="ed-shot-copy">
+                          {shot.label === "Couple portrait" && template.id === "lotus" ? (
+                            <p className="ed-lead">Save the date and the footer. The example photo stays until you upload.</p>
+                          ) : null}
                           <label>
                             <span>Title</span>
                             <input className="ed-input" aria-label={`Title for ${shot.label}`} value={caption.title} onChange={(event) => patchNote(index, { title: event.target.value })} />

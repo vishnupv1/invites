@@ -21,9 +21,9 @@ const ART = {
   shutterR: "/lotus/shutter-r.webp",
   room: "/lotus/room.webp",
   roomD: "/lotus/room-d.webp",
-  dove: "/lotus/dove.webp",
   garland: "/lotus/garland.webp",
 };
+const DOVE = "/lotus/dove-1.webp";
 
 const PHOTOS = [
   "/lotus/photo-1.webp",
@@ -209,7 +209,7 @@ export function LotusInvite({
   const photoAt = (index: number) => (fields.photos[index] ? assetUrl(fields.photos[index]) : PHOTOS[index]);
   const opening = [0, 1, 2].map(photoAt);
   const later = [3, 4, 5].map(photoAt);
-  const footerPhoto = fields.photos[6] ? assetUrl(fields.photos[6]) : "";
+  const portrait = fields.photos[6] ? assetUrl(fields.photos[6]) : PHOTOS[0];
   const place = [fields.venue, cityOf(fields.address)].filter(Boolean).join(" · ").toUpperCase();
   const left = Math.max(0, new Date(`${fields.date}T${fields.time || "18:00"}:00+05:30`).getTime() - now);
   const countdown = {
@@ -399,11 +399,18 @@ export function LotusInvite({
       </section>
 
       <section className={`ll-std${seen ? " is-in" : ""}`} id="ll-std" ref={stdRef}>
+        <div className="ll-std-photo">
+          <img loading="lazy" src={portrait} alt="" />
+        </div>
         <img loading="lazy" className="ll-garland" src={ART.garland} alt="" />
         <img loading="lazy" className="ll-garland r ll-mirror" src={ART.garland} alt="" />
         <img loading="lazy" className="ll-garden ll-garden-m" src="/lotus/garden.webp" alt="" />
         <img loading="lazy" className="ll-garden ll-garden-d" src="/lotus/garden-d.webp" alt="" />
-        <img loading="lazy" className="ll-dove" src={ART.dove} alt="" />
+        {[1, 2, 3].map((place) => (
+          <span key={place} className={`ll-dove ll-dove-${place}`} aria-hidden="true">
+            <img loading="lazy" src={DOVE} alt="" />
+          </span>
+        ))}
         {FALLS.map((petal, index) => (
           <img loading="lazy"
             key={`${petal.left}-${petal.delay}`}
@@ -551,12 +558,10 @@ export function LotusInvite({
         </form>
       </section>
 
-      <footer className={footerPhoto ? "ll-foot has-photo" : "ll-foot"}>
-        {footerPhoto ? (
-          <div className="ll-foot-photo">
-            <img src={footerPhoto} alt={`${first} and ${second}`} />
-          </div>
-        ) : null}
+      <footer className="ll-foot has-photo">
+        <div className="ll-foot-photo">
+          <img src={portrait} alt={`${first} and ${second}`} />
+        </div>
         <div className="ll-mark">
           <img loading="lazy" src={ART.wreath} alt="" />
           <span>{first.charAt(0)} &amp; {second.charAt(0)}</span>
