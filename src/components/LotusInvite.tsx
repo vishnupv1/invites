@@ -182,6 +182,7 @@ export function LotusInvite({
   const [nameError, setNameError] = useState(false);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  const [light, setLight] = useState<number | null>(null);
 
   const pack = packOf("lotus", fields.lines);
   const when = whenOf(fields.date);
@@ -241,6 +242,17 @@ export function LotusInvite({
     minutes: Math.floor(left / 60000) % 60,
     seconds: Math.floor(left / 1000) % 60,
   };
+
+  useEffect(() => {
+    if (light == null) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLight(null);
+      if (event.key === "ArrowRight") setLight((index) => (index == null ? index : (index + 1) % later.length));
+      if (event.key === "ArrowLeft") setLight((index) => (index == null ? index : (index + later.length - 1) % later.length));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [light, later.length]);
 
   useEffect(() => {
     if (phase === "closed") return;
@@ -489,7 +501,11 @@ export function LotusInvite({
         <span className="ll-k">Little moments</span>
         <h2>Us, so far</h2>
         <div className="ll-fan">
-          {later.map((src, index) => <Frame key={index} src={src} alt={`${first} and ${second}`} lazy />)}
+          {later.map((src, index) => (
+            <button key={index} type="button" className="ll-shot" onClick={() => setLight(index)} aria-label={`Open photo ${index + 1}`}>
+              <Frame src={src} alt={`${first} and ${second}`} lazy />
+            </button>
+          ))}
         </div>
       </section>
 
@@ -600,6 +616,18 @@ export function LotusInvite({
         <button type="button" className="ll-link" onClick={replay}>↺ CLICK THE PHOTO AGAIN</button>
         <a className="ll-k ll-made" href={madeWithHref("lotus")}>MADE WITH INVITESREADY</a>
       </footer>
+      {light != null ? (
+        <div className="ll-light" role="dialog" aria-modal="true" aria-label="Us, so far" onClick={() => setLight(null)}>
+          <button type="button" className="ll-light-x" aria-label="Close photo" onClick={() => setLight(null)}>×</button>
+          <button type="button" className="ll-light-nav prev" aria-label="Previous photo" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + later.length - 1) % later.length)); }}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+          </button>
+          <img className="ll-light-photo" src={later[light]} alt={`${first} and ${second}`} onClick={(event) => event.stopPropagation()} />
+          <button type="button" className="ll-light-nav next" aria-label="Next photo" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + 1) % later.length)); }}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
