@@ -548,6 +548,9 @@ export function LotusInvite({
       </section>
 
       <footer className="ll-foot">
+        <div className="ll-foot-photo">
+          <img src={opening[0]} alt={`${first} and ${second}`} />
+        </div>
         <div className="ll-mark">
           <img loading="lazy" src={ART.wreath} alt="" />
           <span>{first.charAt(0)} &amp; {second.charAt(0)}</span>
