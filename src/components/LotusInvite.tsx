@@ -209,7 +209,10 @@ export function LotusInvite({
   const photoAt = (index: number) => (fields.photos[index] ? assetUrl(fields.photos[index]) : PHOTOS[index]);
   const opening = [0, 1, 2].map(photoAt);
   const later = [3, 4, 5].map(photoAt);
-  const portrait = fields.photos[6] ? assetUrl(fields.photos[6]) : PHOTOS[0];
+  const datePhoto = fields.photos[6] ? assetUrl(fields.photos[6]) : PHOTOS[0];
+  const footerPhoto = fields.photos[7] ? assetUrl(fields.photos[7]) : PHOTOS[5];
+  const viewBg = fields.photos[8] ? assetUrl(fields.photos[8]) : "";
+  const skyBg = fields.photos[9] ? assetUrl(fields.photos[9]) : "";
   const place = [fields.venue, cityOf(fields.address)].filter(Boolean).join(" · ").toUpperCase();
   const left = Math.max(0, new Date(`${fields.date}T${fields.time || "18:00"}:00+05:30`).getTime() - now);
   const countdown = {
@@ -354,7 +357,7 @@ export function LotusInvite({
       <section className="ll-stage" ref={stageRef} aria-label="Opening">
         <div className="ll-board" ref={boardRef}>
           <div className="ll-a2">
-            <div className="ll-view" />
+            <div className="ll-view" style={viewBg ? { backgroundImage: `url("${viewBg}")` } : undefined} />
             <div className="ll-win">
               <div className="ll-leaf ll-left">
                 <img className="ll-shutter-m" src={ART.shutter} alt="" />
@@ -398,9 +401,9 @@ export function LotusInvite({
         {phase === "open" ? <a className="ll-scroll" href="#ll-std">SCROLL ↓</a> : null}
       </section>
 
-      <section className={`ll-std${seen ? " is-in" : ""}`} id="ll-std" ref={stdRef}>
+      <section className={`ll-std${seen ? " is-in" : ""}`} id="ll-std" ref={stdRef} style={skyBg ? { backgroundImage: `url("${skyBg}")` } : undefined}>
         <div className="ll-std-photo">
-          <img loading="lazy" src={portrait} alt="" />
+          <img loading="lazy" src={datePhoto} alt="" />
         </div>
         <img loading="lazy" className="ll-garland" src={ART.garland} alt="" />
         <img loading="lazy" className="ll-garland r ll-mirror" src={ART.garland} alt="" />
@@ -560,7 +563,7 @@ export function LotusInvite({
 
       <footer className="ll-foot has-photo">
         <div className="ll-foot-photo">
-          <img src={portrait} alt={`${first} and ${second}`} />
+          <img src={footerPhoto} alt={`${first} and ${second}`} />
         </div>
         <div className="ll-mark">
           <img loading="lazy" src={ART.wreath} alt="" />

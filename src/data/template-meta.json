@@ -1368,7 +1368,10 @@
       { "label": "Us, so far" },
       { "label": "Us, so far" },
       { "label": "Us, so far" },
-      { "label": "Couple portrait" }
+      { "label": "Save the date photo" },
+      { "label": "Footer photo" },
+      { "label": "Opening background" },
+      { "label": "Sky background" }
     ],
     "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
     "components": [

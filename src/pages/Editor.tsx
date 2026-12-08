@@ -1460,7 +1460,20 @@ export function Editor({
                 <div className="ed-shots">
                   {photoShots.map((shot, index) => {
                     const photo = draft.photos[index];
-                    const sample = !photo && template.id === "lotus" && shot.label === "Couple portrait" ? "/lotus/photo-1.webp" : "";
+                    const lotusSample: Record<string, string> = {
+                      "Save the date photo": "/lotus/photo-1.webp",
+                      "Footer photo": "/lotus/photo-6.webp",
+                      "Opening background": "/lotus/view.webp",
+                      "Sky background": "/lotus/sky.webp",
+                    };
+                    const lotusHint: Record<string, string> = {
+                      "Save the date photo": "Behind the garden on the save-the-date page. The example stays until you upload.",
+                      "Footer photo": "The top of the closing page. A different example stays until you upload.",
+                      "Opening background": "The view through the camera. The lake stays until you upload.",
+                      "Sky background": "The save-the-date sky. The sunset stays until you upload.",
+                    };
+                    const sample = !photo && template.id === "lotus" ? lotusSample[shot.label] ?? "" : "";
+                    const hint = template.id === "lotus" ? lotusHint[shot.label] ?? "" : "";
                     const caption = captions[index] ?? { title: shot.label, text: "" };
                     const crop = photoCrop(caption);
                     const busy = uploading === index;
@@ -1488,9 +1501,7 @@ export function Editor({
                           <img src={sample} alt="" />
                         ) : <span className="ed-shot-empty" aria-hidden="true" />}
                         <div className="ed-shot-copy">
-                          {shot.label === "Couple portrait" && template.id === "lotus" ? (
-                            <p className="ed-lead">Save the date and the footer. The example photo stays until you upload.</p>
-                          ) : null}
+                          {hint ? <p className="ed-lead">{hint}</p> : null}
                           <label>
                             <span>Title</span>
                             <input className="ed-input" aria-label={`Title for ${shot.label}`} value={caption.title} onChange={(event) => patchNote(index, { title: event.target.value })} />
