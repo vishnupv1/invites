@@ -606,10 +606,10 @@
   },
   "lotus": {
     "programme": [
-      { "kick": "28 NOV", "title": "Haldi & Mehendi", "time": "11:00 AM onwards", "text": "The Lotus Garden", "note": "" },
-      { "kick": "28 NOV", "title": "Sangeet", "time": "7:30 PM onwards", "text": "The Lakeside Terrace", "note": "" },
-      { "kick": "29 NOV", "title": "The Wedding", "time": "6:00 PM · Pheras at dusk", "text": "The Lotus Courtyard", "note": "" },
-      { "kick": "30 NOV", "title": "Reception", "time": "8:00 PM onwards", "text": "The Palace Lawns", "note": "" }
+      { "kick": "28 NOV", "title": "Haldi & Mehendi", "time": "11:00 AM onwards", "text": "The Lotus Garden", "note": "", "map": "" },
+      { "kick": "28 NOV", "title": "Sangeet", "time": "7:30 PM onwards", "text": "The Lakeside Terrace", "note": "", "map": "" },
+      { "kick": "29 NOV", "title": "The Wedding", "time": "6:00 PM · Pheras at dusk", "text": "The Lotus Courtyard", "note": "", "map": "" },
+      { "kick": "30 NOV", "title": "Reception", "time": "8:00 PM onwards", "text": "The Palace Lawns", "note": "", "map": "" }
     ]
   },
   "lotusengage": {

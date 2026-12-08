@@ -271,6 +271,20 @@
 }
 .ll-dd b { font-size: 26px; font-weight: 600; line-height: 1; }
 .ll-dd span { font-size: 9.5px; letter-spacing: 0.2em; }
+.ll-ev-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ll-nav {
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f7d9e2;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ll-nav:hover { background: #f2c4d2; }
 .ll-ev .ll-name { font-family: var(--title); font-size: 32px; line-height: 1.1; }
 .ll-ev .ll-time { font-family: Cinzel, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--lotus); }
 .ll-ev .ll-where { font-size: 17px; font-style: italic; color: var(--soft); }

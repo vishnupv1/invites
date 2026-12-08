@@ -2006,6 +2006,15 @@ export function Editor({
           onAlreadyOwned={() => { void showLive(); }}
         />
       ) : null}
+      <a
+        className="ed-help"
+        href={`https://wa.me/917510208562?text=${encodeURIComponent("Hi, I have a doubt about my invitation and need help fixing it.")}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ask a doubt on WhatsApp"
+      >
+        <img src="/whatsapp.png" alt="" width={32} height={32} />
+      </a>
     </div>
   );
   return editor;

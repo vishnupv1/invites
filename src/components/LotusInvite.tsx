@@ -72,6 +72,24 @@ function pretty(iso: string) {
   return day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
+function mapHref(raw: string, venue: string) {
+  const value = raw.trim();
+  if (value) {
+    const withProtocol = /^https?:\/\//i.test(value) ? value : /^(www\.|maps\.|goo\.gl|maps\.app\.goo\.gl)/i.test(value) ? `https://${value}` : "";
+    if (withProtocol) {
+      try {
+        const url = new URL(withProtocol);
+        if (url.protocol === "http:" || url.protocol === "https:") return url.toString();
+      } catch {
+        /* A pasted place name still opens a maps search. */
+      }
+    }
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(value)}`;
+  }
+  if (!venue.trim()) return "";
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue.trim())}`;
+}
+
 function parseKick(kick: string, year: number) {
   const trimmed = kick.trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
@@ -172,10 +190,10 @@ export function LotusInvite({
   const source = pack.programme?.length
     ? pack.programme
     : [
-        { kick: "28 NOV", title: "Haldi & Mehendi", time: "11:00 AM onwards", text: "The Lotus Garden" },
-        { kick: "28 NOV", title: "Sangeet", time: "7:30 PM onwards", text: "The Lakeside Terrace" },
-        { kick: "29 NOV", title: "The Wedding", time: "6:00 PM · Pheras at dusk", text: "The Lotus Courtyard" },
-        { kick: "30 NOV", title: "Reception", time: "8:00 PM onwards", text: "The Palace Lawns" },
+        { kick: "28 NOV", title: "Haldi & Mehendi", time: "11:00 AM onwards", text: "The Lotus Garden", map: "" },
+        { kick: "28 NOV", title: "Sangeet", time: "7:30 PM onwards", text: "The Lakeside Terrace", map: "" },
+        { kick: "29 NOV", title: "The Wedding", time: "6:00 PM · Pheras at dusk", text: "The Lotus Courtyard", map: "" },
+        { kick: "30 NOV", title: "Reception", time: "8:00 PM onwards", text: "The Palace Lawns", map: "" },
       ];
   const year = weddingOk ? wedding.getFullYear() : 2027;
   const parsed = source.map((item) => {
@@ -184,6 +202,7 @@ export function LotusInvite({
       n: item.title,
       t: formatTime(item.time),
       v: item.text,
+      map: item.map || "",
       at: when?.date ?? null,
       absolute: Boolean(when?.absolute),
     };
@@ -198,6 +217,7 @@ export function LotusInvite({
       n: item.n,
       t: item.t,
       v: item.v,
+      href: mapHref(item.map, item.v),
     };
   });
   const replyBy = rsvpFor(fields.date, fields.rsvpBy);
@@ -448,11 +468,18 @@ export function LotusInvite({
           {shown.map((item) => (
             <div className="ll-ev" key={`${item.d}-${item.n}`}>
               <div className="ll-dd"><b>{item.d}</b><span>{item.m}</span></div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+              <div className="ll-ev-copy">
                 <span className="ll-name">{item.n}</span>
                 <span className="ll-time">{item.t}</span>
                 <span className="ll-where">{item.v}</span>
               </div>
+              {item.href ? (
+                <a className="ll-nav" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.n} in Maps`}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M3.2 10.4 21 3l-7.4 17.8-2.2-7.2-8.2-3.2z" />
+                  </svg>
+                </a>
+              ) : null}
             </div>
           ))}
         </div>

@@ -170,9 +170,12 @@ export function PackFields({ id, lines, date, onChange }: { id: string; lines?: 
               {item.note !== undefined ? (
                 <input className="ed-input" aria-label="Dress" value={item.note} onChange={(event) => patchList<ProgrammeItem>("programme", index, { note: event.target.value })} />
               ) : null}
+              {id === "lotus" && item.kick !== undefined ? (
+                <input className="ed-input" aria-label="Google Maps link" placeholder="Google Maps link" value={item.map ?? ""} onChange={(event) => patchList<ProgrammeItem>("programme", index, { map: event.target.value })} />
+              ) : null}
             </div>
           ))}
-          <button type="button" className="ed-add" onClick={() => addItem<ProgrammeItem>("programme", { time: "", title: "New gathering", text: "", ...(pack.inviteTamil !== undefined ? { tamil: "" } : {}), ...(pack.programme?.[0]?.kick !== undefined ? { kick: "", note: "" } : {}) })}>+ Add a gathering</button>
+          <button type="button" className="ed-add" onClick={() => addItem<ProgrammeItem>("programme", { time: "", title: "New gathering", text: "", ...(pack.inviteTamil !== undefined ? { tamil: "" } : {}), ...(pack.programme?.[0]?.kick !== undefined ? { kick: "", note: "" } : {}), ...(id === "lotus" ? { map: "" } : {}) })}>+ Add a gathering</button>
         </>
       ) : null}
       {pack.rooms ? (
