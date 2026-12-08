@@ -410,11 +410,9 @@ export function LotusInvite({
         <img loading="lazy" className="ll-garland r ll-mirror" src={ART.garland} alt="" />
         <img loading="lazy" className="ll-garden ll-garden-m" src="/lotus/garden.webp" alt="" />
         <img loading="lazy" className="ll-garden ll-garden-d" src="/lotus/garden-d.webp" alt="" />
-        {[1, 2, 3].map((place) => (
-          <span key={place} className={`ll-dove ll-dove-${place}`} aria-hidden="true">
-            <img loading="lazy" src={DOVE} alt="" />
-          </span>
-        ))}
+        <span className="ll-dove" aria-hidden="true">
+          <img loading="lazy" src={DOVE} alt="" />
+        </span>
         {FALLS.map((petal, index) => (
           <img loading="lazy"
             key={`${petal.left}-${petal.delay}`}
