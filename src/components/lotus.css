@@ -107,10 +107,10 @@
 .ll img.ll-shutter-d { display: none; }
 .ll-room { position: absolute; top: 0; z-index: 2; left: -42.5px; width: 475px; height: 844px; object-fit: cover; }
 .ll img.ll-room-d { display: none; }
-.ll-drop { position: absolute; z-index: 3; width: 104px; opacity: 0; }
-.ll-drop-1 { left: 24px; top: 588px; --dx: -40px; --r0: -30deg; --r1: -8deg; }
-.ll-drop-2 { left: 143px; top: 606px; --dx: 10px; --r0: 25deg; --r1: 4deg; }
-.ll-drop-3 { left: 262px; top: 586px; --dx: 40px; --r0: -20deg; --r1: 9deg; }
+.ll-drop { position: absolute; z-index: 3; width: 126px; opacity: 0; }
+.ll-drop-1 { left: 12px; top: 570px; --dx: -40px; --r0: -30deg; --r1: -8deg; }
+.ll-drop-2 { left: 132px; top: 588px; --dx: 10px; --r0: 25deg; --r1: 4deg; }
+.ll-drop-3 { left: 252px; top: 568px; --dx: 40px; --r0: -20deg; --r1: 9deg; }
 .ll-corner { width: 250px; top: -16px; }
 .ll-corner.tl { left: -24px; }
 .ll-corner.tr { right: -24px; }
@@ -290,7 +290,7 @@
 .ll-venue-photo { height: 190px; background: url("/lotus/garden.webp") center 60% / cover no-repeat; }
 .ll-venue-copy { padding: 20px 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .ll-venue-copy b { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 40px; line-height: 1.1; }
-.ll-btn {
+.ll button.ll-btn {
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -305,7 +305,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
 }
-.ll-btn.line { background: transparent; border: 1.5px solid currentColor; color: var(--ink); }
+.ll button.ll-btn.line { background: transparent; border: 1.5px solid currentColor; color: var(--ink); }
 .ll-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .ll-form {
   width: 100%;
@@ -408,10 +408,10 @@
   .ll img.ll-shutter-d { display: block; }
   .ll img.ll-room-m { display: none; }
   .ll img.ll-room-d { display: block; left: -79.6px; width: 1599.1px; height: 900px; }
-  .ll-drop { width: 150px; }
-  .ll-drop-1 { left: 330px; top: 680px; --dx: -60px; --r1: -7deg; }
-  .ll-drop-2 { left: 645px; top: 700px; --dx: 20px; --r1: 3deg; }
-  .ll-drop-3 { left: 960px; top: 682px; --dx: 70px; --r1: 8deg; }
+  .ll-drop { width: 182px; }
+  .ll-drop-1 { left: 314px; top: 640px; --dx: -60px; --r1: -7deg; }
+  .ll-drop-2 { left: 629px; top: 660px; --dx: 20px; --r1: 3deg; }
+  .ll-drop-3 { left: 944px; top: 642px; --dx: 70px; --r1: 8deg; }
   .ll-corner { width: 420px; top: -24px; }
   .ll-corner.tl { left: -30px; }
   .ll-corner.tr { right: -30px; }

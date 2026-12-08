@@ -1361,7 +1361,14 @@
     "ceremony": "The wedding",
     "themes": [{ "id": "lotus", "name": "Lotus blush" }],
     "defaultTheme": "lotus",
-    "shots": [{ "label": "Our photo" }, { "label": "Our photo" }, { "label": "Our photo" }],
+    "shots": [
+      { "label": "Opening photo" },
+      { "label": "Opening photo" },
+      { "label": "Opening photo" },
+      { "label": "Us, so far" },
+      { "label": "Us, so far" },
+      { "label": "Us, so far" }
+    ],
     "rsvp": { "meal": false, "song": false, "maxGuests": 10 },
     "components": [
       { "id": "opening", "label": "The camera", "configurable": false, "fields": [] },

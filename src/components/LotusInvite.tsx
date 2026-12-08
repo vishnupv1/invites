@@ -24,7 +24,14 @@ const ART = {
   garland: "/lotus/garland.webp",
 };
 
-const PHOTOS = ["/lotus/photo-1.webp", "/lotus/photo-2.webp", "/lotus/photo-3.webp"];
+const PHOTOS = [
+  "/lotus/photo-1.webp",
+  "/lotus/photo-2.webp",
+  "/lotus/photo-3.webp",
+  "/lotus/photo-4.webp",
+  "/lotus/photo-5.webp",
+  "/lotus/photo-6.webp",
+];
 const PETALS = ["/lotus/petal-1.webp", "/lotus/petal-2.webp", "/lotus/petal-3.webp"];
 const FALLS = [
   { left: "5%", size: 22, x: 40, r: 220, dur: 9, delay: 0 },
@@ -196,7 +203,9 @@ export function LotusInvite({
   const first = couple[0] || "Aarohi";
   const second = couple[1] || "Vihaan";
   const mark = `${first.charAt(0)}&${second.charAt(0)}`;
-  const shots = [0, 1, 2].map((index) => (fields.photos[index] ? assetUrl(fields.photos[index]) : PHOTOS[index]));
+  const photoAt = (index: number) => (fields.photos[index] ? assetUrl(fields.photos[index]) : PHOTOS[index]);
+  const opening = [0, 1, 2].map(photoAt);
+  const later = [3, 4, 5].map(photoAt);
   const place = [fields.venue, cityOf(fields.address)].filter(Boolean).join(" · ").toUpperCase();
   const left = Math.max(0, new Date(`${fields.date}T${fields.time || "18:00"}:00+05:30`).getTime() - now);
   const countdown = {
@@ -354,7 +363,7 @@ export function LotusInvite({
             </div>
             <img className="ll-room ll-room-m" src={ART.room} alt="" />
             <img className="ll-room ll-room-d" src={ART.roomD} alt="" />
-            {shots.map((src, index) => (
+            {opening.map((src, index) => (
               <div key={index} className={`ll-drop ll-drop-${index + 1}`}>
                 <Frame src={src} alt={`${first} and ${second}`} />
               </div>
@@ -440,7 +449,7 @@ export function LotusInvite({
         <span className="ll-k">Little moments</span>
         <h2>Us, so far</h2>
         <div className="ll-fan">
-          {shots.map((src) => <Frame key={src} src={src} alt={`${first} and ${second}`} lazy />)}
+          {later.map((src, index) => <Frame key={index} src={src} alt={`${first} and ${second}`} lazy />)}
         </div>
       </section>
 

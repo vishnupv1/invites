@@ -487,7 +487,7 @@ export const TEMPLATES: Template[] = [
     events: ["marriage"],
     tagline: "Wedding",
     description: "A courtyard save-the-date. Guests tap the camera, the window opens, and the three days by the lake follow.",
-    asks: { photos: 3, audio: false, location: true },
+    asks: { photos: 6, audio: false, location: true },
     meta: META.lotus,
     samples: {
       marriage: sample("marriage", {
