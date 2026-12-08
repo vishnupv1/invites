@@ -5,6 +5,8 @@
   --gold: #b9925a;
   --cream: #fbf3ec;
   --line: #ebd8cc;
+  --name: "Allison", cursive;
+  --title: "Corinthia", cursive;
   position: relative;
   color: var(--ink);
   background: var(--cream);
@@ -27,7 +29,7 @@
   text-transform: uppercase;
   color: var(--lotus);
 }
-.ll-script { font-family: "Pinyon Script", cursive; font-weight: 400; line-height: 1.1; }
+.ll-script { font-family: var(--name); font-weight: 400; line-height: 1.1; }
 
 .ll-stage { position: relative; overflow: hidden; background: #f1e4d6; }
 .ll-board { position: absolute; left: 0; top: 0; transform-origin: top left; --hin: 500px; }
@@ -46,7 +48,7 @@
   text-align: center;
   gap: 6px;
 }
-.ll-intro .ll-names { font-family: "Pinyon Script", cursive; font-size: 44px; line-height: 1.05; color: var(--ink); }
+.ll-intro .ll-names { font-family: var(--name); font-size: 44px; line-height: 1.05; color: var(--ink); }
 .ll-intro .ll-sub { font-family: Cinzel, serif; font-weight: 600; font-size: 11px; letter-spacing: 0.3em; color: var(--ink); }
 .ll-intro .ll-stamp { font-weight: 500; letter-spacing: 0.24em; }
 .ll-tap {
@@ -79,12 +81,24 @@
   width: 77.8%;
   height: 64.1%;
   background: radial-gradient(circle, #fff8f1, #f6e6da);
+  container-type: inline-size;
+}
+.ll-mono img { position: absolute; inset: 4%; width: 92%; height: 92%; }
+.ll-mono span {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 29%;
+  height: 28%;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--name);
+  font-size: 16cqw;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
 }
-.ll-mono img { position: absolute; inset: 4%; width: 92%; height: 92%; }
-.ll-mono span { position: relative; font-family: "Pinyon Script", cursive; font-size: 22px; color: var(--ink); line-height: 1; }
 .ll-hands { position: absolute; z-index: 4; left: 19px; top: 453px; width: 330px; }
 .ll-hands,
 .ll-ph { animation: ll-handin 1.5s cubic-bezier(0.2, 0.75, 0.25, 1) 0.3s both; }
@@ -186,8 +200,8 @@
 .ll-std.is-in .ll-txt > :nth-child(3) { animation-delay: 1.3s; }
 .ll-std.is-in .ll-txt > :nth-child(4) { animation-delay: 1.6s; }
 .ll-std.is-in .ll-txt > :nth-child(5) { animation-delay: 1.9s; }
-.ll-big { font-family: "Pinyon Script", cursive; font-size: 64px; color: var(--ink); line-height: 1.05; padding: 0.08em 0.2em 0; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
-.ll-std .ll-couple { font-family: "Pinyon Script", cursive; font-size: 40px; color: var(--ink); line-height: 1.1; }
+.ll-big { font-family: var(--title); font-size: 64px; color: var(--ink); line-height: 1.05; padding: 0.08em 0.2em 0; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+.ll-std .ll-couple { font-family: var(--name); font-size: 40px; color: var(--ink); line-height: 1.1; }
 .ll-std .ll-couple i { font-style: normal; font-size: 0.55em; margin: 0 0.2em; color: var(--lotus); }
 .ll-dates { display: flex; align-items: center; gap: 14px; font-family: Cinzel, serif; font-weight: 600; font-size: 15px; color: var(--ink); }
 .ll-dates span { letter-spacing: 0.2em; }
@@ -206,7 +220,7 @@
   gap: 12px;
   padding: 64px 22px;
 }
-.ll h2 { margin: 0; font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 46px; line-height: 1.15; color: var(--ink); padding: 0.08em 0.2em 0; }
+.ll h2 { margin: 0; font-family: var(--title); font-weight: 400; font-size: 46px; line-height: 1.15; color: var(--ink); padding: 0.08em 0.2em 0; }
 .ll-lead { margin: 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--ink); }
 .ll-cor { position: absolute; width: 170px; height: auto; pointer-events: none; }
 .ll-cor.tl { left: -14px; top: -14px; }
@@ -237,7 +251,7 @@
 }
 .ll-dd b { font-size: 26px; font-weight: 600; line-height: 1; }
 .ll-dd span { font-size: 9.5px; letter-spacing: 0.2em; }
-.ll-ev .ll-name { font-family: "Pinyon Script", cursive; font-size: 32px; line-height: 1.1; }
+.ll-ev .ll-name { font-family: var(--title); font-size: 32px; line-height: 1.1; }
 .ll-ev .ll-time { font-family: Cinzel, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--lotus); }
 .ll-ev .ll-where { font-size: 17px; font-style: italic; color: var(--soft); }
 .ll-gal { background: url("/lotus/view.webp") center 70% / cover no-repeat; }
@@ -289,7 +303,7 @@
 }
 .ll-venue-photo { height: 190px; background: url("/lotus/garden.webp") center 60% / cover no-repeat; }
 .ll-venue-copy { padding: 20px 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.ll-venue-copy b { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 40px; line-height: 1.1; }
+.ll-venue-copy b { font-family: var(--title); font-weight: 400; font-size: 40px; line-height: 1.1; }
 .ll button.ll-btn {
   min-height: 48px;
   display: inline-flex;
@@ -361,11 +375,12 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 0 20px 64px;
+  padding: 56px 20px 64px;
   text-align: center;
-  background: linear-gradient(180deg, #fbf3ec 220px, #f6e2e6);
+  background: linear-gradient(180deg, #fbf3ec, #f6e2e6);
   overflow: hidden;
 }
+.ll-foot.has-photo { padding-top: 0; background: linear-gradient(180deg, #fbf3ec 220px, #f6e2e6); }
 .ll-foot-photo {
   width: calc(100% + 40px);
   height: 250px;
@@ -380,16 +395,21 @@
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
 }
-.ll-mark { position: relative; width: 170px; height: 170px; }
+.ll-mark { position: relative; width: 170px; height: 170px; container-type: inline-size; }
 .ll-mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ll-mark span {
   position: absolute;
-  inset: 0;
+  left: 20%;
+  right: 20%;
+  top: 30%;
+  height: 26%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Pinyon Script", cursive;
-  font-size: 42px;
+  font-family: var(--name);
+  font-size: 15cqw;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--ink);
 }
 .ll-link {
@@ -415,7 +435,6 @@
   .ll-intro .ll-names { font-size: 64px; }
   .ll-tap { top: 290px; }
   .ll-ph { left: 656px; top: 447px; width: 128px; --ej: -190px; --zy: -74px; --zs: 3.6; }
-  .ll-mono span { font-size: 28px; }
   .ll-hands { left: 496px; top: 403px; width: 420px; }
   .ll-view,
   .ll-win { left: 373.8px; top: 52.6px; width: 690.5px; height: 721.1px; }

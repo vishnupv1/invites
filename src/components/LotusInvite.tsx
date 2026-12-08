@@ -138,7 +138,7 @@ export function LotusInvite({
   onReply?: (reply: Reply) => void | Promise<void>;
   quiet?: boolean;
 }) {
-  useFonts("Pinyon Script", "Cinzel", "Cormorant Garamond");
+  useFonts("Allison", "Corinthia", "Cinzel", "Cormorant Garamond");
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -206,6 +206,7 @@ export function LotusInvite({
   const photoAt = (index: number) => (fields.photos[index] ? assetUrl(fields.photos[index]) : PHOTOS[index]);
   const opening = [0, 1, 2].map(photoAt);
   const later = [3, 4, 5].map(photoAt);
+  const footerPhoto = fields.photos[6] ? assetUrl(fields.photos[6]) : "";
   const place = [fields.venue, cityOf(fields.address)].filter(Boolean).join(" · ").toUpperCase();
   const left = Math.max(0, new Date(`${fields.date}T${fields.time || "18:00"}:00+05:30`).getTime() - now);
   const countdown = {
@@ -489,7 +490,7 @@ export function LotusInvite({
             <div className="ll-done">
               <div className="ll-mark" style={{ width: 120, height: 120 }}>
                 <img loading="lazy" src={ART.wreath} alt="" />
-                <span style={{ fontSize: 30 }}>{first.charAt(0)} &amp; {second.charAt(0)}</span>
+                <span>{first.charAt(0)} &amp; {second.charAt(0)}</span>
               </div>
               <span className="ll-script" style={{ fontSize: 42 }}>{attend === "yes" ? `See you there, ${name.trim().split(" ")[0] || "friend"}` : "We’ll miss you"}</span>
               <p className="ll-lead" style={{ fontSize: 18 }}>
@@ -547,10 +548,12 @@ export function LotusInvite({
         </form>
       </section>
 
-      <footer className="ll-foot">
-        <div className="ll-foot-photo">
-          <img src={opening[0]} alt={`${first} and ${second}`} />
-        </div>
+      <footer className={footerPhoto ? "ll-foot has-photo" : "ll-foot"}>
+        {footerPhoto ? (
+          <div className="ll-foot-photo">
+            <img src={footerPhoto} alt={`${first} and ${second}`} />
+          </div>
+        ) : null}
         <div className="ll-mark">
           <img loading="lazy" src={ART.wreath} alt="" />
           <span>{first.charAt(0)} &amp; {second.charAt(0)}</span>
