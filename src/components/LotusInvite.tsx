@@ -283,6 +283,7 @@ export function LotusInvite({
       board.style.height = `${designH}px`;
       board.style.transform = `translateY(${shift}px) scale(${scale})`;
       stage.style.height = `${height}px`;
+      stage.style.setProperty("--frame", `${Math.round(frame)}px`);
       root.style.height = closed ? `${height}px` : "";
     };
     apply();
