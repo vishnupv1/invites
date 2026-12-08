@@ -1251,16 +1251,49 @@ body:has(.ed-root.is-expanded) .cg-bar {
   right: 20px;
   bottom: 24px;
   z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  color: #1aa85a;
+  text-decoration: none;
+}
+.ed-help-bubble {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #fffaf4;
+  color: #2c1b22;
+  border: 1.5px solid #eadfce;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(44, 27, 34, 0.12);
+}
+.ed-help-bubble::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: #fffaf4;
+  border-right: 1.5px solid #eadfce;
+  border-bottom: 1.5px solid #eadfce;
+  transform: rotate(45deg);
+}
+.ed-help-btn {
   width: 56px;
   height: 56px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #25d366;
-  box-shadow: 0 10px 24px rgba(18, 140, 76, 0.35);
-  text-decoration: none;
+  background: #fffaf4;
+  border: 1.5px solid #eadfce;
+  box-shadow: 0 10px 24px rgba(44, 27, 34, 0.16);
 }
-.ed-help img { display: block; width: 32px; height: 32px; }
+.ed-help svg { display: block; }
 .ed-root.is-expanded .ed-help { display: none; }
 @media (max-width: 860px) {
   .ed-help { right: 14px; bottom: 94px; }
