@@ -138,7 +138,7 @@
 }
 .ll-hit { position: absolute; inset: 0; z-index: 9; border: none; background: transparent; }
 .ll-a2 { position: absolute; inset: 0; z-index: 1; opacity: 0; }
-.ll-view { position: absolute; left: 76.6px; top: 151.4px; width: 240.8px; height: 488.6px; background: url("/lotus/view.webp") 50% 62% / cover no-repeat; }
+.ll-view { position: absolute; left: 76.6px; top: 151.4px; width: 240.8px; height: 488.6px; background: url("/lotus/opening-bg.webp") center / cover no-repeat; }
 .ll-win { position: absolute; left: 76.6px; top: 151.4px; width: 240.8px; height: 488.6px; perspective: 1200px; }
 .ll-leaf { position: absolute; top: 0; height: 100%; width: 50%; transform-style: preserve-3d; }
 .ll-leaf img { width: 100%; height: 100%; object-fit: cover; filter: drop-shadow(0 6px 10px rgba(60, 40, 20, 0.25)); }
@@ -197,7 +197,7 @@
   position: relative;
   overflow: hidden;
   min-height: 100dvh;
-  background: url("/lotus/sky.webp") center / cover no-repeat;
+  background: url("/lotus/sky-bg.webp") center / cover no-repeat;
 }
 .ll-std img { position: absolute; pointer-events: none; }
 .ll-garland { width: 108%; left: -4%; top: -10px; z-index: 2; }
@@ -317,7 +317,21 @@
 .ll-gal { background: url("/lotus/view.webp") center 70% / cover no-repeat; }
 .ll-gal::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251, 243, 236, 0.92), rgba(251, 243, 236, 0.55) 45%, rgba(251, 243, 236, 0.15)); }
 .ll-gal > * { position: relative; }
-.ll-fan { display: flex; justify-content: center; margin-top: 18px; padding-bottom: 20px; }
+.ll-fan-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 18px; }
+.ll-fan { display: flex; justify-content: center; padding-bottom: 4px; }
+.ll-expand {
+  margin: 12px 0 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(251, 243, 236, 0.94);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
 .ll-shot { border: none; padding: 0; background: none; cursor: pointer; }
 .ll-fan .ll-pol { width: 150px; margin: 0 -16px; transition: transform 0.3s; }
 .ll-fan .ll-shot:nth-child(1) .ll-pol { transform: rotate(-8deg) translateY(10px); }
@@ -573,7 +587,7 @@
   .ll-spray { width: 780px; top: 280px; bottom: auto; left: -40px; }
   .ll-spray.side-r { display: block; right: -40px; left: auto; }
   .ll-spray.front { width: 1000px; left: 220px; bottom: -250px; top: auto; }
-  .ll-std { min-height: 900px; background-image: url("/lotus/sky-d.webp"); }
+  .ll-std { min-height: 900px; background-image: url("/lotus/sky-bg.webp"); }
   .ll-garland { width: 54%; left: -1.4%; top: -24px; }
   .ll-garland.r { display: block; right: -1.4%; left: auto; }
   .ll img.ll-garden-m { display: none; }

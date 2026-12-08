@@ -515,12 +515,15 @@ export function LotusInvite({
       <section className="ll-sec ll-gal">
         <span className="ll-k">Little moments</span>
         <h2>Us, so far</h2>
-        <div className="ll-fan">
-          {later.map((src, index) => (
-            <button key={index} type="button" className="ll-shot" onClick={() => setLight(index)} aria-label={`Open photo ${index + 1}`}>
-              <Frame src={src} alt={`${first} and ${second}`} lazy />
-            </button>
-          ))}
+        <div className="ll-fan-wrap">
+          <div className="ll-fan">
+            {later.map((src, index) => (
+              <button key={index} type="button" className="ll-shot" onClick={() => setLight(index)} aria-label={`Open photo ${index + 1}`}>
+                <Frame src={src} alt={`${first} and ${second}`} lazy />
+              </button>
+            ))}
+          </div>
+          <p className="ll-expand">Click to expand</p>
         </div>
       </section>
 
