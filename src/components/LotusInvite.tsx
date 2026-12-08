@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { assetUrl } from "../api";
 import { packOf } from "../data/custom";
 import { useFonts } from "../lib/fonts";
@@ -135,12 +135,27 @@ function cityOf(address: string) {
   return bits[0] || "";
 }
 
+function Photo({ src, alt, className, lazy = false, onClick }: { src: string; alt: string; className?: string; lazy?: boolean; onClick?: (event: MouseEvent<HTMLImageElement>) => void }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [ready, setReady] = useState(false);
+  useLayoutEffect(() => {
+    const img = ref.current;
+    setReady(Boolean(img && img.complete && img.naturalWidth > 0));
+  }, [src]);
+  return (
+    <>
+      <span className={ready ? "ll-blink is-in" : "ll-blink"} aria-hidden="true" />
+      <img ref={ref} className={className} src={src} alt={alt} loading={lazy ? "lazy" : undefined} onLoad={() => setReady(true)} onClick={onClick} />
+    </>
+  );
+}
+
 function Frame({ src, alt, mark, lazy = false }: { src?: string; alt?: string; mark?: string; lazy?: boolean }) {
   const loading = lazy ? "lazy" as const : undefined;
   return (
     <div className="ll-pol">
       {src ? (
-        <img className="ll-in" src={src} alt={alt || ""} loading={loading} />
+        <Photo className="ll-in" src={src} alt={alt || ""} lazy={lazy} />
       ) : (
         <div className="ll-mono">
           <img src={ART.wreath} alt="" loading={loading} />
@@ -436,7 +451,7 @@ export function LotusInvite({
 
       <section className={`ll-std${seen ? " is-in" : ""}`} id="ll-std" ref={stdRef} style={skyBg ? { backgroundImage: `url("${skyBg}")` } : undefined}>
         <div className="ll-std-photo">
-          <img loading="lazy" src={datePhoto} alt="" />
+          <Photo src={datePhoto} alt="" lazy />
         </div>
         <img loading="lazy" className="ll-garland" src={ART.garland} alt="" />
         <img loading="lazy" className="ll-garland r ll-mirror" src={ART.garland} alt="" />
@@ -605,7 +620,7 @@ export function LotusInvite({
 
       <footer className="ll-foot has-photo">
         <div className="ll-foot-photo">
-          <img src={footerPhoto} alt={`${first} and ${second}`} />
+          <Photo src={footerPhoto} alt={`${first} and ${second}`} />
         </div>
         <div className="ll-mark">
           <img loading="lazy" src={ART.wreath} alt="" />
@@ -618,13 +633,15 @@ export function LotusInvite({
       </footer>
       {light != null ? (
         <div className="ll-light" role="dialog" aria-modal="true" aria-label="Us, so far" onClick={() => setLight(null)}>
-          <button type="button" className="ll-light-x" aria-label="Close photo" onClick={() => setLight(null)}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-          </button>
           <button type="button" className="ll-light-nav prev" aria-label="Previous photo" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + later.length - 1) % later.length)); }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
           </button>
-          <img className="ll-light-photo" src={later[light]} alt={`${first} and ${second}`} onClick={(event) => event.stopPropagation()} />
+          <div className="ll-light-frame" onClick={(event) => event.stopPropagation()}>
+            <button type="button" className="ll-light-x" aria-label="Close photo" onClick={() => setLight(null)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+            <Photo className="ll-light-photo" src={later[light]} alt={`${first} and ${second}`} />
+          </div>
           <button type="button" className="ll-light-nav next" aria-label="Next photo" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + 1) % later.length)); }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
           </button>

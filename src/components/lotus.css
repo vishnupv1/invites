@@ -72,7 +72,33 @@
 }
 .ll-ph { position: absolute; z-index: 3; left: 145px; top: 488px; width: 100px; transform-origin: 50% 50%; --ej: -150px; --zy: -126px; --zs: 3.4; }
 .ll-pol { position: relative; width: 100%; filter: drop-shadow(0 8px 12px rgba(80, 50, 40, 0.25)); }
-.ll-pol .ll-in { position: absolute; left: 11.1%; top: 8.8%; width: 77.8%; height: 64.1%; object-fit: cover; background: #fbf3ec; }
+.ll-pol .ll-in { position: absolute; left: 11.1%; top: 8.8%; width: 77.8%; height: 64.1%; object-fit: cover; background: transparent; z-index: 1; }
+.ll-blink {
+  pointer-events: none;
+  background: #f4d5df;
+  animation: ll-blink 1.05s ease-in-out infinite;
+}
+.ll-pol .ll-blink { position: absolute; left: 11.1%; top: 8.8%; width: 77.8%; height: 64.1%; }
+.ll-std-photo .ll-blink,
+.ll-foot-photo .ll-blink { position: absolute; inset: 0; }
+.ll-std-photo .ll-blink {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 46%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 46%, #000 100%);
+}
+.ll-foot-photo .ll-blink {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+}
+.ll-light .ll-blink {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(72vw, 520px);
+  height: min(62vh, 640px);
+  border-radius: 10px;
+  transform: translate(-50%, -50%);
+}
+.ll-blink.is-in { animation: none; opacity: 0; }
 .ll-pol .ll-fr { position: relative; width: 100%; }
 .ll-mono {
   position: absolute;
@@ -310,7 +336,9 @@
   padding: 64px 18px 28px;
   background: rgba(62, 32, 40, 0.78);
 }
+.ll-light-frame { position: relative; max-width: min(92vw, 820px); line-height: 0; }
 .ll .ll-light-photo {
+  display: block;
   width: auto;
   max-width: min(92vw, 820px);
   max-height: 78vh;
@@ -319,7 +347,6 @@
   border-radius: 10px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
-.ll-light-x,
 .ll-light-nav {
   width: 46px;
   height: 46px;
@@ -333,14 +360,29 @@
   line-height: 0;
   cursor: pointer;
 }
-.ll-light-x { position: absolute; top: 16px; right: 16px; }
+.ll-light-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(251, 243, 236, 0.55);
+  color: var(--ink);
+  line-height: 0;
+  cursor: pointer;
+}
 .ll-light-x svg,
 .ll-light-nav svg { display: block; }
-.ll-light-nav { position: absolute; top: 50%; transform: translateY(-50%); }
+.ll-light-nav { position: absolute; top: 50%; z-index: 3; transform: translateY(-50%); }
 .ll-light-nav.prev { left: 12px; }
 .ll-light-nav.next { right: 12px; }
-.ll-light-nav:hover,
-.ll-light-x:hover { background: #fff; }
+.ll-light-nav:hover { background: #fff; }
 .ll-clock { position: relative; width: 290px; height: 290px; margin-top: 6px; }
 .ll-clock img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ll-clock-face {
@@ -460,6 +502,7 @@
 }
 .ll-foot.has-photo { padding-top: 0; background: linear-gradient(180deg, #fbf3ec 220px, #f6e2e6); }
 .ll-foot-photo {
+  position: relative;
   width: calc(100% + 40px);
   height: 250px;
   margin: 0 -20px -36px;
@@ -558,6 +601,7 @@
   .ll-foot-photo { width: min(920px, 100%); height: 340px; margin: 0 auto -48px; }
 }
 
+@keyframes ll-blink { 0%, 100% { opacity: 0.38; } 50% { opacity: 1; } }
 @keyframes ll-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @keyframes ll-out { to { opacity: 0; visibility: hidden; } }
 @keyframes ll-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -575,6 +619,7 @@
 @keyframes ll-fly { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--fx), var(--fy)); } }
 @keyframes ll-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 8% { opacity: 0.95; } 90% { opacity: 0.9; } 100% { opacity: 0; transform: translate(var(--x), var(--fy)) rotate(var(--r)); } }
 .ll[data-motion="off"] * { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition: none !important; }
+.ll[data-motion="off"] .ll-blink:not(.is-in) { animation: none !important; opacity: 0.85; }
 @media (prefers-reduced-motion: reduce) {
   .ll * { animation-duration: 0.01ms !important; animation-delay: 0s !important; }
 }
