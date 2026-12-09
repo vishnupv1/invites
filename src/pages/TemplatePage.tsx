@@ -139,7 +139,7 @@ function GuestPreview({ template, fields, swatch, lang }: { template: Template; 
     case "goa":
       return <GoaInvite fields={fields} />;
     case "lotus":
-      return <LotusInvite fields={fields} />;
+      return <LotusInvite fields={fields} demo />;
     case "lotusengage":
       return <LotusEngageInvite fields={fields} />;
     case "rose":

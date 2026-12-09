@@ -171,11 +171,14 @@ export function LotusInvite({
   fields,
   onReply,
   quiet = false,
+  demo = false,
 }: {
   fields: InviteFields;
   wishes?: { name: string; note: string }[];
   onReply?: (reply: Reply) => void | Promise<void>;
   quiet?: boolean;
+  /** The public template keeps the example couple. A real invite shows this photo only after it is uploaded. */
+  demo?: boolean;
 }) {
   useFonts("Allison", "Corinthia", "Cinzel", "Cormorant Garamond");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -245,7 +248,7 @@ export function LotusInvite({
   const photoAt = (index: number) => (fields.photos[index] ? assetUrl(fields.photos[index]) : PHOTOS[index]);
   const opening = [0, 1, 2].map(photoAt);
   const later = [3, 4, 5].map(photoAt);
-  const datePhoto = fields.photos[6] ? assetUrl(fields.photos[6]) : PHOTOS[0];
+  const datePhoto = fields.photos[6] ? assetUrl(fields.photos[6]) : demo ? PHOTOS[0] : "";
   const footerPhoto = fields.photos[7] ? assetUrl(fields.photos[7]) : PHOTOS[5];
   const viewBg = fields.photos[8] ? assetUrl(fields.photos[8]) : "";
   const skyBg = fields.photos[9] ? assetUrl(fields.photos[9]) : "";
@@ -450,9 +453,11 @@ export function LotusInvite({
       </section>
 
       <section className={`ll-std${seen ? " is-in" : ""}`} id="ll-std" ref={stdRef} style={skyBg ? { backgroundImage: `url("${skyBg}")` } : undefined}>
-        <div className="ll-std-photo">
-          <Photo src={datePhoto} alt="" lazy />
-        </div>
+        {datePhoto ? (
+          <div className="ll-std-photo">
+            <Photo src={datePhoto} alt="" lazy />
+          </div>
+        ) : null}
         <img loading="lazy" className="ll-garland" src={ART.garland} alt="" />
         <img loading="lazy" className="ll-garland r ll-mirror" src={ART.garland} alt="" />
         <img loading="lazy" className="ll-garden ll-garden-m" src="/lotus/garden.webp" alt="" />

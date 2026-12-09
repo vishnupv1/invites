@@ -1461,13 +1461,12 @@ export function Editor({
                   {photoShots.map((shot, index) => {
                     const photo = draft.photos[index];
                     const lotusSample: Record<string, string> = {
-                      "Save the date photo": "/lotus/photo-1.webp",
                       "Footer photo": "/lotus/photo-6.webp",
                       "Opening background": "/lotus/opening-bg.webp",
                       "Sky background": "/lotus/sky-bg.webp",
                     };
                     const lotusHint: Record<string, string> = {
-                      "Save the date photo": "Behind the garden on the save-the-date page. The example stays until you upload.",
+                      "Save the date photo": "Behind the garden on the save-the-date page. Hidden until you upload.",
                       "Footer photo": "The top of the closing page. A different example stays until you upload.",
                       "Opening background": "The view through the camera. The lotus pond stays until you upload.",
                       "Sky background": "The save-the-date page. The pastel sky stays until you upload.",

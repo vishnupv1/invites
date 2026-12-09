@@ -89,7 +89,7 @@ export function OpenInvite() {
       {template.style === "bloom" ? <BloomInvite fields={fields} /> : null}
       {template.style === "lace" ? <LaceInvite fields={fields} /> : null}
       {template.style === "goa" ? <GoaInvite fields={fields} /> : null}
-      {template.style === "lotus" ? <LotusInvite fields={fields} /> : null}
+      {template.style === "lotus" ? <LotusInvite fields={fields} demo /> : null}
       {template.style === "lotusengage" ? <LotusEngageInvite fields={fields} /> : null}
       {template.style === "rose" ? <RoseInvite fields={fields} /> : null}
       {template.style === "firstdance" ? <FirstDanceInvite fields={fields} /> : null}
