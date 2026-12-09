@@ -17,9 +17,7 @@
 .ll img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
 .ll button { font-family: inherit; color: inherit; cursor: pointer; }
 .ll button:focus-visible,
-.ll a:focus-visible,
-.ll input:focus-visible,
-.ll textarea:focus-visible { outline: 2px solid var(--lotus); outline-offset: 3px; }
+.ll a:focus-visible { outline: 2px solid var(--lotus); outline-offset: 3px; }
 .ll:not(.is-open) { overflow: hidden; }
 .ll-k {
   font-family: Cinzel, serif;
@@ -470,19 +468,29 @@
   z-index: 2;
 }
 .ll-lab { font-family: Cinzel, serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; color: var(--soft); }
-.ll-field {
+.ll .ll-field {
+  appearance: none;
   width: 100%;
-  min-height: 48px;
-  border: none;
-  border-bottom: 1px solid #d9c6be;
-  background: transparent;
+  box-sizing: border-box;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid #e3d0c8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: none;
   font-family: "Cormorant Garamond", serif;
   font-size: 20px;
   color: var(--ink);
   outline: none;
-  padding: 0 2px;
 }
-.ll textarea.ll-field { min-height: 80px; resize: none; padding-top: 8px; line-height: 1.4; }
+.ll textarea.ll-field { min-height: 96px; resize: none; line-height: 1.4; }
+.ll .ll-field:focus,
+.ll .ll-field:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: none;
+}
 .ll-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ll-opt { min-height: 50px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 18px; }
 .ll-opt[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fbf3ec; }

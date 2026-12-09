@@ -12,8 +12,9 @@
   color: #7a655c;
 }
 
-.cg-root input:focus,
-.cg-root textarea:focus {
+.cg-root .cg-field input:focus,
+.cg-root .cg-field textarea:focus,
+.cg-root .cg-auth input:focus {
   outline: none;
   border-color: #2c1b22 !important;
   box-shadow: 0 0 0 3px rgba(122, 46, 59, 0.15);

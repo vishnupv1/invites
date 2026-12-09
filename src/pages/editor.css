@@ -22,8 +22,10 @@
   letter-spacing: 0;
   line-height: 1.3;
 }
-.ed-root input:focus,
-.ed-root textarea:focus {
+.ed-root .ed-input:focus,
+.ed-root .ed-panel textarea:focus,
+.ed-root .ed-dialog input:focus,
+.ed-root .ed-dialog textarea:focus {
   outline: none;
   border-color: #2c1b22 !important;
   box-shadow: 0 0 0 3px rgba(122, 46, 59, 0.15);

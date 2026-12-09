@@ -15,9 +15,7 @@
 .le img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
 .le button { font-family: inherit; color: inherit; cursor: pointer; }
 .le button:focus-visible,
-.le a:focus-visible,
-.le input:focus-visible,
-.le textarea:focus-visible { outline: 2px solid var(--lotus); outline-offset: 3px; }
+.le a:focus-visible { outline: 2px solid var(--lotus); outline-offset: 3px; }
 .le:not(.is-open) { overflow: hidden; }
 .le-k {
   font-family: Cinzel, serif;
@@ -410,19 +408,29 @@
   z-index: 2;
 }
 .le-lab { font-family: Cinzel, serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; color: var(--soft); }
-.le-field {
+.le .le-field {
+  appearance: none;
   width: 100%;
-  min-height: 48px;
-  border: none;
-  border-bottom: 1px solid #d9c6be;
-  background: transparent;
+  box-sizing: border-box;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid #e3d0c8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: none;
   font-family: "Cormorant Garamond", serif;
   font-size: 20px;
   color: var(--ink);
   outline: none;
-  padding: 0 2px;
 }
-.le textarea.le-field { min-height: 80px; resize: none; padding-top: 8px; line-height: 1.4; }
+.le textarea.le-field { min-height: 96px; resize: none; line-height: 1.4; }
+.le .le-field:focus,
+.le .le-field:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: none;
+}
 .le-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .le-opt { min-height: 50px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 18px; }
 .le-opt[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fbf3ec; }
