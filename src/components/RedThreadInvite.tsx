@@ -378,6 +378,9 @@ export function RedThreadInvite({
                   <p className="rt-eyebrow">Kindly join us</p>
                   <h1 className="rt-calligraphy">{withBreaks(headline)}</h1>
                 </div>
+                <div className="rt-gate">
+                  <button className="rt-button is-primary" type="button" onClick={() => setOpened(true)}>Open invitation</button>
+                </div>
                 <Names left={couple.left} right={couple.right} />
                 {when ? <p className="rt-eyebrow">{when}</p> : null}
                 <div className="rt-cover-rest" aria-hidden={!opened}>
@@ -385,9 +388,6 @@ export function RedThreadInvite({
                   <p><em>{note}</em></p>
                 </div>
               </div>
-            </div>
-            <div className="rt-gate">
-              <button className="rt-button is-primary" type="button" onClick={() => setOpened(true)}>Open invitation</button>
             </div>
           </section>
 
