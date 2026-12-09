@@ -11,7 +11,10 @@
   overflow: hidden;
   background: #e5ded2;
   color: var(--ink);
-  font: 16px/1.65 Georgia, "Times New Roman", serif;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.65;
   text-align: center;
   container: redthread / size;
 }
@@ -54,23 +57,23 @@
 }
 
 .rt-script {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 500;
+  font-family: "Devonshire", cursive;
+  font-style: normal;
+  font-weight: 400;
   font-size: clamp(40px, 12cqw, 56px);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .rt-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 500;
+  font-family: "Comforter Brush", cursive;
+  font-style: normal;
+  font-weight: 400;
   font-size: clamp(40px, 11cqw, 58px);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
 .rt-calligraphy {
-  font-family: "Pinyon Script", "Segoe Script", cursive;
+  font-family: "Qwigley", cursive;
   font-style: normal;
   font-weight: 400;
   font-size: clamp(54px, 16cqw, 78px);
@@ -84,9 +87,12 @@
   line-height: 1.6;
 }
 .rt-names {
-  font-size: clamp(21px, 8cqw, 32px);
-  letter-spacing: 0.19em;
-  text-transform: uppercase;
+  font-family: "Babylonica", cursive;
+  font-size: clamp(40px, 12cqw, 56px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-transform: none;
 }
 .rt-red { color: var(--red); }
 .rt-hint { font-size: 12px; color: var(--muted); font-style: italic; }
@@ -119,11 +125,11 @@
   width: 100%;
   z-index: 4;
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(30px, 8.5cqw, 42px);
-  letter-spacing: 0.03em;
+  font-family: "Gwendolyn", cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(36px, 10cqw, 52px);
+  letter-spacing: 0;
   line-height: 1;
   transition: transform 0.95s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -161,8 +167,7 @@
   border-radius: 999px;
   background: var(--red);
   color: #fffaf4;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   box-shadow: 0 10px 22px #a3292b30;
@@ -372,7 +377,6 @@
   top: 6px;
   left: calc(50% + 14px);
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
   font-size: 13px;
   line-height: 1;
@@ -470,7 +474,7 @@
 }
 .rt-menu strong { display: block; font-weight: 400; }
 .rt-menu small { color: var(--muted); }
-.rt-field input#rt-name { font-family: "Great Vibes", cursive; font-size: 32px; line-height: 1.2; }
+.rt-field input#rt-name { font-family: inherit; font-size: 22px; line-height: 1.2; }
 
 .rt-letter {
   width: min(100%, 440px);
@@ -569,7 +573,7 @@
 @container redthread (max-height: 900px) {
   .rt-hero { padding: 36px 22px 12px; gap: 8px; }
   .rt-hero .rt-copy { gap: 10px; }
-  .rt-card .rt-names { font-size: 22px; letter-spacing: 0.12em; line-height: 1.15; }
+  .rt-card .rt-names { font-size: 44px; letter-spacing: 0; line-height: 1.15; }
 }
 @container redthread (max-height: 760px) {
   .rt-section { padding: 28px 22px; }

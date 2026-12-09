@@ -204,7 +204,7 @@ export function RedThreadInvite({
   onReply?: (reply: Reply) => void | Promise<unknown>;
   quiet?: boolean;
 }) {
-  useFonts("Cormorant Garamond", "Playfair Display", "Pinyon Script");
+  useFonts("Cormorant Garamond", "Qwigley", "Babylonica", "Comforter Brush", "Devonshire", "Gwendolyn");
   const couple = coupleOf(fields.names || "Emma & James");
   const names = [couple.left, couple.right].filter(Boolean).join(" & ");
   const headline = fields.title.trim() || "We're getting married!";
