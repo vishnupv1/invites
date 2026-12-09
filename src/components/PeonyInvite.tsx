@@ -180,8 +180,11 @@ export function PeonyInvite({ fields, quiet = false, onReply }: { fields: Invite
   useFonts("Great Vibes", "Cormorant Garamond", "Jost");
   const [phase, setPhase] = useState<Phase>(quiet ? "print" : "closed");
   const shots = (fields.photos ?? []).map((item) => (item ? assetUrl(item) : ""));
+  const cover = shots[0] || "";
   const reveal = shots[1] || "";
   const gallery = shots.slice(2).filter(Boolean);
+  const engaged = fields.event === "engagement";
+  const inviteLine = fields.title || (engaged ? "We joyfully invite you to our engagement" : "We joyfully invite you to our wedding");
   const place = [fields.venue, fields.address].filter(Boolean).join(" · ");
   const date = stamp(fields.date || "");
   const rawNames = fields.names || "Clara & Julien";
@@ -279,9 +282,14 @@ export function PeonyInvite({ fields, quiet = false, onReply }: { fields: Invite
         <div className="pn-spray pn-spray-bottom">
           <img src="/peony/spray-bottom.webp" alt="" />
         </div>
-        <section className="pn-invite" aria-label="Wedding announcement">
+        <section className="pn-invite" aria-label={engaged ? "Engagement announcement" : "Wedding announcement"}>
           <div className="pn-identity">
-            <div className="pn-eyebrow">{fields.title || "We joyfully invite you to our wedding"}</div>
+            <div className="pn-eyebrow">{inviteLine}</div>
+            {cover ? (
+              <div className="pn-portrait">
+                <img src={cover} alt="" />
+              </div>
+            ) : null}
             <div className="pn-type" aria-live="polite">
               <h1 className="pn-names">{shown[lines.indexOf(firstName)] || ""}{caret === lines.indexOf(firstName) ? <i className="pn-caret" /> : null}</h1>
               {secondName ? <p className="pn-amp">{caret > lines.indexOf(firstName) || caret === -1 ? "&" : "\u00a0"}</p> : null}
