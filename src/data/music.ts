@@ -5,6 +5,7 @@ export const SONGS = [
   { name: "Indian Classical", by: "India Happy", src: "/music/indian-classical.mp3" },
   { name: "Ullam paadum", by: "Ullam Paadum", src: "/music/ullam-paaadum.mp3" },
   { name: "Kaadhal", by: "Kaadhal", src: "/music/kaadhal.mp3" },
+  { name: "Cobra", by: "Cobra", src: "/music/cobra.mp3" },
 ] as const;
 
 export function songFile(src: string) {
