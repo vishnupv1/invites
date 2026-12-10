@@ -151,7 +151,7 @@ function ScratchCard({ image }: { image: string }) {
 }
 
 export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteFields; quiet?: boolean; onReply?: (reply: Reply) => void | Promise<void> }) {
-  useFonts("Allura", "Square Peg", "Great Vibes", "Cormorant Garamond", "Jost");
+  useFonts("Allura", "Square Peg", "Cormorant Garamond", "Jost");
   const [phase, setPhase] = useState<Phase>(quiet ? "print" : "closed");
   const shots = (fields.photos ?? []).map((item) => (item ? assetUrl(item) : ""));
   const cover = shots[0] || "";

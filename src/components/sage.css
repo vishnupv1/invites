@@ -244,7 +244,7 @@
 .sa.is-opening .sa-env-copy { opacity: 0; transition: opacity 0.4s; }
 .sa-env-copy span { font-style: italic; font-size: 19px; color: #6e7258; }
 .sa-env-copy strong {
-  font-family: "Great Vibes", cursive;
+  font-family: "Allura", cursive;
   font-size: 46px;
   font-weight: 400;
   line-height: 1.25;
