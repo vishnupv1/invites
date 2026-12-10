@@ -71,17 +71,20 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-.sa-names {
+.sa h1.sa-names {
   margin: 12px 0 15px;
-  font-family: "Snell Roundhand", "Apple Chancery", "URW Chancery L", "Brush Script MT", cursive;
+  font-family: "Allura", cursive;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(40px, 10.5cqw, 61px);
   line-height: 1.15;
+  letter-spacing: 0;
+  color: #3d4a34;
 }
 .sa-dispenser {
+  --sa-drop: clamp(200px, 42cqh, 320px);
   position: relative;
-  width: min(88%, 400px);
+  width: min(78%, 340px);
   margin: 0 auto;
 }
 .sa-slot {
@@ -98,7 +101,7 @@
   top: 51.5%;
   right: 8%;
   left: 8%;
-  height: clamp(240px, 48cqh, 380px);
+  height: var(--sa-drop);
   overflow: hidden;
   pointer-events: none;
 }
@@ -106,7 +109,7 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: 92%;
+  width: min(92%, calc(var(--sa-drop) - 28px));
   padding: 6px 6px 12px;
   transform: translate(-50%, -110%);
   background: #fff;
@@ -138,14 +141,38 @@
 }
 .sa-place {
   position: absolute;
-  right: 8%;
-  bottom: 18%;
-  left: 8%;
+  z-index: 6;
+  top: calc(51.5% + var(--sa-drop) + 12px);
+  right: -8%;
+  left: -8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  font: 11px Arial, sans-serif;
-  letter-spacing: 0.22em;
+  font-family: Jost, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  line-height: 1.5;
   text-align: center;
   text-transform: uppercase;
+  color: #fffdf5;
+  pointer-events: none;
+}
+.sa-place p { margin: 0; }
+.sa-maps {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 253, 245, 0.75);
+  border-radius: 999px;
+  color: #fffdf5;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  pointer-events: auto;
 }
 .sa-env {
   position: absolute;
@@ -270,20 +297,33 @@
   right: 6%;
   bottom: max(7%, env(safe-area-inset-bottom));
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
   text-align: right;
   opacity: 0;
   pointer-events: none;
 }
 .sa.is-open .sa-credit { opacity: 1; pointer-events: auto; }
 .sa-credit a {
-  display: block;
+  display: inline-flex;
   color: inherit;
   font: 10px Arial, sans-serif;
   letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
 }
-.sa-credit .ir-ig { margin-top: 6px; font-size: 10px; letter-spacing: 0.08em; text-transform: none; }
+.sa-credit .ir-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .sa * { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition: none !important; }
@@ -345,9 +385,9 @@
   text-transform: uppercase;
   color: #5d6b50;
 }
-.sa-page h2 {
+.sa .sa-page h2 {
   margin: 0;
-  font-family: "Great Vibes", cursive;
+  font-family: "Square Peg", cursive;
   font-size: 52px;
   font-weight: 400;
   line-height: 1.05;
@@ -536,7 +576,15 @@
   cursor: pointer;
 }
 .sa-choice button.is-on,
-.sa-send { background: #3d4a34; color: #f7f4ec; }
+.sa .sa-send {
+  background: #3d4a34;
+  color: #f7f4ec;
+  font-family: Jost, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 .sa-send:disabled { opacity: 0.6; }
 .sa-sent {
   margin: 8px 0 0;
@@ -546,7 +594,7 @@
   line-height: 1.4;
   color: #2c3824;
 }
-.sa-thanks { padding-bottom: 48px; }
+.sa-thanks { gap: 6px; padding-bottom: 48px; }
 .sa-close {
   display: flex;
   align-items: center;
@@ -567,20 +615,21 @@
   border-color: rgba(61, 74, 52, 0.4);
   background: transparent;
 }
-.sa-thanks h2 { line-height: 1.45; overflow: visible; }
+.sa-thanks h2 { line-height: 1.05; overflow: visible; }
+.sa-thanks .sa-line { margin: 0; line-height: 1.05; }
 .sa-thanks h2,
 .sa-thanks .sa-line { animation: none; }
 .sa-line { position: relative; display: inline-block; max-width: 100%; overflow: visible; }
 .sa-script {
   display: inline-block;
-  line-height: 1.5;
-  padding: 0.28em 0.7em 0.42em 0.16em;
+  line-height: 1.05;
+  padding: 0.04em 0.5em 0.16em 0.12em;
   clip-path: inset(0 100% 0 0);
 }
 .sa-nib {
   position: absolute;
-  top: 0.85em;
-  left: 0.16em;
+  top: 0.42em;
+  left: 0.12em;
   width: 8px;
   height: 8px;
   border-radius: 50% 50% 50% 0;
@@ -605,11 +654,12 @@
 }
 .sa-thanks p {
   margin: 0;
-  font-family: "Great Vibes", cursive;
+  font-family: "Square Peg", cursive;
   font-size: 40px;
   color: #3d4a34;
 }
 .sa-thanks-place {
+  margin-top: 10px;
   font-family: Jost, Arial, sans-serif !important;
   font-size: 12px !important;
   letter-spacing: 0.22em;

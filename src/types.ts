@@ -30,6 +30,8 @@ export type InviteFields = {
   audio: string;
   lat: string;
   lng: string;
+  /** A Google Maps link for the venue. */
+  map: string;
   /** JSON list of festivities: day, name, hindi, when, venue, dress. */
   lines?: string;
 };

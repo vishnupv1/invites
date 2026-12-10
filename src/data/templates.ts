@@ -71,8 +71,8 @@ export function compareTemplatesNewestFirst(a: { id: string }, b: { id: string }
 
 function sample(
   event: EventId,
-  fields: Omit<InviteFields, "event" | "hostEmail" | "receptionTime" | "receptionVenue" | "receptionAddress" | "photos" | "audio" | "lat" | "lng" | "lines"> &
-    Partial<Pick<InviteFields, "hostEmail" | "receptionTime" | "receptionVenue" | "receptionAddress" | "photos" | "audio" | "lat" | "lng" | "lines">>,
+  fields: Omit<InviteFields, "event" | "hostEmail" | "receptionTime" | "receptionVenue" | "receptionAddress" | "photos" | "audio" | "lat" | "lng" | "lines" | "map"> &
+    Partial<Pick<InviteFields, "hostEmail" | "receptionTime" | "receptionVenue" | "receptionAddress" | "photos" | "audio" | "lat" | "lng" | "lines" | "map">>,
 ): InviteFields {
   return {
     event,
@@ -85,6 +85,7 @@ function sample(
     lat: "",
     lng: "",
     lines: "",
+    map: "",
     ...fields,
   };
 }

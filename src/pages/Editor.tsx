@@ -1335,6 +1335,15 @@ export function Editor({
                       value={isMain ? draft.address : draft.receptionAddress}
                       onChange={(change) => patchDraft(isMain ? { address: change.target.value } : { receptionAddress: change.target.value })}
                     />
+                    {isMain && usesField(template, "map") ? (
+                      <input
+                        className="ed-input"
+                        aria-label="Google Maps link"
+                        placeholder="Google Maps link"
+                        value={draft.map}
+                        onChange={(change) => patchDraft({ map: change.target.value })}
+                      />
+                    ) : null}
                   </div>
                 );
               })}

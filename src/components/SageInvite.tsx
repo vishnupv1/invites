@@ -9,6 +9,19 @@ import "./sage.css";
 type Phase = "closed" | "opening" | "open" | "print";
 type Reply = { name: string; note: string; attending: boolean };
 
+function mapsHref(value: string) {
+  const raw = value.trim();
+  if (!raw) return "";
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const url = new URL(withProtocol);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return url.toString();
+  } catch {
+    return "";
+  }
+}
+
 function stamp(value: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return "";
@@ -138,13 +151,14 @@ function ScratchCard({ image }: { image: string }) {
 }
 
 export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteFields; quiet?: boolean; onReply?: (reply: Reply) => void | Promise<void> }) {
-  useFonts("Great Vibes", "Cormorant Garamond", "Jost");
+  useFonts("Allura", "Square Peg", "Great Vibes", "Cormorant Garamond", "Jost");
   const [phase, setPhase] = useState<Phase>(quiet ? "print" : "closed");
   const shots = (fields.photos ?? []).map((item) => (item ? assetUrl(item) : ""));
   const cover = shots[0] || "";
   const reveal = shots[1] || "";
   const gallery = shots.slice(2).filter(Boolean);
   const place = [fields.venue, fields.address].filter(Boolean).join(" · ");
+  const maps = mapsHref(fields.map || "");
   const date = stamp(fields.date || "");
   const left = useLeft(fields.date || "", fields.time || "");
   const [attend, setAttend] = useState<"yes" | "no">("yes");
@@ -231,15 +245,20 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
                 </div>
               </div>
               <img className="sa-slot" src="/sage/gold-slot.webp" alt="" />
+              {place || maps ? (
+                <div className="sa-place">
+                  {place ? <p>@ {place}</p> : null}
+                  {maps ? <a className="sa-maps" href={maps} target="_blank" rel="noopener noreferrer">See in maps</a> : null}
+                </div>
+              ) : null}
             </div>
           </div>
-          {quiet && place ? <p className="sa-place">{place}</p> : null}
           {quiet ? (
             <>
               <button className="sa-replay" type="button" onClick={() => setPhase("closed")}>↻ Replay</button>
               <div className="sa-credit">
                 <a href={madeWithHref("sage")}>Made with InvitesReady</a>
-                <InstagramLink />
+                <InstagramLink icon />
               </div>
             </>
           ) : null}
@@ -267,17 +286,19 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
       </div>
       {revealed && !quiet ? (
         <div className="sa-pages">
-          <section className="sa-page" aria-label="Gallery">
-            <p className="sa-kicker">The photographs</p>
-            <h2>Moments</h2>
-            <div className={`sa-gallery${gallery.length < 2 ? " is-single" : ""}`}>
-              {(gallery.length ? gallery : [""]).map((src, index) => (
-                <figure key={`${src}-${index}`}>
-                  {src ? <img src={src} alt="" /> : <span>Your photograph</span>}
-                </figure>
-              ))}
-            </div>
-          </section>
+          {gallery.length ? (
+            <section className="sa-page" aria-label="Gallery">
+              <p className="sa-kicker">The photographs</p>
+              <h2>Moments</h2>
+              <div className={`sa-gallery${gallery.length < 2 ? " is-single" : ""}`}>
+                {gallery.map((src, index) => (
+                  <figure key={`${src}-${index}`}>
+                    <img src={src} alt="" />
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <section className="sa-page" aria-label="Countdown">
             <p className="sa-kicker">{date || "The day"}</p>
             <h2>Counting the days</h2>
@@ -338,7 +359,7 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
               <button className="sa-replay" type="button" onClick={() => setPhase("closed")}>↻ Replay</button>
               <div className="sa-credit">
                 <a href={madeWithHref("sage")}>Made with InvitesReady</a>
-                <InstagramLink />
+                <InstagramLink icon />
               </div>
             </div>
           </section>

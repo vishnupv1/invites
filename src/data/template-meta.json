@@ -134,7 +134,7 @@
       { "id": "names", "label": "Couple", "configurable": true, "fields": ["names"] },
       { "id": "line", "label": "Invitation line", "configurable": true, "fields": ["title"] },
       { "id": "when", "label": "The date", "configurable": true, "fields": ["date", "time"] },
-      { "id": "ceremony", "label": "The place", "configurable": true, "fields": ["venue", "address"] },
+      { "id": "ceremony", "label": "The place", "configurable": true, "fields": ["venue", "address", "map"] },
       { "id": "gallery", "label": "Photographs", "configurable": true, "fields": ["photos"] },
       { "id": "countdown", "label": "Countdown", "configurable": false, "fields": [] },
       { "id": "message", "label": "Scratch to reveal", "configurable": true, "fields": ["message"] },

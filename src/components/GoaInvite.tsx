@@ -140,6 +140,7 @@ function eventCalendar(item: ProgrammeItem, names: string, fallbackDate: string)
     lat: "",
     lng: "",
     lines: "",
+    map: "",
   });
 }
 
