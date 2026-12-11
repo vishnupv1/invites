@@ -435,7 +435,7 @@
 }
 .ll-venue-photo { height: 190px; background: url("/lotus/garden.webp") center 60% / cover no-repeat; }
 .ll-venue-copy { padding: 20px 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.ll-venue-copy b { font-family: var(--title); font-weight: 400; font-size: 40px; line-height: 1.1; }
+.ll-venue-copy b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.2; }
 .ll button.ll-btn {
   min-height: 48px;
   display: inline-flex;

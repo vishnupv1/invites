@@ -540,7 +540,7 @@ export function LotusInvite({
           <div className="ll-clock-face"><b>{countdown.days}</b><span>DAYS TO GO</span></div>
         </div>
         <div className="ll-row">
-          {([[countdown.hours, "HOURS"], [countdown.minutes, "MINUTES"], [countdown.seconds, "SECONDS"]] as const).map(([value, label]) => (
+          {([[countdown.days, "DAYS"], [countdown.hours, "HOURS"], [countdown.minutes, "MINUTES"], [countdown.seconds, "SECONDS"]] as const).map(([value, label]) => (
             <div className="ll-box" key={label}><b>{String(value).padStart(2, "0")}</b><span>{label}</span></div>
           ))}
         </div>
