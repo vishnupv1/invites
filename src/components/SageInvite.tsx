@@ -25,7 +25,7 @@ function mapsHref(value: string) {
 function stamp(value: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return "";
-  return `${match[2]}/${match[3]}/${match[1]}`;
+  return `${match[3]}-${match[2]}-${match[1]}`;
 }
 
 function useLeft(date: string, time: string) {
