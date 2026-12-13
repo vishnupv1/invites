@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getPublicInvite, sendGreeting } from "../api";
 import { AudioClipGuard } from "../components/AudioClipGuard";
+import { GuestCta } from "../components/GuestCta";
 import { InviteSite } from "../components/InviteSite";
 import { Spinner } from "../components/Loader";
 import { DesktopNav } from "../components/shell/DesktopNav";
@@ -76,6 +77,7 @@ export function InvitePage() {
           trackRsvpSubmit(reply.attending ? "yes" : "no", loaded.template);
         }}
       />
+      <GuestCta templateName={loaded.template.name} templateId={loaded.template.id} />
       {loaded.fields.audio ? <SongControl src={loaded.fields.audio} /> : null}
       {loaded.fields.audio ? <AudioClipGuard src={loaded.fields.audio} /> : null}
     </div>

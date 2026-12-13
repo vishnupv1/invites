@@ -6,14 +6,22 @@ export function guestInviteUrl(code: string, campaign?: string) {
   return url.toString();
 }
 
-export function madeWithHref(templateId?: string) {
+function referralParams(templateId?: string) {
   const params = new URLSearchParams({
     utm_source: "whatsapp",
     utm_medium: "guest_invite",
     utm_campaign: "referral",
   });
   if (templateId) params.set("utm_content", templateId);
-  return `/browse?${params.toString()}`;
+  return params;
+}
+
+/** Guest referral → that template’s editor. */
+export function madeWithHref(templateId?: string) {
+  const params = referralParams(templateId);
+  if (!templateId) return `/browse?${params.toString()}`;
+  params.set("fresh", "1");
+  return `/create/${templateId}?${params.toString()}`;
 }
 
 export function guestCtaHref(templateId?: string) {
