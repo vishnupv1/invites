@@ -9,7 +9,7 @@
   color: #2A1F24;
 }
 
-.lv-live { background: #A3325A; }
+.lv-live { background: #5C1A22; }
 .lv-share { background: #FBF7F2; }
 .lv-og-label { margin: 16px 0 8px; font-weight: 700; }
 .lv-og {
@@ -39,7 +39,7 @@
   overflow: hidden;
 }
 
-.lv-sheet.won { color: #FBF7F2; background: #A3325A; }
+.lv-sheet.won { color: #FBF7F2; background: #5C1A22; }
 
 .lv-body {
   flex: 1;
@@ -54,7 +54,7 @@
   margin: 28px auto 0;
   border-radius: 50%;
   background: #c6a15a;
-  color: #7F2445;
+  color: #4A151C;
   display: grid;
   place-items: center;
   box-shadow: 0 0 0 10px rgba(233, 162, 59, 0.18), 0 0 0 22px rgba(233, 162, 59, 0.08);
@@ -145,7 +145,7 @@
   border: none;
   border-radius: 13px;
   background: #c6a15a;
-  color: #7F2445;
+  color: #4A151C;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
@@ -169,7 +169,7 @@
   padding: 0 8px 0 22px;
   border: none;
   border-radius: 18px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
   font-weight: 800;
   font-size: 15.5px;
@@ -182,14 +182,14 @@
   height: 42px;
   border-radius: 13px;
   background: #c6a15a;
-  color: #7F2445;
+  color: #4A151C;
   display: grid;
   place-items: center;
   font-size: 18px;
 }
 
-.lv-go.gold { background: #A3325A; color: #fffaf4; }
-.lv-go.gold b { background: #7F2445; color: #fffaf4; }
+.lv-go.gold { background: #5C1A22; color: #fffaf4; }
+.lv-go.gold b { background: #4A151C; color: #fffaf4; }
 .lv-go.is-wa { background: #1faf5a; color: #fff; }
 .lv-go.is-wa b { background: rgba(255, 255, 255, 0.2); color: #fff; }
 .lv-go.line { background: transparent; color: #FBF7F2; border: 1.5px solid rgba(246, 239, 230, 0.25); }
@@ -336,7 +336,7 @@
   align-self: center;
   font-weight: 800;
   font-size: 13px;
-  color: #A3325A;
+  color: #5C1A22;
   text-underline-offset: 4px;
 }
 

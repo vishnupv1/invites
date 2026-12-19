@@ -184,7 +184,7 @@ export function BotanicaInvite({
   useFonts("Alex Brush", "Cormorant Garamond", "Karla");
   const nameId = useId();
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [stage, setStage] = useState<"load" | "fade" | "open" | "page">(quiet ? "open" : "load");
+  const [stage, setStage] = useState<"load" | "fade" | "open" | "page">(quiet ? "page" : "load");
   const [progress, setProgress] = useState(quiet ? 100 : 0);
   const [now, setNow] = useState(() => Date.now());
   const [music, setMusic] = useState(false);

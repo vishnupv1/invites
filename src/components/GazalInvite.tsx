@@ -82,7 +82,7 @@ export function GazalInvite({
   const ceremony = eventName(fields.lines, "ceremonyName", "Nikah");
   const reception = eventName(fields.lines, "receptionName", "Walima reception");
   const count = useCountdown(fields.date, fields.time);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(quiet);
   const [lifting, setLifting] = useState(false);
   const [name, setName] = useState("");
   const [attending, setAttending] = useState(true);

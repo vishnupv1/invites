@@ -127,7 +127,7 @@ export function AnnaInvite({
     onTheme?.(next);
   }
   const [flipped, setFlipped] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(quiet);
   const [music, setMusic] = useState(false);
   const [venueTab, setVenueTab] = useState(0);
   const [faq, setFaq] = useState(-1);

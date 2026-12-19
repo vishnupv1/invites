@@ -105,12 +105,14 @@ function Frame({ src, label, text, tint }: { src: string; label: string; text?: 
 export function ShaadiInvite({
   fields,
   theme = "rani",
+  quiet = false,
   motion = true,
   wishes = [],
   onReply,
 }: {
   fields: InviteFields;
   theme?: ShaadiTheme;
+  quiet?: boolean;
   motion?: boolean;
   wishes?: Wish[];
   onReply?: (reply: { name: string; note: string; attending: boolean }) => void | Promise<void>;
@@ -126,8 +128,8 @@ export function ShaadiInvite({
   const festivities = festivitiesOf(fields.lines);
   const days = shaadiDays(festivities);
   const celebrations = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-  const [entered, setEntered] = useState(false);
+  const [open, setOpen] = useState(quiet);
+  const [entered, setEntered] = useState(quiet);
   const [day, setDay] = useState(0);
   const [vow, setVow] = useState(0);
   const [attending, setAttending] = useState(true);

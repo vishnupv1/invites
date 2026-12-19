@@ -1,8 +1,8 @@
 .si {
   min-height: 100vh;
   background: #FBF7F2;
-  color: #2A1F24;
-  font-family: Outfit, "Segoe UI", sans-serif;
+  color: #2B2320;
+  font-family: Montserrat, "Segoe UI", sans-serif;
 }
 
 .si-bar {
@@ -81,7 +81,7 @@
 }
 
 .si-ticket small {
-  color: #A3325A;
+  color: #5C1A22;
 }
 
 .si-ticket small svg,
@@ -94,16 +94,17 @@
 .si-wait h1,
 .si-done h1 {
   margin: 0 0 12px;
-  font-family: "Cormorant Garamond", Palatino, serif;
-  font-weight: 500;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
   font-size: 46px;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 .si-main h1 i {
   font-style: italic;
-  color: #A3325A;
+  color: #5C1A22;
 }
 
 .si-main p,
@@ -113,7 +114,7 @@
   max-width: 420px;
   font-size: 15px;
   line-height: 1.5;
-  color: #5A4B51;
+  color: #6F635D;
 }
 
 .si-swap {
@@ -122,7 +123,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #A3325A;
+  color: #5C1A22;
   font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
@@ -139,7 +140,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #5A4B51;
+  color: #6F635D;
 }
 
 .si-line input {
@@ -159,7 +160,7 @@
 }
 
 .si-line input:focus {
-  border-bottom-color: #A3325A !important;
+  border-bottom-color: #5C1A22 !important;
 }
 
 .si-line small,
@@ -174,7 +175,7 @@
   min-height: 0;
   font-style: normal;
   font-size: 12px;
-  color: #5A4B51;
+  color: #6F635D;
 }
 
 .si-pass {
@@ -187,7 +188,7 @@
   min-height: 44px;
   border: 0;
   background: transparent;
-  color: #7f2445;
+  color: #4A151C;
   font-weight: 700;
   cursor: pointer;
 }
@@ -207,7 +208,7 @@
   padding: 0 8px 0 22px;
   border: 0;
   border-radius: 999px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffdf8;
   font-size: 16px;
   font-weight: 800;
@@ -232,7 +233,7 @@
   height: 42px;
   border-radius: 13px;
   background: #d4a24a;
-  color: #7F2445;
+  color: #4A151C;
 }
 
 .si-or {
@@ -282,7 +283,7 @@
 }
 
 .si-legal a {
-  color: #A3325A;
+  color: #5C1A22;
   font-weight: 800;
 }
 
@@ -326,7 +327,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #A3325A;
+    background: #5C1A22;
     padding: 24px 20px 120px;
   }
 

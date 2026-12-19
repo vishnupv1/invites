@@ -255,15 +255,6 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
               ) : null}
             </div>
           </div>
-          {quiet ? (
-            <>
-              <button className="sa-replay" type="button" onClick={() => setPhase("closed")}>↻ Replay</button>
-              <div className="sa-credit">
-                <a href={madeWithHref("sage")}>Made with InvitesReady</a>
-                <InstagramLink icon />
-              </div>
-            </>
-          ) : null}
         </section>
         {phase === "closed" || phase === "opening" ? (
           <div className="sa-env">
@@ -286,7 +277,7 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
           </div>
         ) : null}
       </div>
-      {revealed && !quiet ? (
+      {revealed ? (
         <div className="sa-pages">
           {gallery.length ? (
             <section className="sa-page" aria-label="Gallery">

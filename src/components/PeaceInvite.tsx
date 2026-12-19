@@ -173,6 +173,7 @@ function GiftIcon({ kind }: { kind: "drinks" | "vows" | "party" | "day" }) {
 export function PeaceInvite({
   fields,
   theme = "blush",
+  quiet = false,
   motion = true,
   allowMusic = true,
   wishes = [],
@@ -181,6 +182,7 @@ export function PeaceInvite({
 }: {
   fields: InviteFields;
   theme?: PeaceTheme;
+  quiet?: boolean;
   motion?: boolean;
   allowMusic?: boolean;
   wishes?: Wish[];
@@ -192,8 +194,8 @@ export function PeaceInvite({
   const audioRef = useRef<HTMLAudioElement>(null);
   const [node, setNode] = useState<HTMLDivElement | null>(null);
   const desk = useDesk(node);
-  const [opened, setOpened] = useState(false);
-  const [entered, setEntered] = useState(false);
+  const [opened, setOpened] = useState(quiet);
+  const [entered, setEntered] = useState(quiet);
   const [music, setMusic] = useState(false);
   const [shuffle, setShuffle] = useState(0);
   const [toast, setToast] = useState("");

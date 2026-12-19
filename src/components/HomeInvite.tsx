@@ -208,7 +208,7 @@ export function HomeInvite({
   const nameId = useId();
   const wishId = useId();
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [stage, setStage] = useState<"door" | "welcome" | "page">("door");
+  const [stage, setStage] = useState<"door" | "welcome" | "page">(quiet ? "page" : "door");
   const [playing, setPlaying] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [room, setRoom] = useState(0);

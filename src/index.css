@@ -3,28 +3,48 @@
 .ir-app h1,
 .ir-app h2,
 .ir-app h3 {
-  font-family: "Cormorant Garamond", Palatino, "Times New Roman", serif;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: #2A1F24;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: #2B2320;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+.ir-app .ir-priceband h1,
+.ir-app .ir-priceband h2,
+.ir-app .ir-priceband h3 {
+  color: #fff;
+}
+
 .ir-app .solid {
-  background: #A3325A;
-  color: #fffaf4;
-  border-color: #A3325A;
+  background: #5C1A22;
+  color: #fbf7f2;
+  border-color: #5C1A22;
   border-radius: 999px;
 }
 
 .ir-app .ghost {
   border-radius: 999px;
-  border-color: #A3325A;
-  color: #A3325A;
+  border-color: #5C1A22;
+  color: #5C1A22;
 }
 
 .ir-app .topic-lead,
-.ir-app .eyebrow { color: #5A4B51; }
+.ir-app .eyebrow { color: #6F635D; }
+
+.ir-app .ir-preview h1,
+.ir-app .ir-preview h2,
+.ir-app .ir-preview h3,
+.ir-app .ir-play h1,
+.ir-app .ir-play h2,
+.ir-app .ir-play h3 {
+  font-family: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
 
 .ir-app .shop-card,
 .ir-app .steps article {
@@ -33,17 +53,17 @@
 }
 
 :root {
-  color: #2a1f24;
+  color: #2b2320;
   background: #fbf7f2;
-  font-family: Outfit, "Segoe UI", sans-serif;
+  font-family: Montserrat, "Segoe UI", sans-serif;
   color-scheme: light;
   font-weight: 400;
   line-height: 1.5;
   font-variant-numeric: lining-nums tabular-nums;
-  --ink: #2a1f24;
-  --muted: #5a4b51;
+  --ink: #2b2320;
+  --muted: #6f635d;
   --paper: #fbf7f2;
-  --line: #eadfce;
+  --line: #e2d9cf;
   --moss: #2e8b57;
   --magenta: #C5E0D2;
   --rose: #C5E0D2;
@@ -67,6 +87,22 @@ html.ir-embed #root {
   margin: 0;
   overflow: hidden;
   background: #fff;
+}
+
+html.ir-embed-card,
+html.ir-embed-card body,
+html.ir-embed-card #root {
+  height: auto;
+  min-height: 844px;
+  overflow: auto;
+}
+
+html.ir-embed-still *,
+html.ir-embed-still *::before,
+html.ir-embed-still *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -245,7 +281,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; margin: 0 0 16px; 
 .shop-copy p, .shop-copy h3 { margin: 0; }
 .shop-copy small { color: var(--muted); }
 .pill { border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; font-size: 0.82rem; }
-.pill.free { background: #7F2445; color: #f3e4c4; }
+.pill.free { background: #4A151C; color: #f3e4c4; }
 
 .detail, .editor { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
 .detail-preview, .preview { display: flex; justify-content: center; }
@@ -289,10 +325,10 @@ input::placeholder, textarea::placeholder { color: #5A4B51; }
 .coupon-row { display: flex; gap: 8px; align-items: center; }
 .coupon-row input { flex: 1; }
 .coupon-row button { white-space: nowrap; }
-.coupon-ok { margin: 0; color: #A3325A; font-weight: 700; }
+.coupon-ok { margin: 0; color: #5C1A22; font-weight: 700; }
 .checkout-note { margin: 16px 0 0; color: var(--muted); font-size: 0.88rem; }
 
-.public { min-height: 100vh; display: grid; justify-items: center; align-content: center; gap: 18px; padding: 32px 16px 48px; background: #FBF7F2; color: #2A1F24; font-family: Outfit, "Segoe UI", sans-serif; }
+.public { min-height: 100vh; display: grid; justify-items: center; align-content: center; gap: 18px; padding: 32px 16px 48px; background: #FBF7F2; color: #2B2320; font-family: Montserrat, "Segoe UI", sans-serif; }
 .rsvp { width: min(440px, 100%); padding: 18px; }
 .made { font-size: 0.9rem; }
 .studio .plain { list-style: none; padding: 0; }

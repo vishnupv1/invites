@@ -225,7 +225,7 @@ export function BetterTogetherInvite({
   const photoRef = useRef<HTMLDialogElement>(null);
   const [paused, setPaused] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [now, setNow] = useState(() => Date.now());
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState(quiet);
   const [riding, setRiding] = useState(false);
   const [answer, setAnswer] = useState<"accept" | "decline" | "">("");
   const [guest, setGuest] = useState("");

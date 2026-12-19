@@ -339,7 +339,7 @@ export function HeavenlyInvite({
   const rootRef = useRef<HTMLDivElement>(null);
   const openRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [stage, setStage] = useState<"opening" | "page">("opening");
+  const [stage, setStage] = useState<"opening" | "page">(quiet ? "page" : "opening");
   const [phase, setPhase] = useState<Phase>(quiet ? "invite" : "closed");
   const [size, setSize] = useState({ W: 390, H: 844 });
   const [jump, setJump] = useState<"top" | "rsvp" | null>(null);

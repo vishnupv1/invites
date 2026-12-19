@@ -58,6 +58,12 @@ const TEMPLATE_CREATED: Record<string, string> = {
   hearth: "2026-09-25T13:40:49+05:30",
 };
 
+export function isRecentTemplate(id: string, days = 30) {
+  const created = TEMPLATE_CREATED[id];
+  if (!created) return false;
+  return Date.now() - Date.parse(created) < days * 86_400_000;
+}
+
 export function compareTemplatesNewestFirst(a: { id: string }, b: { id: string }) {
   const ad = TEMPLATE_CREATED[a.id] ?? "";
   const bd = TEMPLATE_CREATED[b.id] ?? "";
@@ -1500,7 +1506,8 @@ export const TEMPLATES: Template[] = [
 TEMPLATES.sort(compareTemplatesNewestFirst);
 
 export function getTemplate(id: string | undefined) {
-  return TEMPLATES.find((template) => template.id === id);
+  const resolved = id === "baptism" ? "baptism2" : id;
+  return TEMPLATES.find((template) => template.id === resolved);
 }
 
 export function templatesFor(eventId: string | undefined) {

@@ -1,0 +1,57 @@
+.wa-bubble {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(18, 80, 42, 0.28);
+  text-decoration: none;
+}
+
+.wa-bubble:hover {
+  background: #1ebe5d;
+}
+
+.wa-bubble:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.wa-bubble svg {
+  display: block;
+}
+
+body:has(.ed-root.is-expanded) .wa-bubble,
+body:has(.ed-root.is-guest-preview) .wa-bubble {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  body:has(.ir-home-sticky) .wa-bubble,
+  body:has(.ir-detail .ir-sticky) .wa-bubble {
+    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.ed-proto-foot) .wa-bubble {
+    bottom: calc(188px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.rsvp-nav) .wa-bubble,
+  body:has(.adm-nav) .wa-bubble,
+  body:has(.cg-bar) .wa-bubble {
+    bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 900px) {
+  .wa-bubble {
+    right: 24px;
+    bottom: 24px;
+  }
+}

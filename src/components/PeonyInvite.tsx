@@ -300,15 +300,6 @@ export function PeonyInvite({ fields, quiet = false, onReply }: { fields: Invite
               {fields.address ? <p className="pn-type-place">{shown[lines.indexOf(fields.address)] || ""}{caret === lines.indexOf(fields.address) ? <i className="pn-caret" /> : null}</p> : null}
             </div>
           </div>
-          {quiet ? (
-            <>
-              <button className="pn-replay" type="button" onClick={() => setPhase("closed")}>↻ Replay</button>
-              <div className="pn-credit">
-                <a href={madeWithHref("peony")}>Made with InvitesReady</a>
-                <InstagramLink />
-              </div>
-            </>
-          ) : null}
         </section>
         {phase === "closed" || phase === "opening" ? (
           <div className="pn-env">
@@ -337,7 +328,7 @@ export function PeonyInvite({ fields, quiet = false, onReply }: { fields: Invite
           </div>
         ) : null}
       </div>
-      {revealed && !quiet ? (
+      {revealed ? (
         <div className="pn-pages">
           {gallery.length ? (
             <section className="pn-page" aria-label="Gallery">

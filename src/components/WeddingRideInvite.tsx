@@ -158,7 +158,7 @@ export function WeddingRideInvite({
   const pack = packOf("weddingride", fields.lines);
   const couple = coupleOf(fields.names);
   const countdown = useCountdown(fields.date, fields.time);
-  const [phase, setPhase] = useState<Phase>("play");
+  const [phase, setPhase] = useState<Phase>(quiet ? "open" : "play");
   const timers = useRef<number[]>([]);
   const nameId = useId();
   const wishId = useId();

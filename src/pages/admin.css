@@ -100,9 +100,9 @@
   cursor: pointer;
   text-decoration: none;
 }
-.admin-go { border: none; border-radius: 18px; background: #A3325A; color: #fffaf4; }
+.admin-go { border: none; border-radius: 18px; background: #5C1A22; color: #fffaf4; }
 .admin-go:disabled { background: rgba(44, 27, 34, 0.12); color: #5A4B51; cursor: default; }
-.admin-sso, .admin-line { border: 1.5px solid #A3325A; border-radius: 18px; background: #fffaf4; color: #A3325A; }
+.admin-sso, .admin-line { border: 1.5px solid #5C1A22; border-radius: 18px; background: #fffaf4; color: #5C1A22; }
 .admin-alert {
   display: flex;
   gap: 10px;
@@ -197,7 +197,7 @@
   width: 100%;
   text-align: left;
 }
-.console-nav.on { background: #A3325A; color: #fffaf4; }
+.console-nav.on { background: #5C1A22; color: #fffaf4; }
 .console-nav span { flex-grow: 1; }
 .console-account {
   margin-top: auto;
@@ -290,7 +290,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.chip.on { background: #A3325A; color: #fffaf4; border-color: #A3325A; }
+.chip.on { background: #5C1A22; color: #fffaf4; border-color: #5C1A22; }
 .tpl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .tpl-card { background: #fffaf4; border: 1px solid rgba(44, 27, 34, 0.12); border-radius: 18px; overflow: hidden; }
 .tpl-card .tpl-face { display: block; padding: 28px 16px; color: #2A1F24; text-decoration: none; }
@@ -318,7 +318,7 @@
   flex-shrink: 0;
 }
 .console .pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-.console .pill.live { background: #7F2445; color: #f3e4c4; }
+.console .pill.live { background: #4A151C; color: #f3e4c4; }
 .console .pill.completed { background: rgba(44, 27, 34, 0.12); color: #5A4B51; }
 .console .logout { border: none; background: transparent; cursor: pointer; }
 
@@ -378,7 +378,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #A3325A;
+    background: #5C1A22;
     color: #fffaf4;
     display: flex;
     align-items: center;

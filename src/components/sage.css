@@ -23,8 +23,8 @@
   height: 100%;
   overflow: hidden;
 }
-.sa.is-open:not(.is-quiet) .sa-scroll,
-.sa.is-print:not(.is-quiet) .sa-scroll {
+.sa.is-open .sa-scroll,
+.sa.is-print .sa-scroll {
   overflow-x: hidden;
   overflow-y: auto;
   scroll-snap-type: y mandatory;

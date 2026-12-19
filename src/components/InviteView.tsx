@@ -252,11 +252,11 @@ export function InviteView({ template, fields, live = false, demo = false }: { t
     case "pastal":
       return <PastalInvite fields={fields} />;
     case "palace":
-      return <PalaceInvite fields={fields} />;
+      return <PalaceInvite fields={fields} quiet={quiet} />;
     case "moonlit":
-      return <MoonlitInvite fields={fields} />;
+      return <MoonlitInvite fields={fields} quiet={quiet} />;
     case "villa":
-      return <VillaInvite fields={fields} />;
+      return <VillaInvite fields={fields} quiet={quiet} />;
     case "hansa":
       return <HansaInvite fields={fields} quiet={!live} />;
     case "bloom":
@@ -318,11 +318,11 @@ export function InviteView({ template, fields, live = false, demo = false }: { t
     case "home":
       return <HomeInvite fields={fields} quiet={quiet} demo={demo} />;
     case "shaadi":
-      return <ShaadiInvite fields={fields} />;
+      return <ShaadiInvite fields={fields} quiet={quiet} motion={!quiet} />;
     case "thiruvizha":
-      return <ThiruvizhaInvite fields={fields} />;
+      return <ThiruvizhaInvite fields={fields} quiet={quiet} motion={!quiet} />;
     case "peace":
-      return <PeaceInvite fields={fields} demo={demo} />;
+      return <PeaceInvite fields={fields} quiet={quiet} motion={!quiet} demo={demo} />;
     case "garden":
       return <Garden fields={fields} />;
     case "midnight":

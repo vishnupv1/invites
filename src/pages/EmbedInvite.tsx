@@ -3,11 +3,17 @@ import { useParams } from "react-router-dom";
 import { InviteView } from "../components/InviteView";
 import { getTemplate, sampleFor } from "../data/templates";
 
-const OPENER = /^(break the seal|open invitation|open the invitation|join our journey|tear open|untie the ribbon|light the lantern|pull the rope|pull to open|open the doors|enter the invitation|lift the veil|open the door|open your gift|reveal the date|tap the bottle|tap the seal)/i;
+const OPENER = /^(break the seal|open invitation|open the invitation|join our journey|tear open|untie the ribbon|light the lantern|pull the rope|pull to open|open the doors|enter the invitation|enter the celebration|lift the veil|open the door|open your gift|reveal the date|tap the bottle|tap the seal|start the show|view invitation|swipe or tap)/i;
 const GUARD = Symbol.for("ir.embedScrollGuard");
 
 function controlName(button: HTMLButtonElement) {
   return (button.getAttribute("aria-label") || button.textContent || "").replace(/\s+/g, " ").trim();
+}
+
+function isOpener(name: string) {
+  if (OPENER.test(name)) return true;
+  if (/photo|guest|calendar|maps|reply|attend|close|previous|next|again|replay/i.test(name)) return false;
+  return /\b(open|tap|click|pull|break|light|untie|reveal|step inside)\b/i.test(name);
 }
 
 function press(button: HTMLButtonElement) {
@@ -60,21 +66,28 @@ export function EmbedInvite() {
   const template = getTemplate(id);
   const root = useRef<HTMLDivElement>(null);
   const [take, setTake] = useState(0);
-  const hold = new URLSearchParams(window.location.search).has("hold");
+  const params = new URLSearchParams(window.location.search);
+  const hold = params.has("hold");
+  const once = params.has("once");
+  const still = params.has("still");
 
   useEffect(() => {
     document.documentElement.classList.add("ir-embed");
-    return () => document.documentElement.classList.remove("ir-embed");
-  }, []);
+    if (once || still) document.documentElement.classList.add("ir-embed-card");
+    if (still) document.documentElement.classList.add("ir-embed-still");
+    return () => {
+      document.documentElement.classList.remove("ir-embed", "ir-embed-card", "ir-embed-still");
+    };
+  }, [once, still]);
 
   useEffect(() => {
     const node = root.current;
-    if (hold || !node || !template) return;
+    if (hold || still || !node || !template) return;
     let play = 0;
     let again = 0;
     let tries = 0;
     const attempt = () => {
-      const opener = [...node.querySelectorAll("button")].find((button) => OPENER.test(controlName(button)));
+      const opener = [...node.querySelectorAll("button")].find((button) => isOpener(controlName(button)));
       if (!opener && tries < 40) {
         tries += 1;
         play = window.setTimeout(attempt, 50);
@@ -82,6 +95,7 @@ export function EmbedInvite() {
       }
       if (!opener) return;
       press(opener);
+      if (once) return;
       again = window.setTimeout(() => setTake((value) => value + 1), 7000);
     };
     play = window.setTimeout(attempt, 400);
@@ -89,12 +103,12 @@ export function EmbedInvite() {
       window.clearTimeout(play);
       window.clearTimeout(again);
     };
-  }, [take, template, hold]);
+  }, [take, template, hold, once, still]);
 
   if (!template) return null;
   return (
     <div ref={root}>
-      <InviteView key={take} template={template} fields={sampleFor(template, template.events[0])} live />
+      <InviteView key={take} template={template} fields={sampleFor(template, template.events[0])} live={!still} />
     </div>
   );
 }

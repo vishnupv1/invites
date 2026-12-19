@@ -107,8 +107,11 @@
 
 .ir-detail-head h1 {
   margin: 0;
+  font-family: var(--ir-display);
   font-size: 34px;
-  line-height: 1;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
 }
 
 .ir-detail-blurb {

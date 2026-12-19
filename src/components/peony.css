@@ -23,8 +23,8 @@
   height: 100%;
   overflow: hidden;
 }
-.pn.is-open:not(.is-quiet) .pn-scroll,
-.pn.is-print:not(.is-quiet) .pn-scroll {
+.pn.is-open .pn-scroll,
+.pn.is-print .pn-scroll {
   overflow-x: hidden;
   overflow-y: auto;
   scroll-snap-type: y mandatory;

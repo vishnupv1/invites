@@ -73,7 +73,7 @@ function openRazorpay(
       name: "InvitesReady",
       description: `Unlock ${templateName}`,
       prefill: { name: name.trim(), email: email.trim(), contact: phone.replace(/\D/g, "") },
-      theme: { color: "#A3325A" },
+      theme: { color: "#5C1A22" },
       handler: (paid) => {
         if (!claimCallback(gate)) return;
         resolve(paid);

@@ -6,7 +6,7 @@ import { IrApp } from "../components/shell/IrApp";
 import { PhoneFrame } from "../components/shell/PhoneFrame";
 import { PrimaryButton } from "../components/shell/PrimaryButton";
 import { StickyFooterCTA } from "../components/shell/StickyFooterCTA";
-import { PlayingInvite } from "../components/shell/PlayingInvite";
+import { TemplateCard } from "../components/shell/TemplateCard";
 import { TemplatePreview } from "../components/shell/TemplatePreview";
 import { UnderlineField } from "../components/shell/UnderlineField";
 import { ArrowIcon } from "../components/shell/marks";
@@ -15,7 +15,7 @@ import facts from "../data/site-facts.json" with { type: "json" };
 import pageCopy from "../data/page-copy.json" with { type: "json" };
 import { publishedTopics } from "../data/topics";
 import { SiteFooter } from "../components/SiteFooter";
-import { TEMPLATES, compareTemplatesNewestFirst, formatPrice, getTemplate, sampleFor, withCatalogMeta } from "../data/templates";
+import { TEMPLATES, compareTemplatesNewestFirst, getTemplate, sampleFor, withCatalogMeta } from "../data/templates";
 import { PRICE_LINE, PRICE_RANGE } from "../lib/price-copy";
 import { trackNamesEntered } from "../lib/analytics";
 import { saveCoupleNames } from "../lib/couple-names";
@@ -23,6 +23,7 @@ import type { Template } from "../types";
 import "./shell-home.css";
 
 const FEATURED = ["bettertogether", "redthread", "lotusengage", "deepam", "peony", "sage", "secretgarden", "bali", "estate", "forever", "marble", "raas", "celestial", "jasmine", "blockbuster", "backwater", "peacock", "journal", "templebells", "satinbow", "starryfairytale", "weddingride", "firstdance", "lotus"];
+const HERO_HEADING = "Invitations they open like a real card";
 
 const STEPS = facts.steps;
 const FAQS = facts.faqs;
@@ -36,9 +37,19 @@ const FAQS = facts.faqs;
 //   return prices.length ? Math.min(...prices) : 0;
 // }
 
-function descriptor(template: Template) {
-  const line = template.description.split(".")[0]?.trim() ?? template.tagline;
-  return line.length > 48 ? `${line.slice(0, 46).trim()}…` : line;
+function HeroHeading({ text }: { text: string }) {
+  return (
+    <h1 className="ir-display">
+      {text.split(" ").map((word, index, words) => (
+        <span key={`${word}-${index}`}>
+          <span className="ir-hero-word" style={{ animationDelay: `${0.05 + index * 0.07}s` }}>
+            {word}
+          </span>
+          {index < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </h1>
+  );
 }
 
 function HeroPhone({ template, className = "" }: { template: Template; className?: string }) {
@@ -206,37 +217,33 @@ export function Home({ focus }: { focus?: string }) {
   return (
     <IrApp>
       <div className="ir-home">
-        <DesktopNav />
+        <DesktopNav tone="burgundy" />
         <header className="ir-hero">
           <div className="ir-hero-main">
             <div className="ir-hero-copy">
-              <p className="ir-overline ir-hero-kicker">Wedding invitations · India</p>
-              <h1 className="ir-display">
-                <span>Invitations</span>
-                <span>they open like</span>
-                <span className="ir-em">a real card</span>
-              </h1>
+              <p className="ir-overline ir-hero-kicker">Digital wedding invitations</p>
+              <HeroHeading text={HERO_HEADING} />
               <p className="ir-hero-sub">
                 Envelope, seal, and an RSVP for every function. Made in minutes, then shared on WhatsApp.
               </p>
               <div className="ir-hero-actions">
-                <PrimaryButton href="/browse">Browse templates</PrimaryButton>
-                <PrimaryButton variant="outline" href="/how">See how it works</PrimaryButton>
+                <PrimaryButton href="/browse">Explore designs</PrimaryButton>
+                <Link className="ir-hero-link" to="/how">See how it works</Link>
               </div>
+              <form className="ir-namecard" ref={nameCard} onSubmit={onNames}>
+                <UnderlineField label="Try it with your names" value={names} onChange={setNames} placeholder="Meera & Arjun" name="couple" autoComplete="name" />
+                <button className="ir-namecard-go" type="submit">
+                  Start designing
+                  <ArrowIcon />
+                </button>
+                <p className="ir-namecard-note">{PRICE_LINE}</p>
+              </form>
             </div>
 
             <div className="ir-hero-stage" ref={heroStage}>
               {lead ? <HeroPhone template={lead} /> : null}
               {second ? <HeroPhone template={second} className="ir-hero-phone-back" /> : null}
             </div>
-
-            <form className="ir-namecard" ref={nameCard} onSubmit={onNames}>
-              <UnderlineField label="Try it with your names" value={names} onChange={setNames} placeholder="e.g. Meera & Arjun" name="couple" autoComplete="name" />
-              <button className="ir-namecard-go" type="submit" aria-label="Try it with your names">
-                <ArrowIcon />
-              </button>
-              <p className="ir-namecard-chips">{PRICE_LINE}</p>
-            </form>
           </div>
         </header>
 
@@ -251,24 +258,15 @@ export function Home({ focus }: { focus?: string }) {
         <section id="templates" className="ir-home-sec ir-reveal">
           <div className="ir-sec-head">
             <div>
-              <p className="ir-overline">Designs</p>
-              <h2 className="ir-display">The collection</h2>
+              <p className="ir-overline">Collection</p>
+              <h2 className="ir-display">Wedding invitations <span>{catalog.length}</span></h2>
             </div>
-            <Link className="ir-sec-link" to="/browse">See all {catalog.length} designs</Link>
+            <Link className="ir-sec-link" to="/browse">View all designs</Link>
           </div>
           <p className="ir-sec-lead">Weddings, engagements, and the celebrations around them. Open any design before you start.</p>
-          <div className="ir-home-grid">
+          <div className="ir-tpl-grid">
             {featured.map((template) => (
-              <Link key={template.id} className="ir-home-card" to={`/template/${template.id}`}>
-                <span className="ir-home-shot">
-                  <PlayingInvite template={template} />
-                </span>
-                <span className="ir-home-card-name">{template.name}</span>
-                <span className="ir-home-card-meta">
-                  <span>{descriptor(template)}</span>
-                  <b>{formatPrice(template)}</b>
-                </span>
-              </Link>
+              <TemplateCard key={template.id} template={template} />
             ))}
           </div>
         </section>
@@ -354,7 +352,7 @@ export function Home({ focus }: { focus?: string }) {
 
         {showSticky ? (
           <div className="ir-home-sticky">
-            <StickyFooterCTA href="/browse" label="Browse templates" note={PRICE_LINE} />
+            <StickyFooterCTA href="/browse" label="Explore designs" note={PRICE_LINE} />
           </div>
         ) : null}
       </div>

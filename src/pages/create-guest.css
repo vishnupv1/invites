@@ -85,7 +85,7 @@
 }
 
 .cg-step.on {
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
 }
 
@@ -108,12 +108,12 @@
 }
 
 .cg-dot.on {
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
 }
 
 .cg-dot.done {
-  background: #A3325A;
+  background: #5C1A22;
   color: #fff;
 }
 
@@ -142,7 +142,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #A3325A;
+  background: #5C1A22;
 }
 
 .cg-save.busy i {
@@ -166,7 +166,7 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: #A3325A;
+  color: #5C1A22;
   font-weight: 700;
 }
 
@@ -190,7 +190,7 @@
   gap: 10px;
   padding: 10px 20px;
   background: #fffaf4;
-  color: #A3325A;
+  color: #5C1A22;
   font-size: 14px;
   text-align: center;
 }
@@ -336,7 +336,7 @@
   padding: 0 40px;
   border: none;
   border-radius: 999px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
   font-family: inherit;
   font-size: 17px;
@@ -411,7 +411,7 @@
 }
 
 .cg-pill.on {
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
 }
 
@@ -578,7 +578,7 @@
 .cg-tier {
   padding: 5px 12px;
   border-radius: 999px;
-  background: #7F2445;
+  background: #4A151C;
   color: #f3e4c4;
   font-size: 12px;
   font-weight: 800;
@@ -720,9 +720,9 @@
 }
 
 .cg-lang.on {
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
-  border-color: #A3325A;
+  border-color: #5C1A22;
 }
 
 .cg-stage {
@@ -850,7 +850,7 @@
 .cg-bar-btn {
   border: none;
   border-radius: 18px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
 }
 
@@ -922,7 +922,7 @@
   align-items: flex-start;
   padding: 16px 18px;
   border-radius: 16px;
-  background: #7F2445;
+  background: #4A151C;
   color: #f3e4c4;
   animation: cg-pop 0.4s ease both;
   font-size: 15px;
@@ -957,7 +957,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: #7F2445;
+  background: #4A151C;
   border: 1px solid #c9d9cc;
 }
 
@@ -1210,7 +1210,7 @@
 .cg-otp {
   border: none;
   border-radius: 18px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
   font-size: 16px;
   font-weight: 800;
@@ -1249,7 +1249,7 @@
 .cg-unavailable {
   margin: 0;
   font-size: 13px;
-  color: #A3325A;
+  color: #5C1A22;
   background: #fffaf4;
   border-radius: 10px;
   padding: 10px 12px;
@@ -1300,7 +1300,7 @@
 .cg-auth-actions .fill {
   border: none;
   border-radius: 18px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
 }
 
@@ -1320,7 +1320,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #7F2445;
+  background: #4A151C;
   display: flex;
   align-items: center;
   justify-content: center;

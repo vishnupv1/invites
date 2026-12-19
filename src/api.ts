@@ -160,7 +160,7 @@ export function listEvents() {
 }
 
 export async function listTemplates() {
-  const rows = (await request<Template[]>("/api/templates")).filter((row) => row.id !== "pastal");
+  const rows = (await request<Template[]>("/api/templates")).filter((row) => row.id !== "pastal" && row.id !== "baptism");
   const seen = new Set(rows.map((row) => row.id));
   return [...TEMPLATES.filter((template) => !seen.has(template.id)), ...rows].sort(compareTemplatesNewestFirst);
 }

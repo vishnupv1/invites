@@ -33,7 +33,7 @@
 }
 
 .ed-shell .ed-proto-mobile {
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
   padding: 8px 20px 0;
 }
@@ -84,7 +84,7 @@
   border: 0;
   border-radius: 999px;
   background: #fff;
-  color: #7f2445;
+  color: #4a151c;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
@@ -102,7 +102,7 @@
   height: 64px;
   object-fit: cover;
   border-radius: 10px;
-  background: #7F2445;
+  background: #4A151C;
 }
 
 .ed-shell .ed-proto-live p,
@@ -147,7 +147,7 @@
   display: flex;
   gap: 8px;
   padding: 14px 16px 16px;
-  background: #A3325A;
+  background: #5C1A22;
   border-radius: 0 0 28px 28px;
   overflow: hidden;
 }
@@ -251,7 +251,7 @@
   flex: none;
   margin: 0;
   padding: 0 !important;
-  accent-color: #A3325A;
+  accent-color: #5C1A22;
   border: 0 !important;
   border-radius: 6px !important;
 }
@@ -269,7 +269,7 @@
 .ed-shell .ed-panel input:focus,
 .ed-shell .ed-panel textarea:focus,
 .ed-shell .ed-panel .when-btn[aria-expanded="true"] {
-  border-bottom-color: #A3325A !important;
+  border-bottom-color: #5C1A22 !important;
   border-bottom-width: 2px !important;
   box-shadow: none !important;
 }
@@ -304,7 +304,7 @@
   padding: 0 8px 0 22px;
   border: 0;
   border-radius: 18px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
   font-weight: 800;
   font-size: 15.5px;
@@ -316,7 +316,7 @@
   height: 42px;
   border-radius: 13px;
   background: #c6a15a;
-  color: #7F2445;
+  color: #4A151C;
   display: grid;
   place-items: center;
 }
@@ -461,7 +461,7 @@
   border: 0;
   border-radius: 18px;
   background: #c6a15a;
-  color: #7F2445;
+  color: #4A151C;
   font-weight: 800;
   font-size: 15.5px;
   cursor: pointer;
@@ -478,7 +478,7 @@
 }
 
 .ed-gp-go b {
-  background: #A3325A;
+  background: #5C1A22;
   color: #c6a15a;
 }
 
@@ -621,7 +621,7 @@
     font-weight: 500;
     letter-spacing: -0.03em;
     line-height: 1.05;
-    color: #A3325A;
+    color: #5C1A22;
   }
 
   .ed-gp-side h2 i {
@@ -709,7 +709,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #A3325A;
+    color: #5C1A22;
     font-size: 13px;
     font-weight: 700;
   }
@@ -808,7 +808,7 @@
     padding: 36px 40px;
     background:
       radial-gradient(circle at 78% 18%, rgba(233, 162, 59, 0.35), transparent 36%),
-      #A3325A;
+      #5C1A22;
   }
 
   .ed-shell .ed-proto-livecopy {
@@ -957,7 +957,7 @@
     margin-top: 2px;
     font-size: 12px;
     font-weight: 700;
-    color: #A3325A;
+    color: #5C1A22;
   }
 
   .ed-auth-ticket small svg { width: 14px; height: 14px; }
@@ -973,7 +973,7 @@
 
   .ed-auth-page h2 i {
     font-style: italic;
-    color: #A3325A;
+    color: #5C1A22;
   }
 
   .ed-auth-page > p {
@@ -989,7 +989,7 @@
     padding: 0;
     border: none;
     background: none;
-    color: #A3325A;
+    color: #5C1A22;
     font-size: 13px;
     font-weight: 800;
     cursor: pointer;
@@ -1031,7 +1031,7 @@
   }
 
   .ed-auth-page input:focus {
-    border-bottom-color: #A3325A !important;
+    border-bottom-color: #5C1A22 !important;
     box-shadow: none !important;
   }
 
@@ -1052,7 +1052,7 @@
     padding: 0 8px 0 22px;
     border: none;
     border-radius: 18px;
-    background: #A3325A;
+    background: #5C1A22;
     color: #FBF7F2;
     font-weight: 800;
     font-size: 15.5px;
@@ -1070,7 +1070,7 @@
     height: 42px;
     border-radius: 13px;
     background: #c6a15a;
-    color: #A3325A;
+    color: #5C1A22;
     display: grid;
     place-items: center;
     font-size: 18px;
@@ -1120,7 +1120,7 @@
   }
 
   .ed-auth-legal a {
-    color: #A3325A;
+    color: #5C1A22;
     font-weight: 800;
     white-space: nowrap;
   }
@@ -1162,7 +1162,7 @@
     height: auto;
     margin: 0;
     padding: 0 !important;
-    background: #A3325A !important;
+    background: #5C1A22 !important;
     align-items: center;
     justify-content: center;
   }
@@ -1323,7 +1323,7 @@
 
   .ed-auth-page h2 i {
     font-style: italic;
-    color: #A3325A;
+    color: #5C1A22;
   }
 
   .ed-auth-page > p {
@@ -1340,7 +1340,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: #A3325A;
+    color: #5C1A22;
     font-size: 13px;
     font-weight: 800;
     cursor: pointer;
@@ -1386,7 +1386,7 @@
     padding: 0 8px 0 22px;
     border: 0;
     border-radius: 18px;
-    background: #A3325A;
+    background: #5C1A22;
     color: #FBF7F2;
     font-weight: 800;
     font-size: 15.5px;
@@ -1398,7 +1398,7 @@
     height: 42px;
     border-radius: 13px;
     background: #c6a15a;
-    color: #A3325A;
+    color: #5C1A22;
     display: grid;
     place-items: center;
   }
@@ -1444,7 +1444,7 @@
   }
 
   .ed-auth-legal a {
-    color: #A3325A;
+    color: #5C1A22;
     font-weight: 800;
   }
 }

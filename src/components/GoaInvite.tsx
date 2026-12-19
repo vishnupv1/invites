@@ -146,6 +146,7 @@ function eventCalendar(item: ProgrammeItem, names: string, fallbackDate: string)
 
 export function GoaInvite({
   fields,
+  quiet = false,
   onReply,
 }: {
   fields: InviteFields;
@@ -162,7 +163,7 @@ export function GoaInvite({
   const noteId = useId();
   const ribbonId = useId().replace(/:/g, "");
   const [desk, setDesk] = useState(false);
-  const [phase, setPhase] = useState<"closed" | "go" | "open">("closed");
+  const [phase, setPhase] = useState<"closed" | "go" | "open">(quiet ? "open" : "closed");
   const [seen, setSeen] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [name, setName] = useState("");

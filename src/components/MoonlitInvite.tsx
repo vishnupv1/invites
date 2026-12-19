@@ -77,6 +77,7 @@ function reduced() {
 
 export function MoonlitInvite({
   fields,
+  quiet = false,
   onReply,
 }: {
   fields: InviteFields;
@@ -92,8 +93,8 @@ export function MoonlitInvite({
   const nameId = useId();
   const noteId = useId();
   const [desk, setDesk] = useState(false);
-  const [live, setLive] = useState(false);
-  const [cover, setCover] = useState(true);
+  const [live, setLive] = useState(quiet);
+  const [cover, setCover] = useState(!quiet);
   const [now, setNow] = useState(() => Date.now());
   const [name, setName] = useState("");
   const [nameErr, setNameErr] = useState(false);

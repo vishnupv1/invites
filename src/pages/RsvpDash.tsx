@@ -33,7 +33,7 @@ const JUMPS = [
 ];
 const SETTINGS_KEY = "invitesready.settings.v1";
 const TONES = [
-  { background: "#F6E4EA", color: "#7F2445" },
+  { background: "#F6E4EA", color: "#4A151C" },
   { background: "#FBEBD1", color: "#9A6418" },
   { background: "#F5DDD6", color: "#C8442A" },
 ];

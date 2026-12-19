@@ -197,7 +197,7 @@ export function BeachInvite({
   const nameId = useId();
   const wishId = useId();
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [stage, setStage] = useState<"bottle" | "scroll" | "page">("bottle");
+  const [stage, setStage] = useState<"bottle" | "scroll" | "page">(quiet ? "page" : "bottle");
   const [popping, setPopping] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [now, setNow] = useState(() => Date.now());

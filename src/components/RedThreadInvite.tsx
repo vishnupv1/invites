@@ -248,7 +248,7 @@ export function RedThreadInvite({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState(quiet);
 
   const target = new Date(`${fields.date || "2027-11-18"}T${fields.time || "14:00"}:00`).getTime();
   const left = Math.max(0, Math.floor(((Number.isNaN(target) ? now : target) - now) / 1000));

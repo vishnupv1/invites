@@ -73,9 +73,9 @@
 }
 
 .rsvp-switch button.on {
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
-  border-color: #A3325A;
+  border-color: #5C1A22;
 }
 
 .rsvp-live {
@@ -83,7 +83,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
   border-radius: 18px;
   padding: 12px 12px 12px 14px;
@@ -111,7 +111,7 @@
   margin-left: auto;
   border-radius: 11px;
   background: #c6a15a;
-  color: #7F2445;
+  color: #4A151C;
   min-height: 36px;
   padding: 0 12px;
   display: grid;
@@ -152,7 +152,7 @@
   margin-bottom: 4px;
 }
 
-.rsvp-stats div:nth-child(2) b { color: #A3325A; }
+.rsvp-stats div:nth-child(2) b { color: #5C1A22; }
 
 .rsvp-label {
   margin: 22px 20px 10px;
@@ -173,7 +173,7 @@
   font-weight: 700;
   background: none;
   border: none;
-  color: #A3325A;
+  color: #5C1A22;
   cursor: pointer;
   font-size: 12px;
   padding: 0;
@@ -207,7 +207,7 @@
   display: block;
   height: 100%;
   border-radius: 9px;
-  background: linear-gradient(90deg, #A3325A, #2f7a5f);
+  background: linear-gradient(90deg, #5C1A22, #2f7a5f);
 }
 
 .rsvp-fn em {
@@ -267,7 +267,7 @@
   white-space: nowrap;
 }
 
-.rsvp-pill.yes { background: #e6efe9; color: #A3325A; }
+.rsvp-pill.yes { background: #e6efe9; color: #5C1A22; }
 .rsvp-pill.no { background: #eadfce; color: #5A4B51; }
 
 .rsvp-nav {
@@ -294,7 +294,7 @@
   text-decoration: none;
 }
 
-.rsvp-nav a.on { color: #A3325A; }
+.rsvp-nav a.on { color: #5C1A22; }
 .rsvp-nav i { font-style: normal; font-size: 18px; display: grid; place-items: center; }
 
 .rsvp-wait,
@@ -314,7 +314,7 @@
   margin: 0 20px 12px;
   font-weight: 800;
   font-size: 13px;
-  color: #A3325A;
+  color: #5C1A22;
 }
 
 .rsvp-empty {
@@ -423,7 +423,7 @@
   padding: 0 22px;
   border: none;
   border-radius: 16px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
   font-weight: 800;
   font-size: 15px;
@@ -445,7 +445,7 @@
   min-height: 48px;
   padding: 0 18px;
   border-radius: 14px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
   font-weight: 800;
   text-decoration: none;
@@ -569,8 +569,8 @@
 }
 
 .rsvp-jumps a.on {
-  background: #A3325A;
-  border-color: #A3325A;
+  background: #5C1A22;
+  border-color: #5C1A22;
   color: #FBF7F2;
 }
 
@@ -627,7 +627,7 @@
   padding: 0 14px;
   border-radius: 12px;
   border: 0;
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
   font-weight: 800;
   text-decoration: none;
@@ -691,7 +691,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
 }
 
@@ -785,7 +785,7 @@
   }
 
   .rsvp-side a.on {
-    background: #A3325A;
+    background: #5C1A22;
     color: #FBF7F2;
   }
 
@@ -847,7 +847,7 @@
     padding: 0 18px;
     border-radius: 14px;
     border: none;
-    background: #A3325A;
+    background: #5C1A22;
     color: #FBF7F2;
     font-weight: 800;
     font-size: 14px;
@@ -914,9 +914,9 @@
   cursor: pointer;
 }
 .rsvp-catalog-tools button.on {
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
-  border-color: #A3325A;
+  border-color: #5C1A22;
 }
 .rsvp-catalog .rsvp-search { margin: 16px 0; }
 .rsvp-catalog-grid {
@@ -935,7 +935,7 @@
 .rsvp-catalog-card small { color: #5A4B51; font-size: 13px; }
 .rsvp-catalog-card > a:last-child {
   font-weight: 800;
-  color: #A3325A;
+  color: #5C1A22;
   text-decoration: none;
 }
 .rsvp-catalog-shot {
@@ -973,7 +973,7 @@
   left: 10px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #FBF7F2;
   font-size: 11px;
   font-weight: 800;
@@ -1035,7 +1035,7 @@
 }
 
 .rsvp-block-card a {
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
   text-decoration: none;
 }
@@ -1043,5 +1043,5 @@
 .rsvp-block-card button {
   border: 0;
   background: transparent;
-  color: #A3325A;
+  color: #5C1A22;
 }

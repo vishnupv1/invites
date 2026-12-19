@@ -9,6 +9,7 @@ import { InvitePage } from "./pages/InvitePage";
 import { SiteFooter } from "./components/SiteFooter";
 import { DesktopNav } from "./components/shell/DesktopNav";
 import { IrApp } from "./components/shell/IrApp";
+import { WhatsAppBubble } from "./components/shell/WhatsAppBubble";
 import { PageMeta } from "./lib/seo";
 import { Studio } from "./pages/Studio";
 import { TemplatePage } from "./pages/TemplatePage";
@@ -99,6 +100,7 @@ export default function App() {
       <ScrollToTop />
       <SessionGate>
       <WelcomeSignIn />
+      <WhatsAppBubble />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/how" element={<Home focus="how" />} />

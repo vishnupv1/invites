@@ -86,7 +86,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #A3325A;
+  background: #5C1A22;
 }
 .ed-dot.busy { background: #f3e4c4; }
 .ed-tools,
@@ -151,7 +151,7 @@
   padding: 0 20px;
   border: none;
   border-radius: 999px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
   font-size: 14px;
   font-weight: 700;
@@ -439,7 +439,7 @@
   user-select: none;
 }
 .ed-adjust-frame:active { cursor: grabbing; }
-.ed-adjust-frame:focus-visible { outline: 2px solid #A3325A; outline-offset: 3px; }
+.ed-adjust-frame:focus-visible { outline: 2px solid #5C1A22; outline-offset: 3px; }
 .ed-adjust-photo {
   position: absolute;
   left: 11.1%;
@@ -544,7 +544,7 @@
   padding: 0 4px 12px;
 }
 .ed-clip p { margin: 0; font-size: 13px; color: #5A4B51; }
-.ed-clip input[type="range"] { width: 100%; accent-color: #A3325A; }
+.ed-clip input[type="range"] { width: 100%; accent-color: #5C1A22; }
 .ed-search { display: flex; gap: 8px; }
 .ed-search .ed-input { flex: 1; }
 .ed-search button,
@@ -744,7 +744,7 @@
   gap: 12px;
   padding: 14px;
   border-radius: 14px;
-  background: #7F2445;
+  background: #4A151C;
   font-size: 14px;
   font-weight: 700;
   color: #f3e4c4;
@@ -795,7 +795,7 @@
   min-height: 54px;
   border: none;
   border-radius: 999px;
-  background: #A3325A;
+  background: #5C1A22;
   color: #fffaf4;
   font-size: 16px;
   font-weight: 700;
@@ -924,7 +924,7 @@
     z-index: 3;
     padding: 7px 14px;
     background: #fffaf4;
-    color: #A3325A;
+    color: #5C1A22;
     font-size: 12px;
     text-align: center;
   }
@@ -1097,7 +1097,7 @@
     padding: 0 16px;
     border: none;
     border-radius: 999px;
-    background: #A3325A;
+    background: #5C1A22;
     font-size: 14px;
     font-weight: 800;
     color: #fffaf4;
@@ -1248,64 +1248,38 @@ body:has(.ed-root.is-expanded) .cg-bar {
 @media (max-width: 720px) {
   .ed-board:has(.li-bar) .ed-rail { bottom: 12px; }
 }
-.ed-help {
-  position: absolute;
-  right: 20px;
-  bottom: 24px;
-  z-index: 8;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  color: #1aa85a;
-  text-decoration: none;
-}
-.ed-help-bubble {
-  position: relative;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: #fffaf4;
-  color: #2A1F24;
-  border: 1.5px solid #eadfce;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  box-shadow: 0 8px 18px rgba(44, 27, 34, 0.12);
-}
-.ed-help-bubble::after {
-  content: "";
-  position: absolute;
-  right: 20px;
-  bottom: -7px;
-  width: 12px;
-  height: 12px;
-  background: #fffaf4;
-  border-right: 1.5px solid #eadfce;
-  border-bottom: 1.5px solid #eadfce;
-  transform: rotate(45deg);
-}
-.ed-help-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #fffaf4;
-  border: 1.5px solid #eadfce;
-  box-shadow: 0 10px 24px rgba(44, 27, 34, 0.16);
-}
-.ed-help svg { display: block; }
-.ed-root.is-expanded .ed-help { display: none; }
 .ed-check { list-style: none; padding: 0; margin: 0; }
 .ed-check li {
   display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 8px 0;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
   border-bottom: 1px dashed rgba(42, 31, 36, 0.12);
 }
-.ed-check button { margin-left: auto; }
+.ed-check li > span:first-child {
+  flex: 0 0 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.ed-check li.is-ok > span:first-child { color: #1c8a4e; }
+.ed-check li.is-wait > span:first-child { color: #5C1A22; }
+.ed-check li > span:nth-child(2) { flex: 1; min-width: 0; }
+.ed-check-fix {
+  margin-left: auto;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f6e4ea;
+  color: #4A151C;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.ed-check-fix:hover { background: #5C1A22; color: #fffaf4; }
+.ed-check-fix:active { background: #4A151C; color: #fffaf4; }
 .ed-check-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .ed-keep {
   min-height: 44px;
@@ -1314,7 +1288,4 @@ body:has(.ed-root.is-expanded) .cg-bar {
   background: transparent;
   font-weight: 700;
   cursor: pointer;
-}
-@media (max-width: 860px) {
-  .ed-help { display: none; }
 }

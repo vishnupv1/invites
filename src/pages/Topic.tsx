@@ -1,24 +1,14 @@
-import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { PreviewModal } from "../components/PreviewModal";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { OccasionArticle } from "../components/OccasionArticle";
-import { formatPrice, getTemplate, sampleFor, designCtaLabel, compareTemplatesNewestFirst } from "../data/templates";
-import { occasionLabel } from "../lib/multi-function";
+import { getTemplate, sampleFor, designCtaLabel, compareTemplatesNewestFirst } from "../data/templates";
 import { topicByPath, TOPICS } from "../data/topics";
 import { InlandInvite } from "../components/InlandInvite";
-import { PlayingInvite } from "../components/shell/PlayingInvite";
-import { useLibrary } from "../state";
-import type { EventId } from "../types";
+import { TemplateCard } from "../components/shell/TemplateCard";
 
 export function Topic() {
   const { pathname } = useLocation();
   const topic = topicByPath(pathname);
-  const { owns, loadPurchases } = useLibrary();
-  const [previewId, setPreviewId] = useState<string | null>(null);
-  useEffect(() => {
-    loadPurchases();
-  }, [loadPurchases]);
   if (!topic) return <Navigate to="/browse" replace />;
 
   const templates = topic.templates.map((id) => getTemplate(id)).filter((item) => item != null).sort(compareTemplatesNewestFirst);
@@ -31,8 +21,6 @@ export function Topic() {
     ...(parent ? [{ label: parent.label, to: parent.path }] : []),
     { label: topic.label },
   ];
-  const preview = previewId ? getTemplate(previewId) : undefined;
-
   return (
     <section className="shop">
       <Breadcrumbs items={crumbs} separator="›" />
@@ -55,56 +43,12 @@ export function Topic() {
           ))}
         </nav>
       ) : null}
-      <div className="grid">
-        {templates.map((template) => {
-          const event = template.events[0];
-          const owned = owns(template.id, template.free);
-          return (
-            <article key={template.id} className="shop-card">
-              <div
-                className="mini-preview"
-                role="button"
-                tabIndex={0}
-                aria-label={`Preview ${template.name}`}
-                onClick={() => setPreviewId(template.id)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    setPreviewId(template.id);
-                  }
-                }}
-              >
-                <PlayingInvite template={template} />
-              </div>
-              <div className="shop-copy">
-                <div className="shop-top">
-                  <h3><Link to={`/template/${template.id}`}>{template.name}</Link></h3>
-                  <span className={template.free ? "pill free" : "pill"}>{formatPrice(template)}</span>
-                </div>
-                <p>{occasionLabel(template)}</p>
-                <small>{template.description}</small>
-                <div className="shop-actions">
-                  <button type="button" className="ghost" onClick={() => setPreviewId(template.id)}>
-                    Preview
-                  </button>
-                  <Link className="solid" to={owned ? `/create?template=${template.id}&event=${event}` : `/template/${template.id}`}>
-                    {owned ? "Use" : "Details"}
-                  </Link>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+      <div className="ir-tpl-grid">
+        {templates.map((template) => (
+          <TemplateCard key={template.id} template={template} />
+        ))}
       </div>
       <OccasionArticle id={topic.id} />
-      {preview ? (
-        <PreviewModal
-          template={preview}
-          event={preview.events[0] as EventId}
-          onEvent={() => undefined}
-          onClose={() => setPreviewId(null)}
-        />
-      ) : null}
     </section>
   );
 }

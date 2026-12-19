@@ -2,57 +2,62 @@
 
 .ir-app {
   --paper: #fbf7f2;
-  --paper-2: #f6e4ea;
-  --card: #ffffff;
-  --ink: #2a1f24;
-  --soft: #5a4b51;
-  --faint: #6e6066;
-  --line: #e8ddd6;
-  --emerald: #a3325a;
-  --emerald-dark: #7f2445;
-  --marigold: #c9a05a;
-  --marigold-light: #f6e4ea;
+  --paper-2: #f1e9e1;
+  --card: #fffdfa;
+  --ink: #2b2320;
+  --body: #59262f;
+  --soft: #6f635d;
+  --faint: #8a7570;
+  --line: #e2d9cf;
+  --emerald: #5c1a22;
+  --emerald-dark: #4a151c;
+  --burgundy: #6b2131;
+  --marigold: #c4a574;
+  --marigold-light: #f1e9e1;
   --vermilion: #b42318;
   --success: #1c8a4e;
   --whatsapp: #1faf5a;
-  --ir-sans: Outfit, "Segoe UI", sans-serif;
-  --ir-display: Outfit, "Segoe UI", sans-serif;
+  --ir-sans: Montserrat, "Segoe UI", sans-serif;
+  --ir-display: "Playfair Display", Georgia, serif;
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--body);
   font-family: var(--ir-sans);
   font-weight: 400;
-  line-height: 1.5;
-  font-size: 15px;
+  line-height: 1.55;
+  font-size: 16px;
+  overflow-x: clip;
 }
 
 .ir-app .ir-display {
   font-family: var(--ir-display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: var(--emerald-dark);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--ink);
 }
 
 .ir-app .ir-em {
-  font-family: var(--ir-sans);
-  font-style: normal;
-  font-weight: 800;
+  font-family: var(--ir-display);
+  font-style: italic;
+  font-weight: 400;
   color: inherit;
 }
 
 .ir-app .is-emerald .ir-em,
-.ir-app .ir-on-emerald .ir-em {
-  color: var(--marigold);
+.ir-app .ir-on-emerald .ir-em,
+.ir-app .is-burgundy .ir-em {
+  color: inherit;
 }
 
 .ir-app .ir-overline {
   margin: 0;
   font-family: var(--ir-sans);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--soft);
 }

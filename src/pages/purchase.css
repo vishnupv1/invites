@@ -72,7 +72,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.buy-badge { padding: 3px 10px; border-radius: 999px; background: #A3325A; color: #fffaf4; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+.buy-badge { padding: 3px 10px; border-radius: 999px; background: #5C1A22; color: #fffaf4; font-size: 11px; font-weight: 800; flex-shrink: 0; }
 .buy-head-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
 .buy-ghost, .buy-solid {
   min-height: 46px;
@@ -91,7 +91,7 @@
 }
 .buy-ghost { border: 1.5px solid rgba(44, 27, 34, 0.12); background: #fffaf4; color: #2A1F24; }
 .buy a.buy-solid,
-.buy button.buy-solid { border: none; background: #A3325A; color: #fffaf4; }
+.buy button.buy-solid { border: none; background: #5C1A22; color: #fffaf4; }
 
 .buy-crumbs { margin: 0; padding: 10px 40px; background: #fffaf4; border-bottom: 1px solid rgba(44, 27, 34, 0.12); }
 .buy-crumbs.crumbs { margin: 0; }
@@ -128,7 +128,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.buy-seg button[aria-pressed="true"] { background: #A3325A; color: #fffaf4; }
+.buy-seg button[aria-pressed="true"] { background: #5C1A22; color: #fffaf4; }
 .buy-tools p { margin: 0; font-size: 13px; color: #5A4B51; }
 
 .buy-screen {
@@ -223,7 +223,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.buy-langs button[aria-pressed="true"] { background: #A3325A; color: #fffaf4; border-color: #A3325A; }
+.buy-langs button[aria-pressed="true"] { background: #5C1A22; color: #fffaf4; border-color: #5C1A22; }
 
 .buy-panel h2 {
   margin: 0;
@@ -260,7 +260,7 @@
   padding: 12px 14px;
   border-radius: 14px;
   background: #eadfce;
-  color: #A3325A;
+  color: #5C1A22;
   font-size: 13px;
   line-height: 1.4;
 }

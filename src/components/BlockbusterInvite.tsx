@@ -152,7 +152,7 @@ export function BlockbusterInvite({
   const track = useRef<HTMLDivElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
-  const [begun, setBegun] = useState(false);
+  const [begun, setBegun] = useState(quiet);
   const [page, setPage] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [toast, setToast] = useState("");
@@ -177,9 +177,9 @@ export function BlockbusterInvite({
     const next = Math.max(0, Math.min(CHAPTERS.length - 1, index));
     const node = track.current;
     if (!node) return;
-    node.scrollTo({ left: next * node.clientWidth, behavior: "smooth" });
+    node.scrollTo({ left: next * node.clientWidth, behavior: quiet ? "auto" : "smooth" });
     setPage(next);
-  }, []);
+  }, [quiet]);
 
   useEffect(() => {
     function onKey(keyEvent: KeyboardEvent) {

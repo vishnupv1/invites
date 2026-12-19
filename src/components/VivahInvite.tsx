@@ -334,8 +334,8 @@ export function VivahInvite({
   const nameId = useId();
   const wishId = useId();
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [open, setOpen] = useState(false);
-  const [entered, setEntered] = useState(false);
+  const [open, setOpen] = useState(quiet);
+  const [entered, setEntered] = useState(quiet);
   const [now, setNow] = useState(() => Date.now());
   const [playing, setPlaying] = useState(false);
   const [name, setName] = useState("");

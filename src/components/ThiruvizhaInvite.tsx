@@ -253,6 +253,7 @@ function Decor() {
 export function ThiruvizhaInvite({
   fields,
   theme = "rani",
+  quiet = false,
   motion = true,
   lang: langProp,
   onLang,
@@ -262,6 +263,7 @@ export function ThiruvizhaInvite({
 }: {
   fields: InviteFields;
   theme?: ThiruvizhaTheme;
+  quiet?: boolean;
   motion?: boolean;
   lang?: ThiruvizhaLang;
   onLang?: (lang: ThiruvizhaLang) => void;
@@ -282,8 +284,8 @@ export function ThiruvizhaInvite({
   const ctxRef = useRef<AudioContext | null>(null);
   const playingRef = useRef(false);
   const [langState, setLangState] = useState<ThiruvizhaLang>(langProp ?? "both");
-  const [open, setOpen] = useState(false);
-  const [entered, setEntered] = useState(false);
+  const [open, setOpen] = useState(quiet);
+  const [entered, setEntered] = useState(quiet);
   const [playing, setPlaying] = useState(false);
   const [attending, setAttending] = useState(true);
   const [name, setName] = useState("");

@@ -1,0 +1,233 @@
+.ir-tpl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 14px;
+}
+
+.ir-tpl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ir-tpl-shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #e8e0d6;
+}
+
+.ir-tpl-card.is-current .ir-tpl-shot {
+  box-shadow: 0 0 0 1px var(--emerald);
+}
+
+.ir-tpl-preview {
+  position: absolute;
+  inset: 0;
+}
+
+.ir-tpl-open {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ir-tpl-pair {
+  position: absolute;
+  inset: 52px 16px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ir-tpl-pane {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f7f1ea;
+  box-shadow: 0 10px 22px rgba(43, 35, 32, 0.12);
+}
+
+.ir-tpl-pane img,
+.ir-tpl-pane iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border: 0;
+}
+
+.ir-tpl-pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ir-tpl-pane iframe {
+  transform-origin: top left;
+  pointer-events: none;
+  background: transparent;
+  transition: opacity 0.2s ease;
+}
+
+.ir-tpl-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #6b2131;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ir-tpl-shot .fav-heart.overlay {
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  background: #fff;
+  color: #2b2320;
+  box-shadow: 0 6px 14px rgba(43, 35, 32, 0.1);
+}
+
+.ir-tpl-shot .fav-heart.on {
+  color: #6b2131;
+}
+
+.ir-tpl-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #2b2320;
+  font-size: 26px;
+  line-height: 1;
+  box-shadow: 0 8px 18px rgba(43, 35, 32, 0.12);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.ir-tpl-arrow.is-prev { left: 8px; }
+.ir-tpl-arrow.is-next { right: 8px; }
+
+.ir-tpl-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ir-tpl-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ir-tpl-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c9bfb4;
+  cursor: pointer;
+}
+
+.ir-tpl-dots button.is-on {
+  background: #6f635d;
+}
+
+.ir-tpl-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ir-tpl-name {
+  font-family: var(--ir-display);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.12;
+  color: #2b2320;
+  overflow-wrap: anywhere;
+}
+
+.ir-tpl-price {
+  color: #6f635d;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ir-tpl-cat {
+  color: #6f635d;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ir-tpl-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #6f635d;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 359px) {
+  .ir-tpl-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 519px) {
+  .ir-tpl-pair {
+    inset: 46px 12px 28px;
+    gap: 8px;
+  }
+
+  .ir-tpl-pane { border-radius: 8px; }
+  .ir-tpl-arrow { width: 32px; height: 40px; font-size: 22px; }
+  .ir-tpl-name { font-size: 20px; }
+  .ir-tpl-desc { font-size: 13px; }
+}
+
+@media (min-width: 700px) {
+  .ir-tpl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 20px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .ir-tpl-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ir-tpl-pane iframe { transition: none; }
+}

@@ -192,7 +192,7 @@ export function BackwaterInvite({
   const trackRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
-  const [begun, setBegun] = useState(false);
+  const [begun, setBegun] = useState(quiet);
   const [page, setPage] = useState(0);
   const [flip, setFlip] = useState<Record<number, boolean>>({});
   const [cruise, setCruise] = useState(false);

@@ -136,8 +136,8 @@ export function Baptism2Invite({
   const nameId = useId();
   const wishId = useId();
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [stage, setStage] = useState<"card" | "page">("card");
-  const [open, setOpen] = useState(false);
+  const [stage, setStage] = useState<"card" | "page">(quiet ? "page" : "card");
+  const [open, setOpen] = useState(quiet);
   const [playing, setPlaying] = useState(false);
   const [name, setName] = useState("");
   const [attending, setAttending] = useState(true);
