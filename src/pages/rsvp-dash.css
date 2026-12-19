@@ -469,7 +469,8 @@
 }
 
 .rsvp-more-bar .rsvp-mark .ir-logo-name {
-  height: 26px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
 }
 
 .rsvp-menu { position: relative; }
@@ -768,7 +769,8 @@
   }
 
   .rsvp-side a.rsvp-mark .ir-logo-name {
-    height: 30px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
   }
 
   .rsvp-side a,

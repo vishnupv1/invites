@@ -11,11 +11,10 @@ type Props = {
 export function Logo({ to = "/", tone = "ink", linked = true, className = "" }: Props) {
   const name = `ir-logo${tone === "cream" ? " is-cream" : ""}${className ? ` ${className}` : ""}`;
   const label = "InvitesReady";
-  const word = tone === "cream" ? "/brand/logo-wordmark-light.png" : "/brand/logo-wordmark.png";
   const inner = (
     <>
       <img className="ir-logo-mark" src="/brand/logo-mark.png" alt="" />
-      <img className="ir-logo-name" src={word} alt="InvitesReady" />
+      <span className="ir-logo-name">INVITES READY</span>
     </>
   );
   if (!linked) return <span className={name} aria-label={label}>{inner}</span>;

@@ -299,8 +299,7 @@
 }
 
 .ir-app .ir-logo-name {
-  height: 36px;
-  width: auto;
+  font-size: 15px;
 }
 
 .ir-app .ir-nav-links {
@@ -446,10 +445,8 @@
   }
 
   .ir-app .ir-logo-name {
-    height: 26px;
-    max-width: min(180px, 52vw);
-    object-fit: contain;
-    object-position: left center;
+    font-size: 12px;
+    letter-spacing: 0.12em;
   }
 
   .ir-app .ir-nav-links,

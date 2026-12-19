@@ -8,6 +8,10 @@
   text-decoration: none;
 }
 
+.ir-logo.is-cream {
+  color: #fff;
+}
+
 .ir-logo-mark {
   display: block;
   width: 40px;
@@ -20,9 +24,12 @@
 
 .ir-logo-name {
   display: block;
-  height: 36px;
-  width: auto;
-  max-width: 100%;
-  font-size: 0;
-  line-height: 0;
+  font-family: Montserrat, "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: inherit;
 }
