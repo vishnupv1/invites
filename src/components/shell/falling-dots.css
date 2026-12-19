@@ -1,0 +1,54 @@
+.ir-fall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ir-fall-dot {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.ir-fall-dot.is-white {
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+.ir-fall-dot.is-yellow {
+  background: #f6d36b;
+  box-shadow: 0 0 8px rgba(246, 211, 107, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ir-fall-dot {
+    animation-name: ir-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ir-fall {
+    display: none;
+  }
+}
+
+@keyframes ir-fall {
+  0% {
+    top: -4%;
+    opacity: 0;
+    transform: translateX(0);
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 104%;
+    opacity: 0.15;
+    transform: translateX(var(--drift, 0px));
+  }
+}
