@@ -453,9 +453,14 @@
   }
 
   .ir-app .ir-nav-links,
-  .ir-app .ir-nav-actions .ir-nav-signin,
   .ir-app .ir-nav-actions .ir-nav-try {
     display: none;
+  }
+
+  .ir-app .ir-nav-signin {
+    padding: 0 2px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 }
 
