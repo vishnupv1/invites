@@ -66,6 +66,8 @@ import { eventName, titleArtOn, withEventName, withTitleArt } from "../data/cust
 import { DateField, TimeField } from "../components/WhenFields";
 import { PackFields } from "./PackFields";
 import { formatPrice, getTemplate, hasComponent, sampleFor, usesField } from "../data/templates";
+import { isMultiFunction } from "../lib/multi-function";
+import { missingChecks, publishChecks } from "../lib/publish-check";
 import { readCoupleNames } from "../lib/couple-names";
 import { assetUrl, ensureSession, getInviteRecord, getToken, listPurchases, publishSaved, saveDraft, updateInvite, uploadMedia, type EditorState } from "../api";
 import { searchPlaces, type PlaceHit } from "../lib/media";
@@ -320,6 +322,8 @@ export function Editor({
   const [publishOpen, setPublishOpen] = useState(false);
   const [liveOpen, setLiveOpen] = useState(false);
   const [payOpen, setPayOpen] = useState(false);
+  const [checkOpen, setCheckOpen] = useState(false);
+  const [paid, setPaid] = useState<{ amount: number; coupon?: string }>({ amount: 0 });
   const [pubPhase, setPubPhase] = useState<"idle" | "loading" | "done">("idle");
   const [link, setLink] = useState("");
   const [error, setError] = useState("");
@@ -668,6 +672,19 @@ export function Editor({
       setLiveOpen(true);
       return;
     }
+    if (template && missingChecks(template, modelRef.current?.draft ?? draft).length) {
+      setCheckOpen(true);
+      return;
+    }
+    if (await ownsNow()) {
+      void showLive();
+      return;
+    }
+    setPayOpen(true);
+  }
+
+  async function continuePublish() {
+    setCheckOpen(false);
     if (await ownsNow()) {
       void showLive();
       return;
@@ -1111,6 +1128,11 @@ export function Editor({
               )}
               <h1>Make it yours</h1>
               <button type="button" className="ed-proto-preview" onClick={() => setGuestPreview(true)}>Preview</button>
+              {embedded ? null : (
+                <button type="button" className="ed-proto-publish" onClick={() => { void beginPublish(); }}>
+                  {statusRef.current === "live" ? "Share" : "Publish"}
+                </button>
+              )}
             </div>
             <div className="ed-proto-live">
               <img src={`/covers/${template.id}.webp`} alt="" />
@@ -1276,7 +1298,11 @@ export function Editor({
             <div className="ed-stack">
               <div className="ed-intro">
                 <h2>Functions</h2>
-                <p className="ed-lead">Time and place for each gathering on this design.</p>
+                <p className="ed-lead">
+                  {isMultiFunction(template)
+                    ? "Add each gathering. Guests see the time and place for every function."
+                    : "This design shows one gathering. Pick a multi-function design if you need Haldi, Mehendi, or a reception as well."}
+                </p>
               </div>
               {functions.map((kind) => {
                 const isMain = kind === "main";
@@ -1321,28 +1347,37 @@ export function Editor({
                         onChange={(time) => patchDraft(isMain ? { time } : { receptionTime: time })}
                       />
                     </div>
-                    <input
-                      className="ed-input"
-                      aria-label="Venue"
-                      placeholder="Venue"
-                      value={isMain ? draft.venue : draft.receptionVenue}
-                      onChange={(change) => patchDraft(isMain ? { venue: change.target.value } : { receptionVenue: change.target.value })}
-                    />
-                    <input
-                      className="ed-input"
-                      aria-label="Address"
-                      placeholder="Address"
-                      value={isMain ? draft.address : draft.receptionAddress}
-                      onChange={(change) => patchDraft(isMain ? { address: change.target.value } : { receptionAddress: change.target.value })}
-                    />
-                    {isMain && usesField(template, "map") ? (
+                    <label className="ed-field">
+                      <span className="ed-label">Venue</span>
                       <input
                         className="ed-input"
-                        aria-label="Google Maps link"
-                        placeholder="Google Maps link"
-                        value={draft.map}
-                        onChange={(change) => patchDraft({ map: change.target.value })}
+                        aria-label="Venue"
+                        placeholder="Venue"
+                        value={isMain ? draft.venue : draft.receptionVenue}
+                        onChange={(change) => patchDraft(isMain ? { venue: change.target.value } : { receptionVenue: change.target.value })}
                       />
+                    </label>
+                    <label className="ed-field">
+                      <span className="ed-label">Town or city</span>
+                      <input
+                        className="ed-input"
+                        aria-label="Address"
+                        placeholder="Town or city"
+                        value={isMain ? draft.address : draft.receptionAddress}
+                        onChange={(change) => patchDraft(isMain ? { address: change.target.value } : { receptionAddress: change.target.value })}
+                      />
+                    </label>
+                    {isMain && usesField(template, "map") ? (
+                      <label className="ed-field">
+                        <span className="ed-label">Google Maps link</span>
+                        <input
+                          className="ed-input"
+                          aria-label="Google Maps link"
+                          placeholder="Google Maps link"
+                          value={draft.map}
+                          onChange={(change) => patchDraft({ map: change.target.value })}
+                        />
+                      </label>
                     ) : null}
                   </div>
                 );
@@ -1604,10 +1639,7 @@ export function Editor({
                 <label className="ed-label" htmlFor="ed-dl">Reply by</label>
                 <DateField id="ed-dl" label="Reply by" value={draft.rsvpBy} onChange={(rsvpBy) => patchDraft({ rsvpBy })} />
               </div>
-              <div className="ed-field">
-                <label className="ed-label" htmlFor="ed-email">Your email for replies</label>
-                <input id="ed-email" className="ed-input" type="email" value={draft.hostEmail} onChange={(change) => patchDraft({ hostEmail: change.target.value })} />
-              </div>
+              <p className="ed-lead">Replies stay on your dashboard. Email alerts are not available yet.</p>
               <div className="ed-row">
                 <div className="grow">
                   <b>Reply on the page</b>
@@ -1992,9 +2024,12 @@ export function Editor({
       {liveOpen && link ? (
         <LiveShare
           names={draft.names.trim() || template.name}
-          priceLabel={template.free ? "Free" : formatPrice(template)}
+          amountPaid={paid.amount}
+          coupon={paid.coupon}
           link={link}
           when={draft.date ? formatShortDate(draft.date) : ""}
+          venue={draft.venue}
+          photo={draft.photos?.[0] ? assetUrl(draft.photos[0]) : undefined}
           onClose={() => setLiveOpen(false)}
         />
       ) : null}
@@ -2003,8 +2038,9 @@ export function Editor({
           template={template}
           detail={[draft.names.trim(), event.label, draft.date ? formatShortDate(draft.date) : ""].filter(Boolean).join(" · ")}
           onClose={() => setPayOpen(false)}
-          onPurchased={async (coupon, payment) => {
+          onPurchased={async (coupon, payment, amount) => {
             await purchase(template.id, coupon, payment);
+            setPaid({ amount: amount ?? (payment ? template.price : 0), coupon });
             await showLive();
           }}
           onEntitled={async () => {
@@ -2013,6 +2049,33 @@ export function Editor({
           }}
           onAlreadyOwned={() => { void showLive(); }}
         />
+      ) : null}
+      {checkOpen ? (
+        <div className="ed-modal" role="presentation" onClick={() => setCheckOpen(false)}>
+          <div className="ed-dialog" role="dialog" aria-modal="true" aria-labelledby="ed-check-title" onClick={(event) => event.stopPropagation()}>
+            <h2 id="ed-check-title">Ready to publish?</h2>
+            <p className="ed-lead">Guests would see these as they are now. Fix them first, or publish anyway.</p>
+            <ul className="ed-check">
+              {publishChecks(template, draft).map((item) => (
+                <li key={item.text} className={item.ok ? "is-ok" : "is-wait"}>
+                  <span>{item.ok ? "✓" : "!"}</span>
+                  <span>{item.text}</span>
+                  {item.ok ? null : (
+                    <button type="button" onClick={() => { setCheckOpen(false); setTab(item.tab); }}>Fix</button>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <div className="ed-check-actions">
+              <button type="button" className="ed-go" onClick={() => {
+                const first = missingChecks(template, draft)[0];
+                setCheckOpen(false);
+                if (first) setTab(first.tab);
+              }}>Fix the first one</button>
+              <button type="button" className="ed-keep" onClick={() => { void continuePublish(); }}>Publish anyway</button>
+            </div>
+          </div>
+        </div>
       ) : null}
       <a
         className="ed-help"

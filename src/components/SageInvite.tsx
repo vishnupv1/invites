@@ -142,7 +142,7 @@ function ScratchCard({ image }: { image: string }) {
   return (
     <div className={`sa-frame${done ? " is-clear" : ""}`}>
       <div className="sa-frame-well">
-        {image ? <img src={image} alt="" /> : <span>Your photograph</span>}
+        {image ? <img src={image} alt="" /> : null}
         {done ? null : <canvas ref={canvasRef} aria-label="Scratch to reveal" />}
       </div>
       <img className="sa-frame-art" src="/sage/oval-frame.webp" alt="" />
@@ -238,9 +238,11 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
             <div className="sa-dispenser">
               <div className="sa-mask">
                 <div className="sa-polaroid">
-                  <div className="sa-photo">
-                    {cover ? <img src={cover} alt="" /> : <div className="sa-placeholder">Your couple photo</div>}
-                  </div>
+                  {cover ? (
+                    <div className="sa-photo">
+                      <img src={cover} alt={`Photo of ${fields.names || "the couple"}`} />
+                    </div>
+                  ) : null}
                   {date ? <div className="sa-date">{date}</div> : null}
                 </div>
               </div>

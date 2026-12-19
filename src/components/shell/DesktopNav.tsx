@@ -7,7 +7,7 @@ type NavLink = { href: string; label: string };
 const LINKS: NavLink[] = [
   { href: "/browse", label: "Templates" },
   { href: "/how", label: "How it works" },
-  { href: "/contact", label: "For planners" },
+  { href: "/pricing", label: "Pricing" },
 ];
 
 type Props = {
@@ -26,7 +26,7 @@ function signInHref(pathname: string, search: string, hash: string) {
   return { pathname: "/login", search: `?next=${encodeURIComponent(next)}` };
 }
 
-export function DesktopNav({ tone = "emerald", links = LINKS }: Props) {
+export function DesktopNav({ tone = "paper", links = LINKS }: Props) {
   const { pathname, search, hash } = useLocation();
   const { signedIn, host } = useSession();
   const admin = signedIn && host?.admin;

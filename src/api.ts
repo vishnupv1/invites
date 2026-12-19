@@ -173,6 +173,12 @@ export function listPurchases() {
   return request<string[]>("/api/purchases");
 }
 
+export type PurchaseReceipt = { templateId: string; price: number; coupon: string; at: string; paymentId: string };
+
+export function listPurchaseReceipts() {
+  return request<PurchaseReceipt[]>("/api/purchases/receipts");
+}
+
 export function verifyCoupon(code: string) {
   return request<{ valid: boolean; code: string; percent: number }>("/api/coupons/verify", {
     method: "POST",

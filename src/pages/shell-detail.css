@@ -167,7 +167,7 @@
 
 .ir-detail-inc svg {
   flex: none;
-  color: var(--marigold);
+  color: var(--emerald);
 }
 
 .ir-detail-cta {
@@ -301,7 +301,7 @@
   .ir-detail-kicker {
     display: block;
     margin: 0 0 10px;
-    color: var(--marigold);
+    color: var(--emerald);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.16em;

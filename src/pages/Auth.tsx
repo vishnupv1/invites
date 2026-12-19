@@ -128,6 +128,7 @@ export function Auth() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -310,7 +311,7 @@ export function Auth() {
           ) : (
             <form onSubmit={onSubmit}>
               <h1>{publishing ? <>One step<br />to <i>publish.</i></> : login ? "Log in" : "Create your account"}</h1>
-              <p>{publishing ? "Sign in so RSVPs reach you and your invitation stays safe. Takes 20 seconds." : "Sign in to open the templates."}</p>
+              <p>{publishing ? "Sign in so RSVPs reach you and your invitation stays safe. Takes 20 seconds." : "Keep drafts on every device and see replies. Templates stay open without an account."}</p>
               <button type="button" className="si-swap" onClick={() => switchMode(login ? "signup" : "login")}>
                 {login ? "New here? Create account" : "Already have an account? Log in"}
               </button>
@@ -328,8 +329,12 @@ export function Auth() {
               </label>
               <label className="si-line">
                 <span>Password</span>
-                <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={login ? "current-password" : "new-password"} aria-invalid={errors.password ? true : undefined} />
+                <span className="si-pass">
+                  <input type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={login ? "current-password" : "new-password"} aria-invalid={errors.password ? true : undefined} />
+                  <button type="button" className="si-show" aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)}>{showPassword ? "Hide" : "Show"}</button>
+                </span>
                 {errors.password ? <small>{errors.password}</small> : <em>{login ? "" : "At least 8 characters."}</em>}
+                {login ? <Link className="si-forgot" to="/contact">Forgot password?</Link> : null}
               </label>
               {errors.form ? <p className="si-alert" role="alert">{errors.form}</p> : null}
               <button className="si-go" type="submit" disabled={busy} aria-busy={busy || undefined}>

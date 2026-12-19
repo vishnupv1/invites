@@ -65,6 +65,8 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { getEvent } from "../data/events";
 import { eventLabels, formatPrice, getTemplate, sampleFor, templatesFor } from "../data/templates";
+import { isMultiFunction, occasionLabel } from "../lib/multi-function";
+import { PRICE_LINE } from "../lib/price-copy";
 import phrases from "../data/template-phrases.json" with { type: "json" };
 import { primaryTopicForTemplate, templateSeo, topicsForTemplate } from "../data/topics";
 import { templateFacts } from "../lib/template-facts.mjs";
@@ -219,7 +221,7 @@ function TemplateFacts({ template, occasions }: { template: Template; occasions:
       <p>{facts.price}</p>
       <h2>Questions</h2>
       {facts.faqs.map((item) => (
-        <details key={item.q} open>
+        <details key={item.q}>
           <summary>{item.q}</summary>
           <p>{item.a}</p>
         </details>
@@ -333,9 +335,9 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
   const included = [
     "Animated opening",
     "Unlimited guests",
-    "RSVP per function",
-    "Maps & directions",
-    "Photos & music",
+    isMultiFunction(template) ? "Several functions, each with RSVP" : "One gathering with RSVP",
+    "Maps and directions",
+    template.asks.photos || template.asks.audio ? "Your photos and music" : "The details guests need",
     "Free edits forever",
   ];
 
@@ -370,7 +372,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
           : crumbs} separator="›" />
         <div className="ir-detail-head">
           <div>
-            <p className="ir-detail-kicker">{getEvent(event).label}</p>
+            <p className="ir-detail-kicker">{occasionLabel(template)}</p>
             <h1 className="ir-display">{template.name}</h1>
             <p className="ir-detail-blurb">{blurb}</p>
             <p className="ir-detail-lead">{template.description}</p>
@@ -384,7 +386,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
           </div>
           <p className="ir-detail-price">
             <b className="ir-display">{priceLabel}</b>
-            <span>{template.free ? "to publish" : "one-time"}</span>
+            <span>{template.free ? "to publish" : "paid once, when you publish. GST included."}</span>
           </p>
         </div>
         <ul className="ir-detail-inc">
@@ -394,7 +396,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
         </ul>
         <div className="ir-detail-cta">
           <PrimaryButton href={createTo}>Try it with your names</PrimaryButton>
-          <p>No sign-up needed to try</p>
+          <p>{PRICE_LINE}</p>
         </div>
         <TemplateFacts template={template} occasions={occasionTopics.map((item) => item.label)} />
         <details className="ir-detail-more">
@@ -543,7 +545,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
       </div>
 
       {open ? null : (
-        <StickyFooterCTA href={createTo} label="Try it with your names" note="Free to publish" />
+        <StickyFooterCTA href={createTo} label="Try it with your names" note={`${formatPrice(template)} when you publish`} />
       )}
       {/* Restore: note="Free to try — you only pay when you publish" */}
 

@@ -32,21 +32,23 @@ function Frame({ children }: { children: ReactNode }) {
 }
 
 export function GuidesIndex() {
-  const guides = loadGuides();
+  const guides = loadGuides().filter((guide) => guide.index && !guide.description.toLowerCase().includes("still to write"));
   return (
     <Frame>
       <nav aria-label="Breadcrumb"><Link to="/">Home</Link>{" › "}Guides</nav>
       <h1>Wedding invitation guides</h1>
       {pageCopy.guides.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      <ul>
-        {guides.map((guide) => (
-          <li key={guide.slug}>
-            <Link to={guide.path}>{guide.title}</Link>
-            {" — "}
-            {guide.description}
-          </li>
-        ))}
-      </ul>
+      {guides.length ? (
+        <ul>
+          {guides.map((guide) => (
+            <li key={guide.slug}>
+              <Link to={guide.path}>{guide.title}</Link>
+              {" — "}
+              {guide.description}
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </Frame>
   );
 }
@@ -54,7 +56,7 @@ export function GuidesIndex() {
 export function GuideArticle() {
   const { slug } = useParams();
   const guide = guideBySlug(slug);
-  if (!guide) return <NotFound />;
+  if (!guide || !guide.index || guide.description.toLowerCase().includes("still to write")) return <NotFound />;
   return (
     <Frame>
       <nav aria-label="Breadcrumb">

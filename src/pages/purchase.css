@@ -26,13 +26,13 @@
 }
 .buy-board .modal-back { z-index: 20; }
 .buy {
-  background: #f6efe6;
-  color: #2c1b22;
+  background: #FBF7F2;
+  color: #2A1F24;
   font-family: Outfit, "Segoe UI", sans-serif;
 }
-.buy a { color: #2c1b22; }
+.buy a { color: #2A1F24; }
 .buy button:focus-visible,
-.buy a:focus-visible { outline: 3px solid #2c1b22; outline-offset: 2px; }
+.buy a:focus-visible { outline: 3px solid #2A1F24; outline-offset: 2px; }
 
 .buy-head {
   height: 80px;
@@ -54,7 +54,7 @@
   padding: 0 14px 0 8px;
   border-radius: 999px;
   border: 1.5px solid rgba(44, 27, 34, 0.12);
-  color: #2c1b22;
+  color: #2A1F24;
   text-decoration: none;
   font-size: 14px;
   font-weight: 700;
@@ -72,7 +72,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.buy-badge { padding: 3px 10px; border-radius: 999px; background: #7a2e3b; color: #fffaf4; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+.buy-badge { padding: 3px 10px; border-radius: 999px; background: #A3325A; color: #fffaf4; font-size: 11px; font-weight: 800; flex-shrink: 0; }
 .buy-head-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
 .buy-ghost, .buy-solid {
   min-height: 46px;
@@ -89,9 +89,9 @@
   cursor: pointer;
   text-decoration: none;
 }
-.buy-ghost { border: 1.5px solid rgba(44, 27, 34, 0.12); background: #fffaf4; color: #2c1b22; }
+.buy-ghost { border: 1.5px solid rgba(44, 27, 34, 0.12); background: #fffaf4; color: #2A1F24; }
 .buy a.buy-solid,
-.buy button.buy-solid { border: none; background: #7a2e3b; color: #fffaf4; }
+.buy button.buy-solid { border: none; background: #A3325A; color: #fffaf4; }
 
 .buy-crumbs { margin: 0; padding: 10px 40px; background: #fffaf4; border-bottom: 1px solid rgba(44, 27, 34, 0.12); }
 .buy-crumbs.crumbs { margin: 0; }
@@ -122,14 +122,14 @@
   border: none;
   border-radius: 14px;
   background: transparent;
-  color: #7a655c;
+  color: #5A4B51;
   font-family: Outfit, "Segoe UI", sans-serif;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
-.buy-seg button[aria-pressed="true"] { background: #7a2e3b; color: #fffaf4; }
-.buy-tools p { margin: 0; font-size: 13px; color: #7a655c; }
+.buy-seg button[aria-pressed="true"] { background: #A3325A; color: #fffaf4; }
+.buy-tools p { margin: 0; font-size: 13px; color: #5A4B51; }
 
 .buy-screen {
   position: relative;
@@ -171,7 +171,7 @@
   text-transform: uppercase;
   font-size: 12px;
   font-weight: 700;
-  color: #7a655c;
+  color: #5A4B51;
 }
 .buy-price {
   margin: 0;
@@ -188,18 +188,18 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
-  color: #2c1b22;
+  color: #2A1F24;
 }
-.buy-lede { margin: 0; font-size: 15px; line-height: 1.5; color: #7a655c; }
-.buy-note { margin: 0; font-size: 15px; line-height: 1.55; color: #7a655c; }
+.buy-lede { margin: 0; font-size: 15px; line-height: 1.5; color: #5A4B51; }
+.buy-note { margin: 0; font-size: 15px; line-height: 1.55; color: #5A4B51; }
 
 .buy-facts { display: grid; gap: 10px; margin: 0; }
 .buy-facts div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid #f0e7df; }
-.buy-facts dt { margin: 0; font-size: 13px; color: #7a655c; }
+.buy-facts dt { margin: 0; font-size: 13px; color: #5A4B51; }
 .buy-facts dd { margin: 0; font-size: 14px; font-weight: 700; text-align: right; }
 
 .buy-block { display: flex; flex-direction: column; gap: 10px; }
-.buy-block > span { font-size: 13px; font-weight: 700; color: #7a655c; }
+.buy-block > span { font-size: 13px; font-weight: 700; color: #5A4B51; }
 .buy-swatches, .buy-langs { display: flex; flex-wrap: wrap; gap: 8px; }
 .buy-swatches button {
   width: 42px;
@@ -210,7 +210,7 @@
   box-shadow: 0 0 0 1px rgba(44, 27, 34, 0.12);
   cursor: pointer;
 }
-.buy-swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px #2c1b22; }
+.buy-swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px #2A1F24; }
 .buy-swatches i { display: block; width: 14px; height: 14px; margin: 12px auto; border-radius: 50%; }
 .buy-langs button {
   min-height: 38px;
@@ -223,7 +223,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.buy-langs button[aria-pressed="true"] { background: #7a2e3b; color: #fffaf4; border-color: #7a2e3b; }
+.buy-langs button[aria-pressed="true"] { background: #A3325A; color: #fffaf4; border-color: #A3325A; }
 
 .buy-panel h2 {
   margin: 0;
@@ -260,7 +260,7 @@
   padding: 12px 14px;
   border-radius: 14px;
   background: #eadfce;
-  color: #7a2e3b;
+  color: #A3325A;
   font-size: 13px;
   line-height: 1.4;
 }
@@ -271,12 +271,12 @@
 .buy-more h2 { margin: 0; font-family: "Cormorant Garamond", Palatino, "Times New Roman", serif; font-size: 28px; font-weight: 500; }
 .buy-more-head a { font-size: 14px; font-weight: 700; text-decoration: none; }
 .buy-like { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.buy-like a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #2c1b22; }
+.buy-like a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #2A1F24; }
 .buy-like-shot { position: relative; aspect-ratio: 390 / 844; height: auto; overflow: hidden; border-radius: 18px; border: 1px solid rgba(44, 27, 34, 0.12); background: #fffaf4; }
 .buy-like-shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 .buy-like-meta { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .buy-like-meta strong { font-size: 15px; }
-.buy-like-meta span { font-size: 13px; color: #7a655c; }
+.buy-like-meta span { font-size: 13px; color: #5A4B51; }
 
 .buy-dock { display: none; }
 
@@ -317,7 +317,7 @@
     background: #fffaf4;
     border-top: 1px solid rgba(44, 27, 34, 0.12);
   }
-  .buy-dock-k { display: block; font-size: 12px; color: #7a655c; }
+  .buy-dock-k { display: block; font-size: 12px; color: #5A4B51; }
   .buy-dock-v { font-family: Outfit, "Segoe UI", sans-serif; font-size: 20px; font-weight: 600; }
   .buy-dock .buy-solid { flex: 1; min-height: 52px; font-size: 16px; }
   .buy-board.is-account .buy-dock { bottom: 82px; }

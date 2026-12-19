@@ -5,8 +5,8 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #f6efe6;
-  color: #2c1b22;
+  background: #FBF7F2;
+  color: #2A1F24;
   font-family: Outfit, "Segoe UI", sans-serif;
 }
 
@@ -31,7 +31,7 @@
   border-radius: 50%;
   border: 1.5px solid rgba(44, 27, 34, 0.14);
   background: transparent;
-  color: #2c1b22;
+  color: #2A1F24;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -56,7 +56,7 @@
   margin-top: 3px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .ck-crumb,
@@ -125,7 +125,7 @@
   margin-top: 2px;
   font-size: 12px;
   font-weight: 600;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .ck-lines {
@@ -142,13 +142,13 @@
 }
 
 .ck-lines .is-soft {
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .ck-lines .is-total {
   margin-top: 6px;
   padding-top: 12px;
-  border-top: 1.5px solid #2c1b22;
+  border-top: 1.5px solid #2A1F24;
   align-items: baseline;
 }
 
@@ -156,7 +156,7 @@
   font-family: "Cormorant Garamond", Palatino, serif;
   font-size: 34px;
   font-weight: 500;
-  color: #7a2e3b;
+  color: #A3325A;
 }
 
 .ck-edge {
@@ -191,7 +191,7 @@
   font-size: 14px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #2c1b22;
+  color: #2A1F24;
 }
 
 .ck-coupon input::placeholder {
@@ -211,8 +211,8 @@
   padding: 0 16px;
   border: none;
   border-radius: 13px;
-  background: #2c1b22;
-  color: #f6efe6;
+  background: #2A1F24;
+  color: #FBF7F2;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
@@ -248,7 +248,7 @@
   margin: 18px 20px 20px;
   font-size: 11.5px;
   font-weight: 700;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .ck-alert {
@@ -270,7 +270,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .ck-fields input {
@@ -281,7 +281,7 @@
   border: none;
   border-radius: 14px;
   background: #fffaf4;
-  color: #2c1b22;
+  color: #2A1F24;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0;
@@ -300,13 +300,38 @@
   color: #a33b45;
 }
 
+.ck-fields small.ck-hint-line {
+  color: #5a4b51;
+  font-weight: 500;
+}
+
+.ck-coupon-box {
+  margin: 8px 20px 16px;
+}
+
+.ck-coupon-box summary {
+  cursor: pointer;
+  color: #7f2445;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.ck-coupon-box .ck-coupon,
+.ck-coupon-box .ck-applied,
+.ck-coupon-box .ck-alert {
+  margin-left: 0;
+  margin-right: 0;
+}
+
 .ck-foot {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 20px 26px;
-  background: linear-gradient(180deg, rgba(246, 239, 230, 0), #f6efe6 26%);
+  padding: 12px 20px calc(18px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(246, 239, 230, 0), #FBF7F2 26%);
 }
 
 .ck-foot p {
@@ -314,7 +339,7 @@
   text-align: center;
   font-size: 11.5px;
   font-weight: 600;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .ck-pay {
@@ -327,8 +352,8 @@
   padding: 0 8px 0 22px;
   border: none;
   border-radius: 18px;
-  background: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  color: #FBF7F2;
   font-weight: 800;
   font-size: 15.5px;
   cursor: pointer;
@@ -350,7 +375,7 @@
   height: 42px;
   border-radius: 13px;
   background: #c6a15a;
-  color: #7a2e3b;
+  color: #A3325A;
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -377,11 +402,11 @@
     margin: 0;
     font-size: 13px;
     font-weight: 700;
-    color: #7a655c;
+    color: #5A4B51;
   }
 
   .ck-crumb b {
-    color: #2c1b22;
+    color: #2A1F24;
   }
 
   .ck-secure {
@@ -390,7 +415,7 @@
     gap: 6px;
     font-size: 13px;
     font-weight: 800;
-    color: #7a2e3b;
+    color: #A3325A;
   }
 
   .ck-body {
@@ -442,7 +467,7 @@
     margin: 0 0 22px;
     font-size: 15px;
     font-weight: 600;
-    color: #7a655c;
+    color: #5A4B51;
   }
 
   .ck-label {
@@ -453,7 +478,7 @@
     font-weight: 800;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #7a655c;
+    color: #5A4B51;
   }
 
   .ck-label .ck-hint {
@@ -498,7 +523,7 @@
     margin-top: 4px;
     font-size: 12.5px;
     font-weight: 600;
-    color: #7a655c;
+    color: #5A4B51;
   }
 
   .ck-gets {

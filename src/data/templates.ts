@@ -190,7 +190,7 @@ export const TEMPLATES: Template[] = [
     price: 185,
     free: false,
     events: ["marriage", "engagement"],
-    tagline: "Save the date",
+    tagline: "Wedding",
     description: "Tap a burgundy envelope and a polaroid prints the date, then the day continues with peonies, a countdown, a scratch to reveal, and a reply.",
     asks: { photos: 8, audio: false, location: false },
     meta: META.peony,
@@ -230,7 +230,7 @@ export const TEMPLATES: Template[] = [
     price: 155,
     free: false,
     events: ["marriage"],
-    tagline: "Save the date",
+    tagline: "Wedding",
     description: "Tap a sage envelope and a polaroid prints the date, then the day continues with photographs, a countdown, a scratch to reveal, and a reply.",
     asks: { photos: 8, audio: false, location: false },
     meta: META.sage,
@@ -700,7 +700,7 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "baptism2",
-    name: "Baptism",
+    name: "Little Blessing",
     style: "baptism2",
     price: 30,
     free: false,
@@ -1518,8 +1518,11 @@ export function withCatalogMeta(template: Omit<Template, "meta"> & { meta?: Temp
   const meta = incoming
     ? { ...local, ...incoming, shots: incoming.shots?.length ? incoming.shots : local?.shots ?? [] }
     : local;
+  const known = getTemplate(template.id);
   return {
     ...template,
+    name: known?.name ?? template.name,
+    tagline: known?.tagline ?? template.tagline,
     meta: meta ?? {
       names: "couple",
       components: [],

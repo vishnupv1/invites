@@ -13,8 +13,8 @@ export type EventDef = {
 export const EVENTS: EventDef[] = [
   {
     id: "marriage",
-    label: "Marriage",
-    cardLabel: "Marriage",
+    label: "Wedding",
+    cardLabel: "Wedding",
     detailLabel: "",
     namesLabel: "Couple",
     hostsLabel: "Families",

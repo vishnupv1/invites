@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
+import { loadGuides } from "../lib/guides";
 import { publishedTopics } from "../data/topics";
 
 const SITE = [
   ["/browse", "Templates"],
   ["/how", "How it works"],
+  ["/pricing", "Pricing"],
   ["/faq", "Questions"],
   ["/occasions", "Celebrations"],
-  ["/guides", "Guides"],
   ["/feedback", "Feedback"],
   ["/contact", "Contact"],
   ["/privacy", "Privacy"],
@@ -16,6 +17,8 @@ const SITE = [
 
 export function SiteFooter({ variant = "home" }: { variant?: "home" | "legal" }) {
   const occasions = publishedTopics();
+  const guidesReady = loadGuides().some((guide) => guide.index && !guide.description.toLowerCase().includes("still to write"));
+  const links = guidesReady ? [...SITE.slice(0, 4), ["/guides", "Guides"] as const, ...SITE.slice(4)] : SITE;
   return (
     <footer className={variant === "home" ? "ir-home-foot" : undefined}>
       <nav aria-label="Celebrations">
@@ -24,7 +27,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "legal" })
         ))}
       </nav>
       <nav aria-label={variant === "legal" ? "Footer" : "InvitesReady"}>
-        {SITE.map(([href, label]) => (
+        {links.map(([href, label]) => (
           <Link key={href} to={href}>{label}</Link>
         ))}
       </nav>

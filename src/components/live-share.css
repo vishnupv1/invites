@@ -6,11 +6,28 @@
   display: grid;
   place-items: center;
   font-family: "Outfit", system-ui, sans-serif;
-  color: #2c1b22;
+  color: #2A1F24;
 }
 
-.lv-live { background: #7a2e3b; }
-.lv-share { background: #f6efe6; }
+.lv-live { background: #A3325A; }
+.lv-share { background: #FBF7F2; }
+.lv-og-label { margin: 16px 0 8px; font-weight: 700; }
+.lv-og {
+  display: flex;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  color: #2A1F24;
+  text-align: left;
+}
+.lv-og-img {
+  width: 86px;
+  flex: none;
+  background: #F6E4EA center/cover no-repeat;
+}
+.lv-og div { padding: 8px 10px; }
+.lv-og b, .lv-og small { display: block; }
+.lv-og small { color: #5A4B51; font-size: 12px; }
 
 .lv-sheet {
   width: min(100%, 420px);
@@ -22,7 +39,7 @@
   overflow: hidden;
 }
 
-.lv-sheet.won { color: #f6efe6; background: #7a2e3b; }
+.lv-sheet.won { color: #FBF7F2; background: #A3325A; }
 
 .lv-body {
   flex: 1;
@@ -37,7 +54,7 @@
   margin: 28px auto 0;
   border-radius: 50%;
   background: #c6a15a;
-  color: #541f29;
+  color: #7F2445;
   display: grid;
   place-items: center;
   box-shadow: 0 0 0 10px rgba(233, 162, 59, 0.18), 0 0 0 22px rgba(233, 162, 59, 0.08);
@@ -128,7 +145,7 @@
   border: none;
   border-radius: 13px;
   background: #c6a15a;
-  color: #541f29;
+  color: #7F2445;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
@@ -152,8 +169,8 @@
   padding: 0 8px 0 22px;
   border: none;
   border-radius: 18px;
-  background: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  color: #FBF7F2;
   font-weight: 800;
   font-size: 15.5px;
   text-decoration: none;
@@ -165,18 +182,18 @@
   height: 42px;
   border-radius: 13px;
   background: #c6a15a;
-  color: #541f29;
+  color: #7F2445;
   display: grid;
   place-items: center;
   font-size: 18px;
 }
 
-.lv-go.gold { background: #c6a15a; color: #541f29; }
-.lv-go.gold b { background: #7a2e3b; color: #c6a15a; }
+.lv-go.gold { background: #A3325A; color: #fffaf4; }
+.lv-go.gold b { background: #7F2445; color: #fffaf4; }
 .lv-go.is-wa { background: #1faf5a; color: #fff; }
 .lv-go.is-wa b { background: rgba(255, 255, 255, 0.2); color: #fff; }
-.lv-go.line { background: transparent; color: #f6efe6; border: 1.5px solid rgba(246, 239, 230, 0.25); }
-.lv-go.line b { background: rgba(246, 239, 230, 0.12); color: #f6efe6; }
+.lv-go.line { background: transparent; color: #FBF7F2; border: 1.5px solid rgba(246, 239, 230, 0.25); }
+.lv-go.line b { background: rgba(246, 239, 230, 0.12); color: #FBF7F2; }
 
 .lv-petal {
   position: absolute;
@@ -208,7 +225,7 @@
   letter-spacing: -0.02em;
 }
 
-.lv-bar small { display: block; margin-top: 3px; font-size: 11.5px; color: #7a655c; font-weight: 600; }
+.lv-bar small { display: block; margin-top: 3px; font-size: 11.5px; color: #5A4B51; font-weight: 600; }
 
 .lv-back {
   width: 40px;
@@ -216,7 +233,7 @@
   border-radius: 50%;
   border: 1.5px solid rgba(44, 27, 34, 0.12);
   background: transparent;
-  color: #2c1b22;
+  color: #2A1F24;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -243,7 +260,7 @@
 .lv-card { background: #f2f7ee; border-radius: 11px; overflow: hidden; }
 .lv-card .lv-mini { width: 100%; }
 .lv-card p { margin: 0; padding: 8px 10px 2px; font-weight: 800; font-size: 13px; }
-.lv-card small { display: block; padding: 0 10px 8px; color: #7a655c; font-size: 11.5px; }
+.lv-card small { display: block; padding: 0 10px 8px; color: #5A4B51; font-size: 11.5px; }
 .lv-bub-text { padding: 8px 6px 4px; line-height: 1.4; white-space: pre-wrap; }
 
 .lv-msg {
@@ -253,7 +270,7 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .ed-root .lv-msg textarea,
@@ -269,10 +286,10 @@
   letter-spacing: 0;
   text-transform: none;
   font-weight: 600;
-  color: #2c1b22;
+  color: #2A1F24;
   border: 0 !important;
   border-radius: 0 !important;
-  border-bottom: 2px solid #2c1b22 !important;
+  border-bottom: 2px solid #2A1F24 !important;
   background: transparent !important;
   box-shadow: none !important;
   outline: none !important;
@@ -319,7 +336,7 @@
   align-self: center;
   font-weight: 800;
   font-size: 13px;
-  color: #7a2e3b;
+  color: #A3325A;
   text-underline-offset: 4px;
 }
 
@@ -328,8 +345,8 @@
   left: 50%;
   bottom: 120px;
   transform: translateX(-50%);
-  background: #2c1b22;
-  color: #f6efe6;
+  background: #2A1F24;
+  color: #FBF7F2;
   border-radius: 14px;
   padding: 11px 16px;
   font-size: 13px;

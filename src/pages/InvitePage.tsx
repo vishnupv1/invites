@@ -23,7 +23,21 @@ export function InvitePage() {
   const [missing, setMissing] = useState<"incomplete" | "missing" | "failed" | null>(code.length < 4 ? "incomplete" : null);
 
   useEffect(() => {
-    if (loaded?.fields.names) document.title = `${loaded.fields.names} | InvitesReady`;
+    if (!loaded?.fields.names) return;
+    document.title = `${loaded.fields.names} | InvitesReady`;
+    const description = [loaded.fields.date, loaded.fields.venue].filter(Boolean).join(" · ") || "Open the invitation and reply on the page.";
+    const set = (attribute: "name" | "property", key: string, value: string) => {
+      let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+      tag.content = value;
+    };
+    set("name", "description", description);
+    set("property", "og:title", `${loaded.fields.names} | InvitesReady`);
+    set("property", "og:description", description);
   }, [loaded]);
 
   useEffect(() => {

@@ -12,9 +12,13 @@
       "title": "Wedding & Celebration Invitation Pages | InvitesReady",
       "description": "Occasion pages for a digital wedding, nikah, shaadi, Tamil wedding, birthday, baptism, baby shower, or housewarming invitation."
     },
+    "/pricing": {
+      "title": "Pricing – Pay once when you publish | InvitesReady",
+      "description": "Designing and previewing are free. Publishing is ₹25 to ₹230, paid once. Guests never pay."
+    },
     "/guides": {
       "title": "Wedding Invitation Guides | InvitesReady",
-      "description": "Outlines for Hindu, nikah, and Tamil wedding wording, WhatsApp messages, printed cards, and how to collect RSVPs."
+      "description": "Guides for digital wedding invitations, WhatsApp sharing, and collecting RSVPs."
     }
   },
   "categories": {
@@ -72,7 +76,7 @@
     },
     "baptism2": {
       "heading": "Sealed card baptism invitation",
-      "title": "Baptism – Sealed Card Baptism Invitation | InvitesReady",
+      "title": "Little Blessing – Sealed Baptism Invitation | InvitesReady",
       "description": "A sealed card opens onto a dove, the Holy Baptism, and a blessing. Animated opening, RSVP on the page, share on WhatsApp. ₹30 one-time.",
       "lead": "Baptism opens with a sealed card. Guests tap the seal, then see the day, the godparents, and leave a blessing."
     },
@@ -173,10 +177,10 @@
       "lead": "Woven fans, a watercolour coast road, and a celebration above the sea. Made for an engagement in Uluwatu, Bali."
     },
     "sage": {
-      "heading": "Sage save the date invitation",
-      "title": "Sage – Envelope Save the Date Invitation | InvitesReady",
-      "description": "Tap a sage envelope and a polaroid prints the wedding date. Animated opening, share on WhatsApp. ₹155 one-time.",
-      "lead": "A sage paper envelope, a gold slot, and a polaroid that prints the date. Made for a save the date in Lisbon."
+      "heading": "Sage wedding invitation",
+      "title": "Sage – Sage Envelope Wedding Invitation | InvitesReady",
+      "description": "Tap a sage envelope and a polaroid prints the wedding date. Animated opening, RSVP on the page, share on WhatsApp. ₹155 one-time.",
+      "lead": "A sage paper envelope, a gold slot, and a polaroid that prints the date. Made for a wedding in Lisbon."
     },
     "deepam": {
       "heading": "Deepam wedding invitation",
@@ -185,10 +189,10 @@
       "lead": "A temple at dusk, a brass lamp that lights tier by tier, and an ivory invitation in gold. Made for a wedding at Guruvayur."
     },
     "peony": {
-      "heading": "Peony save the date invitation",
-      "title": "Peony – Burgundy Envelope Save the Date | InvitesReady",
+      "heading": "Peony wedding invitation",
+      "title": "Peony – Burgundy Envelope Wedding Invitation | InvitesReady",
       "description": "Tap a burgundy envelope and a polaroid prints the wedding date. Animated opening, RSVP on the page, share on WhatsApp. ₹185 one-time.",
-      "lead": "A burgundy envelope, a rose wax seal, and peonies on blush paper. Made for a save the date in Florence."
+      "lead": "A burgundy envelope, a rose wax seal, and peonies on blush paper. Made for a wedding in Florence."
     },
     "secretgarden": {
       "heading": "The Secret Garden wedding invitation",

@@ -4,6 +4,7 @@ import { PreviewModal } from "../components/PreviewModal";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { OccasionArticle } from "../components/OccasionArticle";
 import { formatPrice, getTemplate, sampleFor, designCtaLabel, compareTemplatesNewestFirst } from "../data/templates";
+import { occasionLabel } from "../lib/multi-function";
 import { topicByPath, TOPICS } from "../data/topics";
 import { InlandInvite } from "../components/InlandInvite";
 import { PlayingInvite } from "../components/shell/PlayingInvite";
@@ -80,7 +81,7 @@ export function Topic() {
                   <h3><Link to={`/template/${template.id}`}>{template.name}</Link></h3>
                   <span className={template.free ? "pill free" : "pill"}>{formatPrice(template)}</span>
                 </div>
-                <p>{template.tagline}</p>
+                <p>{occasionLabel(template)}</p>
                 <small>{template.description}</small>
                 <div className="shop-actions">
                   <button type="button" className="ghost" onClick={() => setPreviewId(template.id)}>

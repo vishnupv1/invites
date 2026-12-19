@@ -1,4 +1,4 @@
-.acct-wait { min-height: 100vh; background: #f7f1e6; display: grid; place-items: center; }
+.acct-wait { min-height: 100vh; background: #FBF7F2; display: grid; place-items: center; }
 
 .ir-app h1,
 .ir-app h2,
@@ -6,24 +6,25 @@
   font-family: "Cormorant Garamond", Palatino, "Times New Roman", serif;
   font-weight: 500;
   letter-spacing: 0;
-  color: #2c1b22;
+  color: #2A1F24;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .ir-app .solid {
-  background: #157a5c;
+  background: #A3325A;
   color: #fffaf4;
-  border-color: #157a5c;
+  border-color: #A3325A;
   border-radius: 999px;
 }
 
 .ir-app .ghost {
   border-radius: 999px;
-  border-color: #157a5c;
-  color: #157a5c;
+  border-color: #A3325A;
+  color: #A3325A;
 }
 
 .ir-app .topic-lead,
-.ir-app .eyebrow { color: #7a655c; }
+.ir-app .eyebrow { color: #5A4B51; }
 
 .ir-app .shop-card,
 .ir-app .steps article {
@@ -32,26 +33,27 @@
 }
 
 :root {
-  color: #1c2823;
-  background: #f7f1e6;
+  color: #2a1f24;
+  background: #fbf7f2;
   font-family: Outfit, "Segoe UI", sans-serif;
   color-scheme: light;
   font-weight: 400;
   line-height: 1.5;
-  --ink: #2c1b22;
-  --muted: #7a655c;
-  --paper: #f6efe6;
+  font-variant-numeric: lining-nums tabular-nums;
+  --ink: #2a1f24;
+  --muted: #5a4b51;
+  --paper: #fbf7f2;
   --line: #eadfce;
   --moss: #2e8b57;
   --magenta: #C5E0D2;
   --rose: #C5E0D2;
   --coral: #8FB9A0;
-  --berry: #2c1b22;
+  --berry: #2A1F24;
   --plum: var(--magenta);
   --plum-dark: var(--berry);
   --gold: var(--rose);
   --error: #8F2D2D;
-  --link: #2c1b22;
+  --link: #2A1F24;
 }
 
 * { box-sizing: border-box; }
@@ -108,7 +110,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; margin: 0 0 16px; 
   cursor: pointer;
   background: transparent;
 }
-.solid { background: var(--plum); color: #2c1b22; border-color: var(--plum); }
+.solid { background: var(--plum); color: #2A1F24; border-color: var(--plum); }
 .tone { text-align: center; }
 .tone-banquet { background: #172033; color: #f4efe4; border: 1px solid #c6a15a; }
 .tone-lantern { background: #123c3a; color: #f6e7c1; }
@@ -131,7 +133,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; margin: 0 0 16px; 
   padding: 8px 12px;
   cursor: pointer;
 }
-.chip.on { background: var(--plum); color: #2c1b22; border-color: var(--plum); }
+.chip.on { background: var(--plum); color: #2A1F24; border-color: var(--plum); }
 .detail-line { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; margin: 0; }
 .hero-card { text-decoration: none; display: block; }
 
@@ -185,12 +187,12 @@ h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; margin: 0 0 16px; 
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 390 / 844;
+  aspect-ratio: 4 / 5;
   height: auto;
   overflow: hidden;
   border: 0;
   padding: 0;
-  background: #f6efe6;
+  background: #FBF7F2;
   cursor: pointer;
 }
 .mini-preview img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
@@ -198,14 +200,14 @@ h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; margin: 0 0 16px; 
   width: min(520px, 100%);
   max-height: min(92vh, 920px);
   overflow: auto;
-  background: #f6efe6;
+  background: #FBF7F2;
   border-radius: 18px;
   padding: 16px;
 }
 .preview-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0; }
 .preview-bar .eyebrow { margin: 0; }
 .preview-stage { display: flex; justify-content: center; }
-.site-preview { position: fixed; inset: 0; z-index: 30; overflow: auto; background: #f6efe6; }
+.site-preview { position: fixed; inset: 0; z-index: 30; overflow: auto; background: #FBF7F2; }
 .site-preview .site-hero { min-height: calc(100vh - 64px); }
 .preview-toolbar {
   position: sticky;
@@ -222,7 +224,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; margin: 0 0 16px; 
 }
 .preview-toolbar .solid,
 .site-preview a.solid {
-  color: #2c1b22;
+  color: #2A1F24;
 }
 @media (max-width: 720px) {
   .preview-toolbar {
@@ -243,7 +245,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; margin: 0 0 16px; 
 .shop-copy p, .shop-copy h3 { margin: 0; }
 .shop-copy small { color: var(--muted); }
 .pill { border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; font-size: 0.82rem; }
-.pill.free { background: #541f29; color: #f3e4c4; }
+.pill.free { background: #7F2445; color: #f3e4c4; }
 
 .detail, .editor { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
 .detail-preview, .preview { display: flex; justify-content: center; }
@@ -261,7 +263,7 @@ input, textarea {
   padding: 10px 12px;
   color: var(--ink);
 }
-input::placeholder, textarea::placeholder { color: #7a655c; }
+input::placeholder, textarea::placeholder { color: #5A4B51; }
 .form-error { color: #8a333b; }
 .extra-ask { border: 1px solid var(--line); border-radius: 14px; margin: 12px 0; padding: 12px; }
 .extra-ask legend { padding: 0 6px; }
@@ -287,10 +289,10 @@ input::placeholder, textarea::placeholder { color: #7a655c; }
 .coupon-row { display: flex; gap: 8px; align-items: center; }
 .coupon-row input { flex: 1; }
 .coupon-row button { white-space: nowrap; }
-.coupon-ok { margin: 0; color: #7a2e3b; font-weight: 700; }
+.coupon-ok { margin: 0; color: #A3325A; font-weight: 700; }
 .checkout-note { margin: 16px 0 0; color: var(--muted); font-size: 0.88rem; }
 
-.public { min-height: 100vh; display: grid; justify-items: center; align-content: center; gap: 18px; padding: 32px 16px 48px; background: #f6efe6; color: #2c1b22; font-family: Outfit, "Segoe UI", sans-serif; }
+.public { min-height: 100vh; display: grid; justify-items: center; align-content: center; gap: 18px; padding: 32px 16px 48px; background: #FBF7F2; color: #2A1F24; font-family: Outfit, "Segoe UI", sans-serif; }
 .rsvp { width: min(440px, 100%); padding: 18px; }
 .made { font-size: 0.9rem; }
 .studio .plain { list-style: none; padding: 0; }
@@ -318,7 +320,7 @@ input::placeholder, textarea::placeholder { color: #7a655c; }
   text-align: center;
 }
 .garden .script { font-family: "Pinyon Script", cursive; font-size: 3.4rem; font-weight: 400; margin: 8px 0; letter-spacing: 0; }
-.garden .sprig { position: absolute; width: 90px; color: #7a2e3b; }
+.garden .sprig { position: absolute; width: 90px; color: #A3325A; }
 .garden .left { top: 8px; left: 8px; }
 .garden .right { top: 8px; right: 8px; }
 

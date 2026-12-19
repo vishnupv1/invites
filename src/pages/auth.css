@@ -1,7 +1,7 @@
 .si {
   min-height: 100vh;
-  background: #f6efe6;
-  color: #2c1b22;
+  background: #FBF7F2;
+  color: #2A1F24;
   font-family: Outfit, "Segoe UI", sans-serif;
 }
 
@@ -26,7 +26,7 @@
   height: 42px;
   border: 1.5px solid rgba(44, 27, 34, 0.16);
   border-radius: 50%;
-  color: #2c1b22;
+  color: #2A1F24;
   text-decoration: none;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .si-ticket small {
-  color: #7a2e3b;
+  color: #A3325A;
 }
 
 .si-ticket small svg,
@@ -103,7 +103,7 @@
 
 .si-main h1 i {
   font-style: italic;
-  color: #157a5c;
+  color: #A3325A;
 }
 
 .si-main p,
@@ -113,7 +113,7 @@
   max-width: 420px;
   font-size: 15px;
   line-height: 1.5;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .si-swap {
@@ -122,7 +122,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #157a5c;
+  color: #A3325A;
   font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
@@ -139,7 +139,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .si-line input {
@@ -147,7 +147,7 @@
   margin: 0;
   padding: 4px 0 8px !important;
   border: 0 !important;
-  border-bottom: 2px solid #2c1b22 !important;
+  border-bottom: 2px solid #2A1F24 !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -155,11 +155,11 @@
   font-family: "Cormorant Garamond", Palatino, serif !important;
   font-size: 28px !important;
   font-weight: 500;
-  color: #2c1b22;
+  color: #2A1F24;
 }
 
 .si-line input:focus {
-  border-bottom-color: #7a2e3b !important;
+  border-bottom-color: #A3325A !important;
 }
 
 .si-line small,
@@ -174,8 +174,24 @@
   min-height: 0;
   font-style: normal;
   font-size: 12px;
-  color: #7a655c;
+  color: #5A4B51;
 }
+
+.si-pass {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.si-show,
+.si-forgot {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #7f2445;
+  font-weight: 700;
+  cursor: pointer;
+}
+.si-forgot { display: inline-flex; align-items: center; }
 
 .si-line em:empty {
   display: none;
@@ -191,7 +207,7 @@
   padding: 0 8px 0 22px;
   border: 0;
   border-radius: 999px;
-  background: #157a5c;
+  background: #A3325A;
   color: #fffdf8;
   font-size: 16px;
   font-weight: 800;
@@ -216,7 +232,7 @@
   height: 42px;
   border-radius: 13px;
   background: #d4a24a;
-  color: #0c4e3a;
+  color: #7F2445;
 }
 
 .si-or {
@@ -248,7 +264,7 @@
   border: 1.5px solid rgba(44, 27, 34, 0.14);
   border-radius: 18px;
   background: #fffaf4;
-  color: #2c1b22;
+  color: #2A1F24;
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
@@ -266,7 +282,7 @@
 }
 
 .si-legal a {
-  color: #7a2e3b;
+  color: #A3325A;
   font-weight: 800;
 }
 
@@ -310,7 +326,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #7a2e3b;
+    background: #A3325A;
     padding: 24px 20px 120px;
   }
 
@@ -421,7 +437,7 @@
     border: 1px solid rgba(246, 239, 230, 0.22);
     border-radius: 18px;
     background: rgba(246, 239, 230, 0.12);
-    color: #f6efe6;
+    color: #FBF7F2;
     transform: translateX(-50%);
   }
 

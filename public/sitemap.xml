@@ -1,49 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://invitesready.com/</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/how</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/features</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/faq</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/occasions</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/guides</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/browse</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/privacy</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/terms</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/refunds</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/contact</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/feedback</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/template/lotus</loc><image:image><image:loc>https://invitesready.com/covers/lotus.webp</image:loc><image:title>Lotus Lens invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/goa</loc><image:image><image:loc>https://invitesready.com/covers/goa.webp</image:loc><image:title>Goa Gates invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/lace</loc><image:image><image:loc>https://invitesready.com/covers/lace.webp</image:loc><image:title>Lace Reveal invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/gazal</loc><image:image><image:loc>https://invitesready.com/covers/gazal.webp</image:loc><image:title>Gazal invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/aurelia</loc><image:image><image:loc>https://invitesready.com/covers/aurelia.webp</image:loc><image:title>Aurelia invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/anna</loc><image:image><image:loc>https://invitesready.com/covers/anna.webp</image:loc><image:title>Anna invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/baptism2</loc><image:image><image:loc>https://invitesready.com/covers/baptism2.webp</image:loc><image:title>Baptism invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/vivah</loc><image:image><image:loc>https://invitesready.com/covers/vivah.webp</image:loc><image:title>Vivah invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/beach</loc><image:image><image:loc>https://invitesready.com/covers/beach.webp</image:loc><image:title>Beach invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/botanica</loc><image:image><image:loc>https://invitesready.com/covers/botanica.webp</image:loc><image:title>Blush Botanica invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/heavenly</loc><image:image><image:loc>https://invitesready.com/covers/heavenly.webp</image:loc><image:title>Heavenly invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/pull</loc><image:image><image:loc>https://invitesready.com/covers/pull.webp</image:loc><image:title>Pull of Love invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/inland</loc><image:image><image:loc>https://invitesready.com/covers/inland.webp</image:loc><image:title>Inland Letter invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/hearth</loc><image:image><image:loc>https://invitesready.com/covers/hearth.webp</image:loc><image:title>Hearth invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/shaadi</loc><image:image><image:loc>https://invitesready.com/covers/shaadi.webp</image:loc><image:title>Shaadi invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/thiruvizha</loc><image:image><image:loc>https://invitesready.com/covers/thiruvizha.webp</image:loc><image:title>Thiruvizha invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/peace</loc><image:image><image:loc>https://invitesready.com/covers/peace.webp</image:loc><image:title>Peace invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/grandoor</loc><image:image><image:loc>https://invitesready.com/covers/grandoor.webp</image:loc><image:title>The Grand Door invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/grandenvelope</loc><image:image><image:loc>https://invitesready.com/covers/grandenvelope.webp</image:loc><image:title>Grand Envelope invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/palace</loc><image:image><image:loc>https://invitesready.com/covers/palace.webp</image:loc><image:title>Palace invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/moonlit</loc><image:image><image:loc>https://invitesready.com/covers/moonlit.webp</image:loc><image:title>Moonlit Jharokha invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/villa</loc><image:image><image:loc>https://invitesready.com/covers/villa.webp</image:loc><image:title>Villa Serena invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/bloom</loc><image:image><image:loc>https://invitesready.com/covers/bloom.webp</image:loc><image:title>Bloom Letter invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/hansa</loc><image:image><image:loc>https://invitesready.com/covers/hansa.webp</image:loc><image:title>Hansa invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/template/rose</loc><image:image><image:loc>https://invitesready.com/covers/rose.webp</image:loc><image:title>Rose Glass invitation cover</image:title></image:image></url>
-  <url><loc>https://invitesready.com/nikah</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/shaadi</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/tamil-wedding</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/wedding</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/baptism</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/housewarming</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/birthday</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/baby-shower</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://invitesready.com/save-the-date</loc><lastmod>2026-10-16</lastmod></url>
+  <url><loc>https://invitesready.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://invitesready.com/how</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/features</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/faq</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/occasions</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://invitesready.com/pricing</loc></url>
+  <url><loc>https://invitesready.com/guides</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/browse</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://invitesready.com/privacy</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/terms</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/refunds</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/contact</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/template/bettertogether</loc><lastmod>2026-12-08</lastmod><image:image><image:loc>https://invitesready.com/covers/bettertogether.webp</image:loc><image:title>Better Together invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/redthread</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://invitesready.com/covers/redthread.webp</image:loc><image:title>The Red Thread invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/deepam</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://invitesready.com/covers/deepam.webp</image:loc><image:title>Deepam invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/peony</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://invitesready.com/covers/peony.webp</image:loc><image:title>Peony invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/sage</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://invitesready.com/covers/sage.webp</image:loc><image:title>Sage invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/secretgarden</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://invitesready.com/covers/secretgarden.webp</image:loc><image:title>The Secret Garden invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/bali</loc><lastmod>2026-11-20</lastmod><image:image><image:loc>https://invitesready.com/covers/bali.webp</image:loc><image:title>Bali Romance invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/estate</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://invitesready.com/covers/estate.webp</image:loc><image:title>The Painted Estate invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/forever</loc><lastmod>2026-11-19</lastmod><image:image><image:loc>https://invitesready.com/covers/forever.webp</image:loc><image:title>Garden of Forever invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/marble</loc><lastmod>2026-11-11</lastmod><image:image><image:loc>https://invitesready.com/covers/marble.webp</image:loc><image:title>Marble Promise invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/raas</loc><lastmod>2026-11-11</lastmod><image:image><image:loc>https://invitesready.com/covers/raas.webp</image:loc><image:title>Eternal Raas invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/celestial</loc><lastmod>2026-11-11</lastmod><image:image><image:loc>https://invitesready.com/covers/celestial.webp</image:loc><image:title>Celestial Vows invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/jasmine</loc><lastmod>2026-11-10</lastmod><image:image><image:loc>https://invitesready.com/covers/jasmine.webp</image:loc><image:title>Jasmine invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/lotus</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/lotus.webp</image:loc><image:title>Lotus Lens invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/lotusengage</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://invitesready.com/covers/lotusengage.webp</image:loc><image:title>Lotus Engagement invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/goa</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/goa.webp</image:loc><image:title>Goa Gates invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/lace</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/lace.webp</image:loc><image:title>Lace Reveal invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/gazal</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/gazal.webp</image:loc><image:title>Gazal invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/aurelia</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/aurelia.webp</image:loc><image:title>Aurelia invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/anna</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/anna.webp</image:loc><image:title>Anna invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/baptism2</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/baptism2.webp</image:loc><image:title>Little Blessing invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/vivah</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/vivah.webp</image:loc><image:title>Vivah invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/beach</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/beach.webp</image:loc><image:title>Beach invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/botanica</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/botanica.webp</image:loc><image:title>Blush Botanica invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/heavenly</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/heavenly.webp</image:loc><image:title>Heavenly invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/pull</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/pull.webp</image:loc><image:title>Pull of Love invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/inland</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/inland.webp</image:loc><image:title>Inland Letter invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/hearth</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/hearth.webp</image:loc><image:title>Hearth invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/shaadi</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/shaadi.webp</image:loc><image:title>Shaadi invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/thiruvizha</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/thiruvizha.webp</image:loc><image:title>Thiruvizha invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/peace</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/peace.webp</image:loc><image:title>Peace invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/grandoor</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/grandoor.webp</image:loc><image:title>The Grand Door invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/grandenvelope</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/grandenvelope.webp</image:loc><image:title>Grand Envelope invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/palace</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/palace.webp</image:loc><image:title>Palace invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/moonlit</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/moonlit.webp</image:loc><image:title>Moonlit Jharokha invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/villa</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/villa.webp</image:loc><image:title>Villa Serena invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/bloom</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/bloom.webp</image:loc><image:title>Bloom Letter invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/hansa</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/hansa.webp</image:loc><image:title>Hansa invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/rose</loc><lastmod>2026-10-16</lastmod><image:image><image:loc>https://invitesready.com/covers/rose.webp</image:loc><image:title>Rose Glass invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/starryfairytale</loc><lastmod>2026-10-18</lastmod><image:image><image:loc>https://invitesready.com/covers/starryfairytale.webp</image:loc><image:title>Starry Fairytale invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/weddingride</loc><lastmod>2026-10-18</lastmod><image:image><image:loc>https://invitesready.com/covers/weddingride.webp</image:loc><image:title>Wedding Ride invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/blockbuster</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://invitesready.com/covers/blockbuster.webp</image:loc><image:title>Blockbuster invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/backwater</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://invitesready.com/covers/backwater.webp</image:loc><image:title>Backwater Story invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/peacock</loc><lastmod>2026-10-23</lastmod><image:image><image:loc>https://invitesready.com/covers/peacock.webp</image:loc><image:title>Peacock Dance invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/journal</loc><lastmod>2026-10-22</lastmod><image:image><image:loc>https://invitesready.com/covers/journal.webp</image:loc><image:title>Watercolour Journal invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/templebells</loc><lastmod>2026-10-22</lastmod><image:image><image:loc>https://invitesready.com/covers/templebells.webp</image:loc><image:title>Temple Bells invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/satinbow</loc><lastmod>2026-10-19</lastmod><image:image><image:loc>https://invitesready.com/covers/satinbow.webp</image:loc><image:title>Satin Bow invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/template/firstdance</loc><lastmod>2026-10-17</lastmod><image:image><image:loc>https://invitesready.com/covers/firstdance.webp</image:loc><image:title>First Dance invitation cover</image:title></image:image></url>
+  <url><loc>https://invitesready.com/nikah</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/shaadi</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/tamil-wedding</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/wedding</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/baptism</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/housewarming</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/birthday</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/baby-shower</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/save-the-date</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://invitesready.com/feedback</loc></url>
 </urlset>

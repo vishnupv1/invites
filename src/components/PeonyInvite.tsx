@@ -168,7 +168,7 @@ function ScratchCard({ image }: { image: string }) {
   return (
     <div className={`pn-frame${done ? " is-clear" : ""}`}>
       <div className="pn-frame-well">
-        {image ? <img src={image} alt="" /> : <span>Your photograph</span>}
+        {image ? <img src={image} alt="" /> : null}
         {done ? null : <canvas ref={canvasRef} aria-label="Scratch to reveal" />}
       </div>
       <img className="pn-frame-art" src="/peony/frame.webp" alt="" />
@@ -339,24 +339,25 @@ export function PeonyInvite({ fields, quiet = false, onReply }: { fields: Invite
       </div>
       {revealed && !quiet ? (
         <div className="pn-pages">
-          <section className="pn-page" aria-label="Gallery">
-            <p className="pn-kicker">The photographs</p>
-            <img className="pn-divider" src="/peony/divider.webp" alt="" />
-            <h2>Moments</h2>
-            <div className={`pn-gallery${gallery.length < 2 ? " is-single" : ""}`}>
-              {(gallery.length ? gallery : [""]).map((src, index) => (
-                <button
-                  key={`${src}-${index}`}
-                  type="button"
-                  className="pn-shot"
-                  disabled={!src}
-                  onClick={() => src && setPhoto(src)}
-                >
-                  {src ? <img src={src} alt="" /> : <span>Your photograph</span>}
-                </button>
-              ))}
-            </div>
-          </section>
+          {gallery.length ? (
+            <section className="pn-page" aria-label="Gallery">
+              <p className="pn-kicker">The photographs</p>
+              <img className="pn-divider" src="/peony/divider.webp" alt="" />
+              <h2>Moments</h2>
+              <div className={`pn-gallery${gallery.length < 2 ? " is-single" : ""}`}>
+                {gallery.map((src, index) => (
+                  <button
+                    key={`${src}-${index}`}
+                    type="button"
+                    className="pn-shot"
+                    onClick={() => setPhoto(src)}
+                  >
+                    <img src={src} alt="" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <section className="pn-page" aria-label="Countdown">
             <p className="pn-kicker">{date || "The day"}</p>
             <h2>Counting the days</h2>

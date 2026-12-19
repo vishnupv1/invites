@@ -16,6 +16,7 @@ import pageCopy from "../data/page-copy.json" with { type: "json" };
 import { publishedTopics } from "../data/topics";
 import { SiteFooter } from "../components/SiteFooter";
 import { TEMPLATES, compareTemplatesNewestFirst, formatPrice, getTemplate, sampleFor, withCatalogMeta } from "../data/templates";
+import { PRICE_LINE, PRICE_RANGE } from "../lib/price-copy";
 import { trackNamesEntered } from "../lib/analytics";
 import { saveCoupleNames } from "../lib/couple-names";
 import type { Template } from "../types";
@@ -63,6 +64,12 @@ function HeroPhone({ template, className = "" }: { template: Template; className
         return;
       }
       opener.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      root.querySelectorAll("h1").forEach((heading) => {
+        const next = document.createElement("p");
+        next.className = heading.className;
+        next.textContent = heading.textContent;
+        heading.replaceWith(next);
+      });
       again = window.setTimeout(() => setTake((value) => value + 1), 3000);
     };
     play = window.setTimeout(attempt, 40);
@@ -92,6 +99,7 @@ export function Home({ focus }: { focus?: string }) {
   const [catalog, setCatalog] = useState<Template[]>(TEMPLATES);
   const [showSticky, setShowSticky] = useState(false);
   const nameCard = useRef<HTMLFormElement>(null);
+  const heroStage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     listTemplates()
@@ -100,12 +108,12 @@ export function Home({ focus }: { focus?: string }) {
   }, []);
 
   useEffect(() => {
-    const card = nameCard.current;
-    if (!card) return;
+    const stage = heroStage.current;
+    if (!stage) return;
     const observer = new IntersectionObserver(([entry]) => {
       setShowSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0);
     }, { threshold: [0, 0.6, 1] });
-    observer.observe(card);
+    observer.observe(stage);
     return () => observer.disconnect();
   }, []);
 
@@ -121,7 +129,7 @@ export function Home({ focus }: { focus?: string }) {
     return (
       <IrApp>
         <div className="ir-home">
-          <DesktopNav tone="emerald" />
+          <DesktopNav />
           <section id={focus} className="ir-home-sec">
             <h1 className="ir-display">{heading}</h1>
             {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -160,7 +168,7 @@ export function Home({ focus }: { focus?: string }) {
     return (
       <IrApp>
         <div className="ir-home">
-          <DesktopNav tone="emerald" />
+          <DesktopNav />
           <section id="faq" className="ir-home-sec">
             <h1 className="ir-display">Questions about digital invitations</h1>
             <div className="ir-faqs">
@@ -198,7 +206,7 @@ export function Home({ focus }: { focus?: string }) {
   return (
     <IrApp>
       <div className="ir-home">
-        <DesktopNav tone="paper" />
+        <DesktopNav />
         <header className="ir-hero">
           <div className="ir-hero-main">
             <div className="ir-hero-copy">
@@ -217,17 +225,17 @@ export function Home({ focus }: { focus?: string }) {
               </div>
             </div>
 
-            <div className="ir-hero-stage">
+            <div className="ir-hero-stage" ref={heroStage}>
               {lead ? <HeroPhone template={lead} /> : null}
               {second ? <HeroPhone template={second} className="ir-hero-phone-back" /> : null}
             </div>
 
             <form className="ir-namecard" ref={nameCard} onSubmit={onNames}>
-              <UnderlineField label="Try it with your names" value={names} onChange={setNames} placeholder="Bride & groom" name="couple" autoComplete="name" />
+              <UnderlineField label="Try it with your names" value={names} onChange={setNames} placeholder="e.g. Meera & Arjun" name="couple" autoComplete="name" />
               <button className="ir-namecard-go" type="submit" aria-label="Try it with your names">
                 <ArrowIcon />
               </button>
-              <p className="ir-namecard-chips">5 minutes to make · Free to try · ₹25 to ₹230 to publish</p>
+              <p className="ir-namecard-chips">{PRICE_LINE}</p>
             </form>
           </div>
         </header>
@@ -246,7 +254,7 @@ export function Home({ focus }: { focus?: string }) {
               <p className="ir-overline">Designs</p>
               <h2 className="ir-display">The collection</h2>
             </div>
-            <Link className="ir-sec-link" to="/browse">See all</Link>
+            <Link className="ir-sec-link" to="/browse">See all {catalog.length} designs</Link>
           </div>
           <p className="ir-sec-lead">Weddings, engagements, and the celebrations around them. Open any design before you start.</p>
           <div className="ir-home-grid">
@@ -288,9 +296,9 @@ export function Home({ focus }: { focus?: string }) {
         <section id="pricing" className="ir-priceband ir-reveal">
           <div className="ir-priceband-inner">
             <p className="ir-overline">Pricing</p>
-            <h2 className="ir-display">₹25 to ₹230, paid once</h2>
-            <p>Each design has its own price. Previewing stays free, and guests are never charged.</p>
-            <PrimaryButton href="/browse">Browse templates</PrimaryButton>
+            <h2 className="ir-display">{PRICE_RANGE}, paid once</h2>
+            <p>{PRICE_LINE}</p>
+            <PrimaryButton href="/pricing">See pricing</PrimaryButton>
           </div>
         </section>
 
@@ -346,8 +354,7 @@ export function Home({ focus }: { focus?: string }) {
 
         {showSticky ? (
           <div className="ir-home-sticky">
-            <StickyFooterCTA href="/browse" label="Browse templates" note="₹25 to ₹230, paid once" />
-            {/* <StickyFooterCTA href="/browse" label="Browse templates" note="Free until you publish" /> */}
+            <StickyFooterCTA href="/browse" label="Browse templates" note={PRICE_LINE} />
           </div>
         ) : null}
       </div>

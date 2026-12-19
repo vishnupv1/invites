@@ -1,18 +1,18 @@
 /* Shell tokens. They live on .ir-app so :root and invitation templates stay as they are. */
 
 .ir-app {
-  --paper: #f7f1e6;
-  --paper-2: #eadcc6;
-  --card: #fffdf8;
-  --ink: #1c2823;
-  --soft: #4e5a54;
-  --faint: #8d978f;
-  --line: rgba(12, 78, 58, 0.1);
-  --emerald: #157a5c;
-  --emerald-dark: #0c4e3a;
-  --marigold: #d4a24a;
-  --marigold-light: #f3e6c4;
-  --vermilion: #a33b45;
+  --paper: #fbf7f2;
+  --paper-2: #f6e4ea;
+  --card: #ffffff;
+  --ink: #2a1f24;
+  --soft: #5a4b51;
+  --faint: #6e6066;
+  --line: #e8ddd6;
+  --emerald: #a3325a;
+  --emerald-dark: #7f2445;
+  --marigold: #c9a05a;
+  --marigold-light: #f6e4ea;
+  --vermilion: #b42318;
   --success: #1c8a4e;
   --whatsapp: #1faf5a;
   --ir-sans: Outfit, "Segoe UI", sans-serif;
@@ -50,7 +50,7 @@
 .ir-app .ir-overline {
   margin: 0;
   font-family: var(--ir-sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;

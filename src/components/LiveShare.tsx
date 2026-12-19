@@ -5,9 +5,12 @@ import "./live-share.css";
 
 type Props = {
   names: string;
-  priceLabel: string;
+  amountPaid: number;
+  coupon?: string;
   link: string;
   when?: string;
+  venue?: string;
+  photo?: string;
   onClose: () => void;
 };
 
@@ -30,14 +33,21 @@ function guestPath(url: string) {
   }
 }
 
-export function LiveShare({ names, priceLabel, link, when, onClose }: Props) {
+function rupees(amount: number) {
+  return `₹${Math.round(amount).toLocaleString("en-IN")}`;
+}
+
+export function LiveShare({ names, amountPaid, coupon, link, when, venue, photo, onClose }: Props) {
   const [step, setStep] = useState<"live" | "share">("live");
   const [copied, setCopied] = useState(false);
   const [message, setMessage] = useState("You're invited.");
   const pretty = shownLink(link);
-  const paidLine = priceLabel === "Free"
-    ? `${names}'s invitation is ready for the family group.`
-    : `${priceLabel} paid. ${names}'s invitation is ready for the family group.`;
+  const paidLine = amountPaid > 0
+    ? `${rupees(amountPaid)} paid. A receipt is on its way to your email.`
+    : coupon
+      ? `Published free with coupon ${coupon}. Nothing was charged.`
+      : `${names}'s invitation is ready for the family group.`;
+  const previewLine = [when, venue].filter(Boolean).join(" · ");
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -62,6 +72,17 @@ export function LiveShare({ names, priceLabel, link, when, onClose }: Props) {
     window.open(`https://wa.me/?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
   }
 
+  const preview = (
+    <div className="lv-og">
+      <span className="lv-og-img" style={photo ? { backgroundImage: `url(${photo})` } : undefined} />
+      <div>
+        <b>{names}</b>
+        {previewLine ? <small>{previewLine}</small> : null}
+        <small>invitesready.com</small>
+      </div>
+    </div>
+  );
+
   if (step === "share") {
     return (
       <div className="lv-share" role="dialog" aria-label="Share">
@@ -74,15 +95,10 @@ export function LiveShare({ names, priceLabel, link, when, onClose }: Props) {
             </div>
           </header>
           <div className="lv-body">
+            <p className="lv-og-label">How it looks on WhatsApp</p>
+            {preview}
             <div className="lv-wa">
               <div className="lv-bub">
-                <div className="lv-card">
-                  <span className="lv-mini">
-                    <iframe title="" src={guestPath(link)} tabIndex={-1} />
-                  </span>
-                  <p>{when ? `${names} · ${when}` : names}</p>
-                  <small>{pretty} · Tap to open</small>
-                </div>
                 <div className="lv-bub-text">{message}</div>
               </div>
             </div>
@@ -119,6 +135,8 @@ export function LiveShare({ names, priceLabel, link, when, onClose }: Props) {
           <div className="lv-seal" aria-hidden="true"><CheckIcon /></div>
           <h2>It’s <i>live.</i></h2>
           <p>{paidLine}</p>
+          <p className="lv-og-label">How it looks on WhatsApp</p>
+          {preview}
           <div className="lv-phone">
             <iframe title="" src={guestPath(link)} tabIndex={-1} />
           </div>

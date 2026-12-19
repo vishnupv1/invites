@@ -753,8 +753,7 @@ export function CreateGuest() {
               <strong>{step === 2 ? `${template?.name ?? "Template"} selected` : shownNames}</strong>
               <span>
                 {step === 2
-                  ? `${event.label} · Free to publish`
-                  // ? `${event.label} · ${template?.free ? "Free to publish" : `${template ? formatPrice(template) : ""} when you publish`}`
+                  ? `${event.label} · ${template ? `${formatPrice(template)} when you publish` : "Pay once when you publish"}`
                   : host
                     ? "Draft on this device until you publish"
                     : "Guest draft · saved on this device"}

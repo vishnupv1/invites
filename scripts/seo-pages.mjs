@@ -29,6 +29,7 @@ const STATIC = [
   ["/features", "Digital Invitation Features – RSVP & WhatsApp | InvitesReady", "Digital invitation features: one link, RSVP with no app, a schedule of functions, photos, and WhatsApp sharing for weddings and family events.", HOME_IMAGE, "What a digital invitation includes"],
   ["/faq", "Digital Invitation FAQs – RSVP, WhatsApp, Editing | InvitesReady", "Answers on digital invitations: no app, RSVP on the link, editing after sending, WhatsApp sharing, languages, and what the one-time price includes.", HOME_IMAGE, "Questions about digital invitations"],
   ["/occasions", seoCopy.pages["/occasions"].title, seoCopy.pages["/occasions"].description, HOME_IMAGE, "Invitations for every celebration"],
+  ["/pricing", seoCopy.pages["/pricing"].title, seoCopy.pages["/pricing"].description, HOME_IMAGE, "Pay once, only when you publish"],
   ["/guides", seoCopy.pages["/guides"].title, seoCopy.pages["/guides"].description, HOME_IMAGE, "Wedding invitation guides"],
   ["/browse", seoCopy.pages["/browse"].title, seoCopy.pages["/browse"].description, BROWSE_IMAGE, "All invitation templates"],
   ["/privacy", "Privacy policy | InvitesReady", "How InvitesReady collects, uses, and stores account details, invitation content, guest replies, and payments.", HOME_IMAGE],
@@ -111,7 +112,7 @@ const SITE_LINKS = [
   ["/features", "Features"],
   ["/faq", "Questions"],
   ["/occasions", "Celebrations"],
-  ["/guides", "Guides"],
+  ["/pricing", "Pricing"],
   ["/contact", "Contact"],
 ];
 
@@ -289,6 +290,7 @@ function staticLastmod(pathname) {
   if (pathname === "/faq") return gitDay(path.join(root, "src/data/site-facts.json"));
   if (pathname === "/browse") return gitDay(path.join(root, "src/pages/BrowsePage.tsx"));
   if (pathname === "/occasions") return gitDay(path.join(root, "src/data/seo-copy.json"));
+  if (pathname === "/pricing") return gitDay(path.join(root, "src/pages/Pricing.tsx"));
   if (pathname === "/guides") return gitDay(path.join(root, "src/data/page-copy.json"));
   return null;
 }
@@ -410,9 +412,12 @@ function bodyFor(page, templates, events) {
     if (page.path === "/") parts.push("<h2>Celebrations</h2>", `<ul>${celebrationItems().join("")}</ul>`);
   } else if (page.path === "/occasions") {
     parts.push("<h2>Celebrations</h2>", `<ul>${celebrationItems().join("")}</ul>`);
+  } else if (page.path === "/pricing") {
+    parts.push("<p>Designing and previewing are free. You pay once when you publish, between ₹25 and ₹230. Guests never pay.</p>");
+    parts.push("<p><a href=\"/browse\">Browse templates</a></p>");
   } else if (page.path === "/guides") {
     parts.push(prose("guides"));
-    parts.push("<h2>Articles</h2>", linkList(readGuides().map((guide) => [guide.path, guide.title])));
+    parts.push("<h2>Articles</h2>", linkList(readGuides().filter((guide) => guide.index && !String(guide.description).toLowerCase().includes("still to write")).map((guide) => [guide.path, guide.title])));
   } else if (page.guide) {
     parts.push(`<p>${escapeText(page.guide.author)} · <time datetime="${escapeAttr(page.guide.date)}">${escapeText(page.guide.date)}</time></p>`);
     parts.push(guideHtml(page.guide));
@@ -689,7 +694,7 @@ function pages(templates, events) {
     list.push({ ...shared, path: `/template/${template.id}` });
     list.push({ ...shared, path: `/browse/${template.id}` });
   }
-  for (const guide of readGuides()) {
+  for (const guide of readGuides().filter((item) => item.index && !String(item.description).toLowerCase().includes("still to write"))) {
     list.push({
       path: guide.path,
       title: guide.seoTitle,

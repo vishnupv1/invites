@@ -6,15 +6,15 @@
   gap: 12px;
   flex-wrap: wrap;
   padding: 28px 16px calc(28px + env(safe-area-inset-bottom));
-  background: #f6efe6;
-  color: #2c1b22;
+  background: #FBF7F2;
+  color: #2A1F24;
   border-top: 1px solid rgba(44, 27, 34, 0.12);
   font-family: Outfit, "Segoe UI", sans-serif;
 }
 .guest-cta p {
   margin: 0;
   font-size: 15px;
-  color: #7a655c;
+  color: #5A4B51;
 }
 .guest-cta a {
   min-height: 44px;
@@ -22,15 +22,15 @@
   align-items: center;
   padding: 0 18px;
   border-radius: 18px;
-  background: #7a2e3b;
+  background: #A3325A;
   color: #fffaf4;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
 }
 .guest-cta a:hover {
-  background: #541f29;
+  background: #7F2445;
 }
 .guest-page {
-  min-height: 100%;
+  min-height: 0;
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { fallbackCover } from "../../lib/cover";
 import type { Template } from "../../types";
 
 const PHONE_WIDTH = 390;
@@ -43,7 +44,13 @@ export function PlayingInvite({ template }: { template: Template }) {
           style={{ transform: `scale(${scale})` }}
         />
       ) : (
-        <img src={`/covers/${template.id}.webp`} alt="" />
+        <img
+          src={fallbackCover(template.id)}
+          alt=""
+          onError={(event) => {
+            event.currentTarget.style.visibility = "hidden";
+          }}
+        />
       )}
     </div>
   );

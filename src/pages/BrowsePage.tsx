@@ -9,6 +9,7 @@ import { TopBar } from "../components/shell/TopBar";
 import { EVENTS } from "../data/events";
 import { TEMPLATES, formatPrice, withCatalogMeta } from "../data/templates";
 import { trackTemplatePreview } from "../lib/analytics";
+import { isMultiFunction } from "../lib/multi-function";
 import type { EventId, Template } from "../types";
 import "./shell-browse.css";
 
@@ -33,7 +34,8 @@ export function BrowsePage({ backHref = "/" }: { backHref?: string }) {
   const [catalog, setCatalog] = useState<Template[]>(TEMPLATES);
   const [ready, setReady] = useState(false);
   const [occasion, setOccasion] = useState<EventId | "all">("all");
-  // const [price, setPrice] = useState<PriceFilter>("all");
+  const [price, setPrice] = useState<"any" | "under100">("any");
+  const [sort, setSort] = useState<"new" | "lo" | "hi">("new");
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
 
@@ -60,14 +62,20 @@ export function BrowsePage({ backHref = "/" }: { backHref?: string }) {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return catalog.filter((template) => {
+    const rows = catalog.filter((template) => {
       const occasionOk = occasion === "all" || template.events.includes(occasion);
-      // const priceOk = price === "all" || (price === "free" ? template.price === 0 || template.free : template.price > 0 && !template.free);
-      const priceOk = true;
+      const priceOk = price === "any" || template.price < 100;
       const textOk = !q || template.name.toLowerCase().includes(q) || template.description.toLowerCase().includes(q);
       return occasionOk && priceOk && textOk;
     });
-  }, [catalog, occasion, query]);
+    if (sort === "lo") return [...rows].sort((a, b) => a.price - b.price);
+    if (sort === "hi") return [...rows].sort((a, b) => b.price - a.price);
+    return rows;
+  }, [catalog, occasion, query, price, sort]);
+
+  const occasionCount = (id: EventId | "all") => (
+    id === "all" ? catalog.length : catalog.filter((item) => item.events.includes(id)).length
+  );
 
   return (
     <IrApp>
@@ -95,7 +103,7 @@ export function BrowsePage({ backHref = "/" }: { backHref?: string }) {
           ) : null}
           <div className="ir-browse-tabs" role="tablist" aria-label="Occasion">
             <button type="button" role="tab" aria-selected={occasion === "all"} className={occasion === "all" ? "is-on" : ""} onClick={() => setOccasion("all")}>
-              All
+              All {occasionCount("all")}
             </button>
             {occasions.map((event) => (
               <button
@@ -106,7 +114,7 @@ export function BrowsePage({ backHref = "/" }: { backHref?: string }) {
                 className={occasion === event.id ? "is-on" : ""}
                 onClick={() => setOccasion(event.id)}
               >
-                {OCCASION_LABEL[event.id] ?? event.label}
+                {OCCASION_LABEL[event.id] ?? event.label} {occasionCount(event.id)}
               </button>
             ))}
           </div>
@@ -118,21 +126,26 @@ export function BrowsePage({ backHref = "/" }: { backHref?: string }) {
           <div className="ir-browse-side-rest">
           <p className="ir-overline">Occasion</p>
           <div className="ir-browse-side-list">
-            <button type="button" aria-pressed={occasion === "all"} onClick={() => setOccasion("all")}>All</button>
+            <button type="button" aria-pressed={occasion === "all"} onClick={() => setOccasion("all")}>All {occasionCount("all")}</button>
             {occasions.map((event) => (
               <button key={event.id} type="button" aria-pressed={occasion === event.id} onClick={() => setOccasion(event.id)}>
-                {OCCASION_LABEL[event.id] ?? event.label}
+                {OCCASION_LABEL[event.id] ?? event.label} {occasionCount(event.id)}
               </button>
             ))}
           </div>
-          {/* <p className="ir-overline">Price</p>
+          <p className="ir-overline">Price</p>
           <div className="ir-browse-side-list">
-            {(["all", "free", "paid"] as const).map((item) => (
-              <button key={item} type="button" aria-pressed={price === item} onClick={() => setPrice(item)}>
-                {item === "all" ? "Any price" : item === "free" ? "Free" : "Paid"}
-              </button>
-            ))}
-          </div> */}
+            <button type="button" aria-pressed={price === "any"} onClick={() => setPrice("any")}>Any price</button>
+            <button type="button" aria-pressed={price === "under100"} onClick={() => setPrice("under100")}>Under ₹100</button>
+          </div>
+          <label className="ir-browse-query">
+            <span className="ir-overline">Sort</span>
+            <select value={sort} onChange={(event) => setSort(event.target.value as "new" | "lo" | "hi")}>
+              <option value="new">Newest</option>
+              <option value="lo">Price: low to high</option>
+              <option value="hi">Price: high to low</option>
+            </select>
+          </label>
           <label className="ir-browse-query">
             <span className="ir-overline">Search</span>
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name or style" />
@@ -145,6 +158,7 @@ export function BrowsePage({ backHref = "/" }: { backHref?: string }) {
             <Link key={template.id} className={template.id === routeId ? "ir-browse-card is-current" : "ir-browse-card"} to={`/template/${template.id}`}>
               <span className="ir-browse-shot">
                 <PlayingInvite template={template} />
+                {isMultiFunction(template) ? <span className="ir-browse-badge">Multi-function</span> : null}
               </span>
               <span className="ir-browse-name">
                 <span>{template.name}</span>

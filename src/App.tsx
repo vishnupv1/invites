@@ -22,6 +22,8 @@ import { TOPICS } from "./data/topics";
 import { redirectTarget } from "./data/paths";
 import { Feedback } from "./pages/Feedback";
 import { Contact, Privacy, Refunds, Terms } from "./pages/Legal";
+import { Occasions } from "./pages/Occasions";
+import { Pricing } from "./pages/Pricing";
 import { NotFound, Unauthorized } from "./pages/Unauthorized";
 import { WelcomeSignIn } from "./components/WelcomeSignIn";
 import { useSession } from "./session";
@@ -101,9 +103,9 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/how" element={<Home focus="how" />} />
         <Route path="/features" element={<Home focus="features" />} />
-        <Route path="/pricing" element={<LegacyRedirect />} />
+        <Route path="/pricing" element={<Pricing />} />
         <Route path="/faq" element={<Home focus="faq" />} />
-        <Route path="/occasions" element={<Home focus="occasions" />} />
+        <Route path="/occasions" element={<Occasions />} />
         <Route path="/login" element={<Auth />} />
         <Route
           path="/design-check"

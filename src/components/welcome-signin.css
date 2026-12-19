@@ -22,7 +22,7 @@
   max-height: min(720px, calc(100vh - 24px));
   overflow: auto;
   border-radius: 28px;
-  background: #f7f1e6;
+  background: #FBF7F2;
   box-shadow: 0 24px 60px rgba(12, 78, 58, 0.22);
 }
 

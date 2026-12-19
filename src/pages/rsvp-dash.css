@@ -1,7 +1,7 @@
 .rsvp-dash {
   min-height: 100dvh;
-  background: #f6efe6;
-  color: #2c1b22;
+  background: #FBF7F2;
+  color: #2A1F24;
   font-family: Outfit, system-ui, sans-serif;
 }
 
@@ -23,7 +23,7 @@
 .rsvp-top small {
   font-size: 12px;
   font-weight: 700;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .rsvp-top h1 {
@@ -73,9 +73,9 @@
 }
 
 .rsvp-switch button.on {
-  background: #7a2e3b;
-  color: #f6efe6;
-  border-color: #7a2e3b;
+  background: #A3325A;
+  color: #FBF7F2;
+  border-color: #A3325A;
 }
 
 .rsvp-live {
@@ -83,8 +83,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  color: #FBF7F2;
   border-radius: 18px;
   padding: 12px 12px 12px 14px;
   font-size: 13px;
@@ -111,7 +111,7 @@
   margin-left: auto;
   border-radius: 11px;
   background: #c6a15a;
-  color: #541f29;
+  color: #7F2445;
   min-height: 36px;
   padding: 0 12px;
   display: grid;
@@ -125,7 +125,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin: 18px 20px 0;
-  border-top: 1.5px solid #2c1b22;
+  border-top: 1.5px solid #2A1F24;
   border-bottom: 1px solid rgba(44, 27, 34, 0.12);
 }
 
@@ -133,7 +133,7 @@
   padding: 12px 0;
   font-size: 11.5px;
   font-weight: 700;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .rsvp-stats div + div {
@@ -143,15 +143,16 @@
 
 .rsvp-stats b {
   display: block;
-  font-family: "Cormorant Garamond", Palatino, serif;
-  font-size: 38px;
-  font-weight: 400;
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
-  color: #2c1b22;
+  color: #2A1F24;
   margin-bottom: 4px;
 }
 
-.rsvp-stats div:nth-child(2) b { color: #7a2e3b; }
+.rsvp-stats div:nth-child(2) b { color: #A3325A; }
 
 .rsvp-label {
   margin: 22px 20px 10px;
@@ -162,7 +163,7 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .rsvp-label button,
@@ -172,7 +173,7 @@
   font-weight: 700;
   background: none;
   border: none;
-  color: #7a2e3b;
+  color: #A3325A;
   cursor: pointer;
   font-size: 12px;
   padding: 0;
@@ -206,7 +207,7 @@
   display: block;
   height: 100%;
   border-radius: 9px;
-  background: linear-gradient(90deg, #7a2e3b, #2f7a5f);
+  background: linear-gradient(90deg, #A3325A, #2f7a5f);
 }
 
 .rsvp-fn em {
@@ -242,7 +243,7 @@
 .rsvp-who small {
   display: block;
   font-size: 12px;
-  color: #7a655c;
+  color: #5A4B51;
   font-weight: 600;
 }
 
@@ -266,8 +267,8 @@
   white-space: nowrap;
 }
 
-.rsvp-pill.yes { background: #e6efe9; color: #7a2e3b; }
-.rsvp-pill.no { background: #eadfce; color: #7a655c; }
+.rsvp-pill.yes { background: #e6efe9; color: #A3325A; }
+.rsvp-pill.no { background: #eadfce; color: #5A4B51; }
 
 .rsvp-nav {
   position: fixed;
@@ -293,7 +294,7 @@
   text-decoration: none;
 }
 
-.rsvp-nav a.on { color: #7a2e3b; }
+.rsvp-nav a.on { color: #A3325A; }
 .rsvp-nav i { font-style: normal; font-size: 18px; display: grid; place-items: center; }
 
 .rsvp-wait,
@@ -302,7 +303,7 @@
   align-items: center;
   gap: 8px;
   padding: 16px 4px;
-  color: #7a655c;
+  color: #5A4B51;
   font-weight: 700;
   font-size: 14px;
 }
@@ -313,7 +314,7 @@
   margin: 0 20px 12px;
   font-weight: 800;
   font-size: 13px;
-  color: #7a2e3b;
+  color: #A3325A;
 }
 
 .rsvp-empty {
@@ -327,7 +328,7 @@
   font-size: 36px;
 }
 
-.rsvp-empty p { color: #7a655c; font-weight: 600; }
+.rsvp-empty p { color: #5A4B51; font-weight: 600; }
 
 .rsvp-settings {
   display: grid;
@@ -356,7 +357,7 @@
 }
 
 .rsvp-field { display: flex; flex-direction: column; gap: 6px; }
-.rsvp-field span { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #7a655c; }
+.rsvp-field span { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #5A4B51; }
 
 .rsvp-dash .rsvp-field input,
 .rsvp-dash .rsvp-field select {
@@ -372,7 +373,7 @@
   letter-spacing: 0;
   text-transform: none;
   font-weight: 600;
-  color: #2c1b22;
+  color: #2A1F24;
 }
 
 .rsvp-pref {
@@ -385,8 +386,8 @@
   text-align: left;
 }
 
-.rsvp-pref strong { display: block; font-size: 15px; color: #2c1b22; }
-.rsvp-pref small { display: block; font-size: 13px; color: #7a655c; font-weight: 600; }
+.rsvp-pref strong { display: block; font-size: 15px; color: #2A1F24; }
+.rsvp-pref small { display: block; font-size: 13px; color: #5A4B51; font-weight: 600; }
 
 .rsvp-track {
   flex-shrink: 0;
@@ -422,8 +423,8 @@
   padding: 0 22px;
   border: none;
   border-radius: 16px;
-  background: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  color: #FBF7F2;
   font-weight: 800;
   font-size: 15px;
   cursor: pointer;
@@ -435,7 +436,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 700;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .rsvp-go {
@@ -444,8 +445,8 @@
   min-height: 48px;
   padding: 0 18px;
   border-radius: 14px;
-  background: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  color: #FBF7F2;
   font-weight: 800;
   text-decoration: none;
 }
@@ -492,7 +493,7 @@
   width: 18px;
   height: 2px;
   border-radius: 1px;
-  background: #2c1b22;
+  background: #2A1F24;
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
@@ -526,7 +527,7 @@
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: #2c1b22;
+  color: #2A1F24;
   font: inherit;
   font-weight: 800;
   font-size: 15px;
@@ -562,15 +563,15 @@
   padding: 8px 12px;
   font-size: 12px;
   font-weight: 800;
-  color: #2c1b22;
+  color: #2A1F24;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .rsvp-jumps a.on {
-  background: #7a2e3b;
-  border-color: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  border-color: #A3325A;
+  color: #FBF7F2;
 }
 
 .rsvp-lib {
@@ -615,7 +616,7 @@
 .rsvp-lib-tile b { font-size: 18px; }
 
 .rsvp-lib-card small,
-.rsvp-lib-tile small { color: #7a655c; font-weight: 600; }
+.rsvp-lib-tile small { color: #5A4B51; font-weight: 600; }
 
 .rsvp-lib-actions { display: flex; gap: 8px; margin-top: 4px; }
 
@@ -626,8 +627,8 @@
   padding: 0 14px;
   border-radius: 12px;
   border: 0;
-  background: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  color: #FBF7F2;
   font-weight: 800;
   text-decoration: none;
   display: inline-flex;
@@ -637,8 +638,28 @@
 
 .rsvp-lib-actions button {
   background: transparent;
-  color: #2c1b22;
+  color: #2A1F24;
   border: 1.5px solid rgba(44, 27, 34, 0.12);
+}
+
+.rsvp-lib-actions button.is-quiet {
+  color: #5a4b51;
+  background: transparent;
+  font-weight: 600;
+}
+.rsvp-pick {
+  display: grid;
+  gap: 6px;
+  margin: 0 20px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rsvp-pick select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid rgba(42, 31, 36, 0.14);
+  border-radius: 10px;
+  background: #fff;
 }
 
 .rsvp-lib-actions button.is-danger {
@@ -660,7 +681,7 @@
   justify-content: center;
   gap: 6px;
   text-decoration: none;
-  color: #2c1b22;
+  color: #2A1F24;
   border-style: dashed;
 }
 
@@ -670,8 +691,8 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  color: #FBF7F2;
 }
 
 .rsvp-lib-tile {
@@ -691,7 +712,7 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .rsvp-dash .rsvp-search input {
@@ -699,7 +720,7 @@
   min-height: 48px;
   border: 0 !important;
   border-radius: 0 !important;
-  border-bottom: 2px solid #2c1b22 !important;
+  border-bottom: 2px solid #2A1F24 !important;
   background: transparent !important;
   box-shadow: none !important;
   padding: 8px 2px !important;
@@ -707,7 +728,7 @@
   letter-spacing: 0;
   text-transform: none;
   font-weight: 600;
-  color: #2c1b22;
+  color: #2A1F24;
 }
 
 @media (min-width: 861px) {
@@ -738,7 +759,7 @@
     padding: 0;
     border-radius: 0;
     background: transparent;
-    color: #2c1b22;
+    color: #2A1F24;
   }
 
   .rsvp-side a.rsvp-mark .ir-logo-mark {
@@ -759,19 +780,19 @@
     border-radius: 14px;
     font-size: 14px;
     font-weight: 700;
-    color: #7a655c;
+    color: #5A4B51;
     text-decoration: none;
   }
 
   .rsvp-side a.on {
-    background: #7a2e3b;
-    color: #f6efe6;
+    background: #A3325A;
+    color: #FBF7F2;
   }
 
   .rsvp-card {
     margin-top: auto;
     font-size: 12px;
-    color: #7a655c;
+    color: #5A4B51;
     padding: 14px;
     border-radius: 16px;
     background: #eadfce;
@@ -791,18 +812,18 @@
     font: inherit;
     font-size: 14px;
     font-weight: 700;
-    color: #7a655c;
+    color: #5A4B51;
     text-align: left;
     cursor: pointer;
   }
 
   .rsvp-side button.rsvp-logout:hover {
-    background: #f6efe6;
-    color: #2c1b22;
+    background: #FBF7F2;
+    color: #2A1F24;
   }
 
   .rsvp-card b {
-    color: #2c1b22;
+    color: #2A1F24;
     display: block;
     margin-bottom: 4px;
     font-size: 13px;
@@ -826,8 +847,8 @@
     padding: 0 18px;
     border-radius: 14px;
     border: none;
-    background: #7a2e3b;
-    color: #f6efe6;
+    background: #A3325A;
+    color: #FBF7F2;
     font-weight: 800;
     font-size: 14px;
     text-decoration: none;
@@ -838,7 +859,7 @@
   .rsvp-chip.line {
     background: none;
     border: 1.5px solid rgba(44, 27, 34, 0.12);
-    color: #2c1b22;
+    color: #2A1F24;
   }
 
   .rsvp-live { margin: 22px 0 0; padding: 16px 18px; font-size: 15px; }
@@ -874,7 +895,7 @@
 }
 .rsvp-catalog > p {
   margin: 0 0 16px;
-  color: #7a655c;
+  color: #5A4B51;
   font-size: 15px;
 }
 .rsvp-catalog-tools {
@@ -888,14 +909,14 @@
   border-radius: 999px;
   border: 1.5px solid rgba(44, 27, 34, 0.12);
   background: #fffaf4;
-  color: #2c1b22;
+  color: #2A1F24;
   font-weight: 700;
   cursor: pointer;
 }
 .rsvp-catalog-tools button.on {
-  background: #7a2e3b;
-  color: #f6efe6;
-  border-color: #7a2e3b;
+  background: #A3325A;
+  color: #FBF7F2;
+  border-color: #A3325A;
 }
 .rsvp-catalog .rsvp-search { margin: 16px 0; }
 .rsvp-catalog-grid {
@@ -911,10 +932,10 @@
   min-width: 0;
 }
 .rsvp-catalog-card b { font-size: 15px; }
-.rsvp-catalog-card small { color: #7a655c; font-size: 13px; }
+.rsvp-catalog-card small { color: #5A4B51; font-size: 13px; }
 .rsvp-catalog-card > a:last-child {
   font-weight: 800;
-  color: #7a2e3b;
+  color: #A3325A;
   text-decoration: none;
 }
 .rsvp-catalog-shot {
@@ -952,8 +973,8 @@
   left: 10px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: #7a2e3b;
-  color: #f6efe6;
+  background: #A3325A;
+  color: #FBF7F2;
   font-size: 11px;
   font-weight: 800;
   pointer-events: none;
@@ -983,7 +1004,7 @@
   padding: 28px 24px;
   border-radius: 24px;
   background: #fffaf4;
-  color: #2c1b22;
+  color: #2A1F24;
 }
 
 .rsvp-block-card h2 {
@@ -995,7 +1016,7 @@
 
 .rsvp-block-card p {
   margin: 10px 0 0;
-  color: #7a655c;
+  color: #5A4B51;
 }
 
 .rsvp-block-card a,
@@ -1014,7 +1035,7 @@
 }
 
 .rsvp-block-card a {
-  background: #7a2e3b;
+  background: #A3325A;
   color: #fffaf4;
   text-decoration: none;
 }
@@ -1022,5 +1043,5 @@
 .rsvp-block-card button {
   border: 0;
   background: transparent;
-  color: #7a2e3b;
+  color: #A3325A;
 }

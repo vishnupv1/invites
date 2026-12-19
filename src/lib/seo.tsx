@@ -50,6 +50,14 @@ function describe(pathname: string): Meta {
       image: HOME_IMAGE,
     };
   }
+  if (pathname === "/pricing") {
+    return {
+      title: "Pricing – Pay once when you publish | InvitesReady",
+      description: "Designing and previewing are free. Publishing is ₹25 to ₹230, paid once. Guests never pay.",
+      index: true,
+      image: HOME_IMAGE,
+    };
+  }
   if (pathname === "/occasions") {
     return {
       title: SEO_PAGES["/occasions"].title,
@@ -189,7 +197,7 @@ function describe(pathname: string): Meta {
     return { title: studioTitles[pathname], description: HOME_DESCRIPTION, index: false, image: HOME_IMAGE };
   }
   if (pathname.startsWith("/i/")) {
-    return { title: "Guest invitation | InvitesReady", description: HOME_DESCRIPTION, index: false, image: HOME_IMAGE };
+    return { title: "Invitation | InvitesReady", description: "Open the invitation and reply on the page.", index: false, image: HOME_IMAGE };
   }
 
   const topic = topicByPath(pathname);

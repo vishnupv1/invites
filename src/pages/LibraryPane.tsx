@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { deleteInvite, listTemplates } from "../api";
+import { deleteInvite, listPurchaseReceipts, listTemplates, type PurchaseReceipt } from "../api";
 import { FavoriteHeart } from "../components/FavoriteHeart";
 import { Spinner } from "../components/Loader";
 import { getEvent } from "../data/events";
 import { formatPrice } from "../data/templates";
 import { useFavs } from "../lib/favorites";
+import { coverSrc, fallbackCover } from "../lib/cover";
 import { formatShortDate } from "../lib/dates";
 import { guestInviteUrl } from "../lib/share";
 import { useLibrary } from "../state";
@@ -36,6 +37,7 @@ export function LibraryPane({ view }: { view: View }) {
   const [note, setNote] = useState("");
   const [pending, setPending] = useState("");
   const [busy, setBusy] = useState(false);
+  const [receipts, setReceipts] = useState<PurchaseReceipt[]>([]);
   const drafts = invites.filter((invite) => invite.status === "draft");
   const published = invites.filter((invite) => invite.status !== "draft");
   const favoriteTemplates = favs.map((id) => catalog.find((template) => template.id === id)).filter((template): template is Template => Boolean(template));
@@ -43,7 +45,10 @@ export function LibraryPane({ view }: { view: View }) {
 
   useEffect(() => {
     if (view === "events" || view === "drafts") loadInvites();
-    if (view === "purchases") loadPurchases();
+    if (view === "purchases") {
+      loadPurchases();
+      listPurchaseReceipts().then(setReceipts).catch(() => setReceipts([]));
+    }
   }, [view, loadInvites, loadPurchases]);
 
   useEffect(() => {
@@ -91,7 +96,7 @@ export function LibraryPane({ view }: { view: View }) {
         <button type="button" className="is-danger is-confirm" disabled={busy} onClick={() => void remove(invite)}>{busy ? "Deleting…" : invite.status === "draft" ? "Delete draft" : "Delete event"}</button>
       </>
     ) : (
-      <button type="button" className="is-danger" onClick={() => void remove(invite)}>Delete</button>
+      <button type="button" className="is-quiet" onClick={() => void remove(invite)}>Delete</button>
     );
   }
 
@@ -101,9 +106,20 @@ export function LibraryPane({ view }: { view: View }) {
         {!ready ? <p className="rsvp-wait"><Spinner size="md" /> Loading your events…</p> : null}
         {published.map((invite) => (
           <article className="rsvp-lib-card" key={invite.id}>
-            <img src={invite.cover || `/covers/${invite.templateId}.webp`} alt="" />
+            <img
+              src={coverSrc(invite.templateId, invite.cover)}
+              alt=""
+              onError={(event) => {
+                const next = fallbackCover(invite.templateId);
+                if (event.currentTarget.src.endsWith(next)) {
+                  event.currentTarget.style.visibility = "hidden";
+                  return;
+                }
+                event.currentTarget.src = next;
+              }}
+            />
             <div>
-              <span className="rsvp-pill yes">{invite.status === "live" ? "Live" : "Saved"}</span>
+              <span className="rsvp-pill yes">{invite.status !== "live" ? "Draft" : invite.date && new Date(`${invite.date}T00:00:00`) < new Date(new Date().toDateString()) ? "Ended" : "Live"}</span>
               <b>{invite.names || "Untitled event"}</b>
               {eventMeta(invite) ? <small>{eventMeta(invite)}</small> : null}
               <div className="rsvp-lib-actions">
@@ -144,7 +160,18 @@ export function LibraryPane({ view }: { view: View }) {
       <div className="rsvp-lib is-tiles">
         {drafts.map((invite) => (
           <article className="rsvp-lib-tile" key={invite.id}>
-            <img src={invite.cover || `/covers/${invite.templateId}.webp`} alt="" />
+            <img
+              src={coverSrc(invite.templateId, invite.cover)}
+              alt=""
+              onError={(event) => {
+                const next = fallbackCover(invite.templateId);
+                if (event.currentTarget.src.endsWith(next)) {
+                  event.currentTarget.style.visibility = "hidden";
+                  return;
+                }
+                event.currentTarget.src = next;
+              }}
+            />
             <b>{invite.names || "Untitled draft"}</b>
             <small>{editedLabel(invite.createdAt)}</small>
             <div className="rsvp-lib-actions">
@@ -174,7 +201,13 @@ export function LibraryPane({ view }: { view: View }) {
           const event = template.events[0] ?? "marriage";
           return (
             <article className="rsvp-lib-tile" key={template.id}>
-              <img src={`/covers/${template.id}.webp`} alt="" />
+              <img
+                src={fallbackCover(template.id)}
+                alt=""
+                onError={(event) => {
+                  event.currentTarget.style.visibility = "hidden";
+                }}
+              />
               <FavoriteHeart liked name={template.name} onClick={() => toggle(template.id)} />
               <b>{template.name}</b>
               <small>{formatPrice(template)}</small>
@@ -202,10 +235,24 @@ export function LibraryPane({ view }: { view: View }) {
         const event = template.events[0] ?? "marriage";
         return (
           <article className="rsvp-lib-card" key={template.id}>
-            <img src={`/covers/${template.id}.webp`} alt="" />
+            <img
+              src={fallbackCover(template.id)}
+              alt=""
+              onError={(event) => {
+                event.currentTarget.style.visibility = "hidden";
+              }}
+            />
             <div>
               <b>{template.name}</b>
-              <small>{getEvent(event)?.label ?? "Invitation"} · {formatPrice(template)}</small>
+              <small>
+                {getEvent(event)?.label ?? "Invitation"} · {formatPrice(template)}
+                {receipts.find((row) => row.templateId === template.id)?.at
+                  ? ` · ${formatShortDate(receipts.find((row) => row.templateId === template.id)!.at.slice(0, 10))}`
+                  : ""}
+                {receipts.find((row) => row.templateId === template.id)?.coupon
+                  ? ` · ${receipts.find((row) => row.templateId === template.id)!.coupon}`
+                  : ""}
+              </small>
               <div className="rsvp-lib-actions">
                 <Link to={`/create/${template.id}?event=${event}&fresh=1`}>Use this design</Link>
               </div>

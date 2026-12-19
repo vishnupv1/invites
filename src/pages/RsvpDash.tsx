@@ -4,13 +4,13 @@ import { getInviteRecord, listGreetings, signOut, updateHostName } from "../api"
 import { LiveShare } from "../components/LiveShare";
 import { Spinner } from "../components/Loader";
 import { packOf } from "../data/custom";
-import { formatPrice, getTemplate } from "../data/templates";
+import { getTemplate } from "../data/templates";
 import { formatShortDate } from "../lib/dates";
 import { guestInviteUrl } from "../lib/share";
 import { useSession } from "../session";
 import { useLibrary } from "../state";
 import { Logo } from "../components/shell/Logo";
-import { CheckIcon, EventsIcon, GridIcon, GuestsIcon, HeartIcon, OverviewIcon, PencilIcon, ReceiptIcon, SettingsIcon, ShareIcon, StarIcon } from "../components/shell/marks";
+import { EventsIcon, GridIcon, GuestsIcon, HeartIcon, OverviewIcon, PencilIcon, ReceiptIcon, SettingsIcon, ShareIcon, StarIcon } from "../components/shell/marks";
 import { LibraryPane } from "./LibraryPane";
 import { AccountTemplates } from "./Templates";
 import "./rsvp-dash.css";
@@ -32,14 +32,8 @@ const JUMPS = [
   { to: "/feedback", label: "Feedback" },
 ];
 const SETTINGS_KEY = "invitesready.settings.v1";
-const NOTICE_ROWS = [
-  ["Email me when a guest replies", "Not available yet. Replies stay on the Guests page."],
-  ["Daily WhatsApp summary", "Not available yet. There is no WhatsApp sender."],
-  ["Product news & offers", "Not available yet."],
-] as const;
-
 const TONES = [
-  { background: "#E6EFE9", color: "#7a2e3b" },
+  { background: "#F6E4EA", color: "#7F2445" },
   { background: "#FBEBD1", color: "#9A6418" },
   { background: "#F5DDD6", color: "#C8442A" },
 ];
@@ -148,16 +142,8 @@ function SettingsForm() {
         </label>
       </div>
       <div className="rsvp-panel">
-        <h2>Notifications</h2>
-        {NOTICE_ROWS.map(([label, detail]) => (
-          <div key={label} className="rsvp-pref">
-            <span>
-              <strong>{label}</strong>
-              <small>{detail}</small>
-            </span>
-            <span className="rsvp-track" aria-hidden="true"><i /></span>
-          </div>
-        ))}
+        <h2>Preferences</h2>
+        <p className="rsvp-note">Replies stay on the Guests page. Email and WhatsApp alerts are not available yet.</p>
         <label className="rsvp-field">
           <span>Language</span>
           <select value={lang} onChange={(event) => setLang(event.target.value)}>
@@ -225,7 +211,6 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
   const declined = rows.length - attending;
   const counts = functions.map((name) => rows.filter((row) => row.attending && row.note.toLowerCase().includes(name.toLowerCase())).length);
   const showFunctions = functions.length > 0 && (attending === 0 || counts.some((count) => count > 0));
-  const maxCount = Math.max(1, ...counts);
   const wishes = rows.filter((row) => row.note.trim());
   const filtered = rows.filter((row) => {
     const q = query.trim().toLowerCase();
@@ -294,8 +279,9 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
     };
   }, [moreOpen]);
 
+  const ended = Boolean(selected?.date && new Date(`${selected.date}T00:00:00`) < new Date(new Date().toDateString()));
   const liveText = selected?.status === "live"
-    ? ["Live", countdown(selected.date)].filter(Boolean).join(" · ")
+    ? [ended ? "Ended" : "Live", ended ? "" : countdown(selected.date)].filter(Boolean).join(" · ")
     : "Not live yet";
 
   return (
@@ -304,7 +290,6 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
         <Logo className="rsvp-mark" to="/studio" />
         <Link className={pane === "overview" ? "on" : ""} to="/studio"><OverviewIcon /> Overview</Link>
         <Link className={pane === "guests" ? "on" : ""} to="/guests"><GuestsIcon /> Guests</Link>
-        <Link to="/studio"><CheckIcon /> RSVPs</Link>
         <Link className={pane === "wishes" ? "on" : ""} to="/wishes"><HeartIcon /> Wishes</Link>
         {selected ? <Link to={`/create/${selected.templateId}?invite=${selected.id}`}><PencilIcon /> Edit invitation</Link> : <span className="off"><PencilIcon /> Edit invitation</span>}
         <Link className={pane === "settings" ? "on" : ""} to="/settings"><SettingsIcon /> Settings</Link>
@@ -326,7 +311,7 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
         {selected && template ? (
           <div className="rsvp-card">
             <b>{template.name}</b>
-            {selected.status === "live" ? "Live" : "Draft"}
+            {selected.status !== "live" ? "Draft" : selected.date && new Date(`${selected.date}T00:00:00`) < new Date(new Date().toDateString()) ? "Ended" : "Live"}
           </div>
         ) : null}
       </aside>
@@ -388,13 +373,16 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
               ) : null}
             </header>
             {!libraryTitle && pane !== "settings" && pane !== "templates" && ordered.length > 1 ? (
-              <div className="rsvp-switch" role="tablist" aria-label="Invitations">
-                {ordered.map((invite) => (
-                  <button key={invite.id} type="button" className={invite.id === selected?.id ? "on" : ""} aria-pressed={invite.id === selected?.id} onClick={() => setPicked(invite.id)}>
-                    {invite.names || "Untitled"}
-                  </button>
-                ))}
-              </div>
+              <label className="rsvp-pick">
+                Invitation
+                <select value={selected?.id ?? ""} onChange={(event) => setPicked(event.target.value)}>
+                  {ordered.map((invite) => (
+                    <option key={invite.id} value={invite.id}>
+                      {(invite.names || "Untitled")}{invite.date ? ` · ${formatShortDate(invite.date)}` : ""}{invite.status !== "live" ? " (draft)" : ""}
+                    </option>
+                  ))}
+                </select>
+              </label>
             ) : null}
             {pane === "overview" && selected ? (
               <>
@@ -418,8 +406,8 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
                       {functions.map((name, index) => (
                         <div className="rsvp-fn" key={`${name}-${index}`}>
                           <span>{name}</span>
-                          <span className="tr"><i style={{ width: `${(counts[index] / maxCount) * 100}%` }} /></span>
-                          <em>{counts[index]}</em>
+                          <span className="tr"><i style={{ width: `${rows.length ? (counts[index] / Math.max(1, rows.length)) * 100 : 0}%` }} /></span>
+                          <em>{counts[index]} of {rows.length}</em>
                         </div>
                       ))}
                     </div>
@@ -484,9 +472,11 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
       {shareOpen && selected?.status === "live" ? (
         <LiveShare
           names={selected.names || "Your invitation"}
-          priceLabel={!template || template.free ? "Free" : formatPrice(template)}
+          amountPaid={0}
           link={guestInviteUrl(selected.code, selected.templateId)}
           when={selected.date ? formatShortDate(selected.date) : ""}
+          venue={selected.venue}
+          photo={selected.cover}
           onClose={() => setShareOpen(false)}
         />
       ) : null}

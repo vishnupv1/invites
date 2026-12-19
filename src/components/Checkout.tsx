@@ -73,7 +73,7 @@ function openRazorpay(
       name: "InvitesReady",
       description: `Unlock ${templateName}`,
       prefill: { name: name.trim(), email: email.trim(), contact: phone.replace(/\D/g, "") },
-      theme: { color: "#2c1b22" },
+      theme: { color: "#A3325A" },
       handler: (paid) => {
         if (!claimCallback(gate)) return;
         resolve(paid);
@@ -131,7 +131,7 @@ type Props = {
   template: Template;
   detail?: string;
   onClose: () => void;
-  onPurchased: (coupon?: string, payment?: RazorpayPayment) => Promise<void>;
+  onPurchased: (coupon?: string, payment?: RazorpayPayment, amount?: number) => Promise<void>;
   onEntitled: (coupon?: string) => Promise<void>;
   onAlreadyOwned?: () => void;
 };
@@ -274,7 +274,8 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
     const next: FieldErrors = {};
     if (name.trim().length < 2) next.name = "Please enter your name.";
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) next.email = "Enter a valid email.";
-    if (phone.replace(/\D/g, "").length < 10) next.phone = "Enter a 10-digit number.";
+    const digits = phone.replace(/\D/g, "");
+    if (digits && digits.length !== 10) next.phone = "Enter 10 digits, or leave it empty.";
     return next;
   }
 
@@ -282,7 +283,14 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
     event.preventDefault();
     const next = problems();
     setFieldErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) {
+      const first = next.name ? "ck-name" : next.email ? "ck-email" : "ck-phone";
+      const field = document.getElementById(first);
+      field?.scrollIntoView({ behavior: "smooth", block: "center" });
+      field?.focus();
+      setError(`Check ${Object.keys(next).length === 1 ? "1 field" : `${Object.keys(next).length} fields`} above.`);
+      return;
+    }
     if (!beginFinalization(busy)) return;
     setSubmitting(true);
     setError("");
@@ -378,7 +386,7 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
           template_name: template.name,
           items: checkoutItems(0),
         });
-        await onPurchased(offer?.code);
+        await onPurchased(offer?.code, undefined, 0);
         trackPurchase({
           templateId: template.id,
           templateName: template.name,
@@ -431,7 +439,7 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
       }
       if (!payment) throw new Error("Could not open Razorpay. Try again.");
       await verifyPayment(payment);
-      await onPurchased(couponCode, payment);
+      await onPurchased(couponCode, payment, charged);
       forgetCapturedPayment(sessionStorage);
       setCaptured(null);
       trackPurchase({
@@ -532,8 +540,8 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
           : resumeUnpaid
             ? "Continue payment"
             : total
-              ? `Pay ${rupees(total)}`
-              : "Unlock template";
+              ? `Pay ${rupees(total)} and publish`
+              : "Publish for free";
 
   return (
     <form className="ck" onSubmit={(event) => void submit(event)}>
@@ -551,34 +559,38 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
         <div className="ck-copy">
           <p className="ck-kicker">Almost there</p>
           <h2>Checkout</h2>
-          <p className="ck-sub">{email.trim() ? `Signed in as ${email.trim()}` : "Sign-in details"}. Your invitation goes live the moment you pay.</p>
+          <p className="ck-sub">{email.trim() ? `Signed in as ${email.trim()}` : "Your details"}. {total ? "Your invitation goes live the moment you pay." : "No payment is needed for this order."}</p>
           <div className="ck-fields">
             <label>
               Full name
-              <input className={fieldErrors.name ? "is-bad" : undefined} value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" placeholder="Your name" />
+              <input id="ck-name" className={fieldErrors.name ? "is-bad" : undefined} value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" placeholder="Your name" />
               {fieldErrors.name ? <small>{fieldErrors.name}</small> : null}
             </label>
             <label>
               Email
-              <input className={fieldErrors.email ? "is-bad" : undefined} type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@example.com" />
+              <input id="ck-email" className={fieldErrors.email ? "is-bad" : undefined} type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@example.com" />
               {fieldErrors.email ? <small>{fieldErrors.email}</small> : null}
             </label>
             <label>
-              WhatsApp number
-              <input className={fieldErrors.phone ? "is-bad" : undefined} type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" placeholder="+91" />
-              {fieldErrors.phone ? <small>{fieldErrors.phone}</small> : null}
+              WhatsApp number (optional)
+              <input id="ck-phone" className={fieldErrors.phone ? "is-bad" : undefined} type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" placeholder="10-digit mobile number" />
+              {fieldErrors.phone ? <small>{fieldErrors.phone}</small> : <small className="ck-hint-line">Only to send you the link. We never message your guests.</small>}
             </label>
           </div>
-          <div className="ck-desk-coupon">
-            <p className="ck-label">Coupon</p>
+          <details className="ck-coupon-box" open={Boolean(applied || couponError) || undefined}>
+            <summary>Have a coupon code?</summary>
             {couponRow}
-          </div>
-          <p className="ck-label">Pay with<span className="ck-hint">chosen on the next step</span></p>
-          <div className="ck-methods">
-            <div><b>UPI</b><small>GPay, PhonePe, Paytm</small></div>
-            <div><b>Card</b><small>Visa, Mastercard, RuPay</small></div>
-            <div><b>Netbanking</b><small>All major banks</small></div>
-          </div>
+          </details>
+          {total ? (
+            <>
+              <p className="ck-label">Pay with<span className="ck-hint">chosen on the next step</span></p>
+              <div className="ck-methods">
+                <div><b>UPI</b><small>GPay, PhonePe, Paytm</small></div>
+                <div><b>Card</b><small>Visa, Mastercard, RuPay</small></div>
+                <div><b>Netbanking</b><small>All major banks</small></div>
+              </div>
+            </>
+          ) : null}
           <p className="ck-label">What you get</p>
           <ul className="ck-gets">
             <li>Unlimited guests</li>
@@ -600,18 +612,17 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
           <div className="ck-lines">
             <div><span>Template</span><span>{rupees(listPrice)}</span></div>
             {applied ? <div><span>Coupon {applied.code}</span><span>− {rupees(saved)}</span></div> : null}
-            <div className="is-soft"><span>GST included</span><span>{rupees(total * 18 / 118)}</span></div>
+            {total ? <div className="is-soft"><span>GST included</span><span>{rupees(total * 18 / 118)}</span></div> : null}
             <div className="is-total"><span>Total</span><span>{rupees(total)}</span></div>
           </div>
           </div>
           <div className="ck-edge" aria-hidden="true" />
-          <div className="ck-mobile-coupon">{couponRow}</div>
+          {error ? <p className="ck-alert" role="alert">{error}</p> : null}
           <button type="submit" className="ck-pay ck-pay-desk" disabled={submitting || serverHold?.kind === "support"}>
             <span>{submitting ? <Spinner tone="paper" /> : null}{payLabel}</span>
             <b aria-hidden="true"><ArrowIcon /></b>
           </button>
-          <p className="ck-trust"><span>Razorpay secure</span><span>Live instantly</span><span>Free edits</span></p>
-          {error ? <p className="ck-alert" role="alert">{error}</p> : null}
+          {total ? <p className="ck-trust"><span>Razorpay secure</span><span>Live instantly</span><span>Free edits</span></p> : <p className="ck-trust"><span>No payment needed</span><span>Live instantly</span><span>Free edits</span></p>}
         </aside>
       </div>
 
@@ -620,7 +631,7 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
           <span>{submitting ? <Spinner tone="paper" /> : null}{payLabel}</span>
           <b aria-hidden="true"><ArrowIcon /></b>
         </button>
-        <p>UPI · Cards · Netbanking · Wallets</p>
+        <p>{total ? "UPI · Cards · Netbanking · Wallets" : "No payment needed with this coupon."}</p>
       </footer>
     </form>
   );

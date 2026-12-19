@@ -10,36 +10,6 @@ import { ArrowIcon } from "./shell/marks";
 import "../pages/auth.css";
 import "./welcome-signin.css";
 
-const SEEN_KEY = "invitesready.welcome-auth";
-
-function seenWelcome() {
-  try {
-    return localStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return true;
-  }
-}
-
-function markWelcomeSeen() {
-  try {
-    localStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    /* A browser that blocks storage still lets the visitor close the dialog. */
-  }
-}
-
-function skipWelcome(pathname: string) {
-  return (
-    pathname === "/login" ||
-    pathname === "/unauthorized" ||
-    pathname.startsWith("/i/") ||
-    pathname.startsWith("/embed/") ||
-    pathname.startsWith("/admin") ||
-    pathname.startsWith("/create") ||
-    pathname.startsWith("/design-check")
-  );
-}
-
 export function WelcomeSignIn() {
   const { ready, signedIn } = useSession();
   const { pathname } = useLocation();
@@ -56,11 +26,7 @@ export function WelcomeSignIn() {
   const login = mode === "login";
 
   useEffect(() => {
-    if (!ready || signedIn || skipWelcome(pathname) || seenWelcome()) {
-      setOpen(false);
-      return;
-    }
-    setOpen(true);
+    setOpen(false);
   }, [ready, signedIn, pathname]);
 
   useEffect(() => {
@@ -93,13 +59,11 @@ export function WelcomeSignIn() {
   }, [open]);
 
   function close() {
-    markWelcomeSeen();
     setOpen(false);
   }
 
   async function finish() {
     const person = await getHost().catch(() => null);
-    markWelcomeSeen();
     if (person?.admin && !window.location.pathname.startsWith("/create")) {
       window.location.assign("/admin");
       return;
