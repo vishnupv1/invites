@@ -1280,12 +1280,22 @@ body:has(.ed-root.is-expanded) .cg-bar {
 }
 .ed-check-fix:hover { background: #5C1A22; color: #fffaf4; }
 .ed-check-fix:active { background: #4A151C; color: #fffaf4; }
-.ed-check-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ed-check-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 .ed-keep {
-  min-height: 44px;
+  width: 100%;
+  min-height: 54px;
   padding: 0 16px;
-  border: 0;
-  background: transparent;
+  border: 1.5px solid #5C1A22;
+  border-radius: 999px;
+  background: #fffaf4;
+  color: #5C1A22;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
 }
+.ed-keep:hover { background: #f6e4ea; }
+.ed-keep:active { background: #eadfce; }

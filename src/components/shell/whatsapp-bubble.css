@@ -28,7 +28,8 @@
 }
 
 body:has(.ed-root.is-expanded) .wa-bubble,
-body:has(.ed-root.is-guest-preview) .wa-bubble {
+body:has(.ed-root.is-guest-preview) .wa-bubble,
+body:has(.ed-modal) .wa-bubble {
   display: none;
 }
 
