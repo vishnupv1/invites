@@ -7,24 +7,25 @@
   place-items: center;
   width: 56px;
   height: 56px;
-  border-radius: 50%;
-  background: #25d366;
-  color: #fff;
-  box-shadow: 0 10px 24px rgba(18, 80, 42, 0.28);
+  background: transparent;
   text-decoration: none;
 }
 
 .wa-bubble:hover {
-  background: #1ebe5d;
+  transform: scale(1.04);
 }
 
 .wa-bubble:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid #25d366;
   outline-offset: 3px;
+  border-radius: 50%;
 }
 
-.wa-bubble svg {
+.wa-bubble img {
   display: block;
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 8px 16px rgba(18, 80, 42, 0.28));
 }
 
 body:has(.ed-root.is-expanded) .wa-bubble,
