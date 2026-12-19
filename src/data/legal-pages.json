@@ -40,7 +40,7 @@
       },
       {
         "type": "p",
-        "text": "We use Google Analytics to see which pages are visited. Google may set cookies and receive your IP address and the page address. We use Google Ads to measure purchases after a paid publish: Google may receive the amount paid, the currency, and the payment identifier. We also use the Meta Pixel to measure visits from Meta ads. Meta may set a cookie and receive the page address. You can block these cookies in your browser. We use these visits to understand the site and to measure advertising."
+        "text": "We use Google Analytics to see which pages are visited. Google may set cookies and receive your IP address and the page address. We use Google Ads to measure purchases after a paid publish: Google may receive the amount paid, the currency, and the payment identifier. We also use the Meta Pixel to measure visits and purchases from Meta ads. Meta may set a cookie and receive the page address. After a paid publish, Meta may also receive the amount paid, the currency, and the payment identifier. You can block these cookies in your browser. We use these visits to understand the site and to measure advertising."
       },
       {
         "type": "h2",
@@ -56,7 +56,7 @@
       },
       {
         "type": "p",
-        "text": "People with the invitation link can see the invitation and, if you turn replies on, can submit a reply. Razorpay processes the payment. Google processes analytics and Ads conversion measurement. Meta processes the pixel. We host the site and its database so the product can run."
+        "text": "People with the invitation link can see the invitation and, if you turn replies on, can submit a reply. Razorpay processes the payment. Google processes analytics and Ads conversion measurement. Meta processes the pixel and purchase measurement. We host the site and its database so the product can run."
       }
     ]
   },

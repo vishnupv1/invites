@@ -1,11 +1,12 @@
 import { outcomeEvent, saveDraftEvent } from "./funnel-events.ts";
 import { adsPurchaseConversion, googleAdsId } from "./google-ads.ts";
+import { metaPixelId, metaPurchaseEvent } from "./meta-pixel.ts";
 import { purchaseEventKey } from "./purchase-event-key.ts";
 
 const env = import.meta.env ?? {};
 const measurementId = String(env.VITE_GA_MEASUREMENT_ID || "").trim();
 const adsId = googleAdsId(env.VITE_GOOGLE_ADS_ID);
-const pixelId = String(env.VITE_META_PIXEL_ID || "1134319392613426").trim();
+const pixelId = metaPixelId(env.VITE_META_PIXEL_ID);
 const INTERNAL_KEY = "invitesready.internal";
 
 type MetaPixel = {
@@ -30,6 +31,7 @@ let initialized = false;
 let blocked = false;
 let lastPage: string | undefined;
 let internal = false;
+let htmlPixelPageView = false;
 
 const PERSONAL = new Set(["email", "phone", "name", "guest", "guest_name", "host_name", "full_name", "first_name", "last_name"]);
 
@@ -113,7 +115,11 @@ function initialize() {
 }
 
 function installMetaPixel() {
-  if (!pixelId || window.fbq) return;
+  if (!pixelId) return;
+  if (window.fbq) {
+    htmlPixelPageView = true;
+    return;
+  }
   const fbq = function (this: MetaPixel) {
     // Meta's loader reads the special arguments object, same as gtag.
     // eslint-disable-next-line prefer-rest-params
@@ -200,7 +206,8 @@ export function trackPageView(page: string, title: string, pageType?: string) {
   };
   if (pageType) params.page_type = pageType;
   window.gtag("event", "page_view", withTraffic(params));
-  trackMeta("PageView");
+  if (htmlPixelPageView) htmlPixelPageView = false;
+  else trackMeta("PageView");
 }
 
 export function trackNamesEntered() {
@@ -310,15 +317,16 @@ export function trackPurchase(params: {
     items: params.items,
   });
   if (firstPurchase) {
-    trackMeta("Purchase", {
-      currency: params.currency,
-      value: params.value,
-      content_ids: [params.templateId],
-      content_name: params.templateName,
-      content_type: "product",
-    }, params.transactionId);
+    trackMetaPurchase(params.value, params.currency, params.transactionId);
     trackAdsPurchase(params.value, params.currency, params.transactionId);
   }
+}
+
+function trackMetaPurchase(value: number, currency: string, transactionId?: string) {
+  initialize();
+  const event = metaPurchaseEvent({ value, currency, transactionId });
+  if (!event) return;
+  trackMeta("Purchase", { value: event.value, currency: event.currency }, event.eventId);
 }
 
 function trackAdsPurchase(value: number, currency: string, transactionId?: string) {

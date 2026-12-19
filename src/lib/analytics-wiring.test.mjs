@@ -30,6 +30,11 @@ function named(command, name) {
   return dataLayer.filter((entry) => entry[0] === command && (!name || entry[1] === name));
 }
 
+function metaNamed(name) {
+  const queue = globalThis.window.fbq?.queue ?? [];
+  return [...queue].map((entry) => Array.from(entry)).filter((entry) => entry[0] === "track" && (!name || entry[1] === name));
+}
+
 const allowedKeys = new Set([
   "page_path",
   "page_location",
@@ -78,6 +83,8 @@ test("tracked events follow the funnel rules and stay free of personal fields", 
   analytics.trackPageView("/browse", "Templates | InvitesReady");
   analytics.trackPageView("/create/gazal", "Design your invitation | InvitesReady");
   assert.equal(named("event", "page_view").length, 3);
+  assert.equal(metaNamed("PageView").length, 3);
+  assert.deepEqual(Array.from(globalThis.window.fbq.queue[0]), ["init", "1134319392613426"]);
 
   analytics.trackTemplatePreview({ id: "gazal", name: "Gazal" });
   analytics.trackTemplatePreview({ id: "gazal", name: "Gazal" });
@@ -130,6 +137,13 @@ test("tracked events follow the funnel rules and stay free of personal fields", 
     transaction_id: "pay_test",
   });
   assert.equal(named("event", "conversion").length, 1);
+  assert.deepEqual(metaNamed("Purchase")[0], [
+    "track",
+    "Purchase",
+    { value: 499, currency: "INR" },
+    { eventID: "pay_test" },
+  ]);
+  assert.equal(metaNamed("Purchase").length, 1);
 
   analytics.trackPurchase({
     templateId: "inland",
@@ -141,6 +155,7 @@ test("tracked events follow the funnel rules and stay free of personal fields", 
   });
   assert.equal(named("event", "purchase").length, 2);
   assert.equal(named("event", "conversion").length, 1);
+  assert.equal(metaNamed("Purchase").length, 1);
 
   analytics.trackSignUp("email");
   analytics.trackLogin("email");
