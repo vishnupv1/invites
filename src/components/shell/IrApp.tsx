@@ -19,7 +19,7 @@ export function IrApp({ children }: { children: ReactNode }) {
         entry.target.classList.add("is-in");
         observer.unobserve(entry.target);
       });
-    }, { root: null, threshold: 0.18 });
+    }, { root: null, threshold: 0 });
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
