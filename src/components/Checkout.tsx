@@ -344,6 +344,7 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
         }
         const coupon = finished.coupon || undefined;
         const paymentId = "paymentId" in finished ? finished.paymentId : "";
+        const recoveryId = paymentId || (serverHold.kind === "captured" ? serverHold.attemptId : "");
         forgetCapturedPayment(sessionStorage);
         setCaptured(null);
         setServerHold(null);
@@ -353,7 +354,7 @@ export function Checkout({ template, detail, onClose, onPurchased, onEntitled, o
           templateName: template.name,
           value: finished.amount / 100,
           currency: finished.currency || "INR",
-          transactionId: paymentId || undefined,
+          transactionId: recoveryId || undefined,
           coupon,
           items: checkoutItems(finished.amount / 100),
         });

@@ -1,8 +1,10 @@
 import { outcomeEvent, saveDraftEvent } from "./funnel-events.ts";
+import { adsPurchaseConversion, googleAdsId } from "./google-ads.ts";
 import { purchaseEventKey } from "./purchase-event-key.ts";
 
 const env = import.meta.env ?? {};
 const measurementId = String(env.VITE_GA_MEASUREMENT_ID || "").trim();
+const adsId = googleAdsId(env.VITE_GOOGLE_ADS_ID);
 const pixelId = String(env.VITE_META_PIXEL_ID || "1134319392613426").trim();
 const INTERNAL_KEY = "invitesready.internal";
 
@@ -65,6 +67,20 @@ function withTraffic<T extends Record<string, unknown>>(params?: T) {
   return { ...params, traffic_type: "internal" };
 }
 
+function gtagScriptLoaded() {
+  return Boolean(document.querySelector?.('script[src*="googletagmanager.com/gtag/js"]'));
+}
+
+function installGtag() {
+  window.dataLayer = window.dataLayer ?? [];
+  if (typeof window.gtag === "function") return;
+  window.gtag = function gtag() {
+    // Google's script only accepts the special arguments object, not a normal array.
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
+  };
+}
+
 function initialize() {
   if (initialized) return;
   initialized = true;
@@ -73,23 +89,24 @@ function initialize() {
     return;
   }
   rememberInternalTraffic();
+  installGtag();
 
-  window.dataLayer = window.dataLayer ?? [];
-  window.gtag = function gtag() {
-    // Google's script only accepts the special arguments object, not a normal array.
-    // eslint-disable-next-line prefer-rest-params
-    window.dataLayer.push(arguments);
-  };
-
-  if (measurementId) {
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-    document.head.appendChild(script);
-    window.gtag("js", new Date());
-    const config: Record<string, unknown> = { send_page_view: false };
-    if (internal) config.traffic_type = "internal";
-    window.gtag("config", measurementId, config);
+  const tagId = measurementId || adsId;
+  if (tagId) {
+    const alreadyLoaded = gtagScriptLoaded();
+    if (!alreadyLoaded) {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${tagId}`;
+      document.head.appendChild(script);
+      window.gtag("js", new Date());
+    }
+    if (measurementId) {
+      const config: Record<string, unknown> = { send_page_view: false };
+      if (internal) config.traffic_type = "internal";
+      window.gtag("config", measurementId, config);
+    }
+    if (adsId && !alreadyLoaded) window.gtag("config", adsId);
     if (internal) window.gtag("set", { traffic_type: "internal" });
   }
   installMetaPixel();
@@ -300,7 +317,16 @@ export function trackPurchase(params: {
       content_name: params.templateName,
       content_type: "product",
     }, params.transactionId);
+    trackAdsPurchase(params.value, params.currency, params.transactionId);
   }
+}
+
+function trackAdsPurchase(value: number, currency: string, transactionId?: string) {
+  initialize();
+  if (blocked || internal || !adsId) return;
+  const payload = adsPurchaseConversion({ adsId, value, currency, transactionId });
+  if (!payload) return;
+  window.gtag("event", "conversion", payload);
 }
 
 export function trackGuestCtaClick(templateName?: string) {

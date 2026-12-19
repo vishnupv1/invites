@@ -15,6 +15,9 @@ globalThis.document = {
   createElement() {
     return {};
   },
+  querySelector() {
+    return null;
+  },
 };
 globalThis.window = {
   location: { href: "http://127.0.0.1:5173/create/gazal", search: "" },
@@ -42,6 +45,7 @@ const allowedKeys = new Set([
   "item_name",
   "price",
   "transaction_id",
+  "send_to",
   "coupon",
   "error_code",
   "method",
@@ -66,7 +70,8 @@ function assertAllowed(payload, label) {
 
 test("tracked events follow the funnel rules and stay free of personal fields", () => {
   analytics.trackPageView("/create/gazal", "Design your invitation | InvitesReady");
-  assert.equal(named("config").length, 0);
+  assert.equal(named("config", "AW-18497771629").length, 1);
+  assert.equal(named("config").filter((entry) => String(entry[1]).startsWith("G-")).length, 0);
 
   analytics.trackPageView("/create/gazal", "Design your invitation | InvitesReady");
   assert.equal(named("event", "page_view").length, 1);
@@ -118,6 +123,24 @@ test("tracked events follow the funnel rules and stay free of personal fields", 
     items: [{ item_id: "shaadi", item_name: "Shaadi", price: 499 }],
   });
   assert.equal(named("event", "purchase").length, 1);
+  assert.deepEqual(named("event", "conversion")[0][2], {
+    send_to: "AW-18497771629/qf7jCLO72M8dEO2wtvRE",
+    value: 499,
+    currency: "INR",
+    transaction_id: "pay_test",
+  });
+  assert.equal(named("event", "conversion").length, 1);
+
+  analytics.trackPurchase({
+    templateId: "inland",
+    templateName: "Inland",
+    value: 0,
+    currency: "INR",
+    coupon: "FREE100",
+    items: [{ item_id: "inland", item_name: "Inland", price: 0 }],
+  });
+  assert.equal(named("event", "purchase").length, 2);
+  assert.equal(named("event", "conversion").length, 1);
 
   analytics.trackSignUp("email");
   analytics.trackLogin("email");
