@@ -1,4 +1,4 @@
-import { sampleFor } from "../data/templates";
+import { sampleFor, usesField } from "../data/templates";
 import type { InviteFields, Template } from "../types";
 
 export type PublishCheck = {
@@ -22,20 +22,24 @@ export function publishChecks(template: Template, fields: InviteFields): Publish
   const checks: PublishCheck[] = [
     {
       ok: filled(fields.names) && !same(fields.names, sample.names),
-      text: "Your names, not the sample names",
+      text: template.id === "christmas" ? "Your name, not the sample name" : "Your names, not the sample names",
       tab: "Details",
     },
-    {
+  ];
+  if (usesField(template, "date")) {
+    checks.push({
       ok: filled(fields.date),
       text: "A date for the celebration",
       tab: "Functions",
-    },
-    {
+    });
+  }
+  if (template.meta.components.some((item) => item.id === "ceremony")) {
+    checks.push({
       ok: filled(fields.venue) && !same(fields.venue, sample.venue),
       text: "A real venue, not the sample venue",
       tab: "Functions",
-    },
-  ];
+    });
+  }
   if (wantsPhoto) {
     checks.push({
       ok: photos.length > 0,

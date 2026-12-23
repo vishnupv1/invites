@@ -50,6 +50,7 @@ import { PeonyInvite } from "./PeonyInvite";
 import { DeepamInvite } from "./DeepamInvite";
 import { RedThreadInvite } from "./RedThreadInvite";
 import { BetterTogetherInvite } from "./BetterTogetherInvite";
+import { ChristmasInvite } from "./ChristmasInvite";
 import { WeddingRideInvite } from "./WeddingRideInvite";
 import { StarryFairytaleInvite } from "./StarryFairytaleInvite";
 import { PeaceInvite } from "./PeaceInvite";
@@ -499,6 +500,9 @@ export function InviteSite({
   }
   if (template.style === "bettertogether") {
     return <BetterTogetherInvite fields={fields} onReply={onReply} />;
+  }
+  if (template.style === "christmas") {
+    return <ChristmasInvite fields={fields} />;
   }
   if (template.style === "raas") {
     return <RaasInvite fields={fields} onReply={onReply} />;

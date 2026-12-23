@@ -44,6 +44,12 @@
     }
   },
   "templates": {
+    "christmas": {
+      "heading": "Christmas Wish greeting",
+      "title": "Christmas Wish – Digital Christmas Greeting | InvitesReady",
+      "description": "Santa opens onto a Christmas wish, a snowy cottage, and a card for someone special. Share on WhatsApp. Free.",
+      "lead": "Santa, a snowy cottage, and a Christmas wish written for someone special."
+    },
     "bettertogether": {
       "heading": "Better Together wedding invitation",
       "title": "Better Together – Garden Wedding Invitation | InvitesReady",

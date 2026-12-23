@@ -2,11 +2,15 @@ export function templateFacts(template, phrase, occasions) {
   const languages = phrase?.languages?.length ? phrase.languages : ["English"];
   const multi = Boolean(template.meta?.reception) || ["shaadi", "lotus", "lotusengage"].includes(template.id)
     || (template.meta?.components || []).some((item) => item.id === "programme" || item.id === "reception");
+  const components = template.meta?.components || [];
+  const has = (id) => components.some((item) => item.id === id);
+  const hasRsvp = has("rsvp");
+  const hasVenue = has("ceremony") || Boolean(template.asks?.location);
   const included = [
-    "An opening guests tap to reveal the invitation",
-    "Your names, date, and venue",
-    multi ? "Several functions, each with its own time and place" : "One gathering with RSVP",
-    "Guests reply in the browser, with no app",
+    hasRsvp ? "An opening guests tap to reveal the invitation" : "A greeting that opens in the browser",
+    hasVenue ? "Your names, date, and venue" : template.id === "christmas" ? "Your name, greeting, and wish" : "Your names, greeting, and message",
+    hasRsvp ? (multi ? "Several functions, each with its own time and place" : "One gathering with RSVP") : "Ready to share on WhatsApp",
+    hasRsvp ? "Guests reply in the browser, with no app" : null,
     template.asks?.photos ? "Your photos" : null,
     template.asks?.audio ? "Music" : null,
     "Unlimited guests",

@@ -627,7 +627,7 @@ export function Editor({
   const photoShots = template.id === "shaadi" ? shaadiPhotoShots(draft.lines, template.meta.shots) : template.meta.shots;
   const captions = photoNotes(draft.notes, photoShots);
   const themeName = template.meta.themes.find((item) => item.id === model.swatch)?.name ?? "This design";
-  const nameLabel = template.meta.names === "child" ? "Child's name" : template.meta.names === "family" ? "Family name" : "Your name";
+  const nameLabel = template.id === "christmas" ? "Your name" : template.meta.names === "child" ? "Child's name" : template.meta.names === "family" ? "Family name" : "Your name";
   const tabs = TABS.filter((item) => {
     if (item.id === "Music") return true;
     if (item.id === "Functions") return hasComponent(template, "ceremony");
@@ -931,8 +931,9 @@ export function Editor({
       return false;
     }
     const fields = shownFields(current);
-    if (!fields.names.trim() || !fields.date) {
-      const message = "Add the names and a date before publishing.";
+    const needsDate = usesField(template, "date");
+    if (!fields.names.trim() || (needsDate && !fields.date)) {
+      const message = needsDate ? "Add the names and a date before publishing." : "Add your name before publishing.";
       setError(message);
       notify(message, "bad");
       return false;
@@ -1031,6 +1032,10 @@ export function Editor({
     : !signedIn || fromPublic
       ? "/browse"
       : "/templates";
+
+  const liveWhen = usesField(template, "date")
+    ? (draft.date ? formatShortDate(draft.date).toUpperCase() : "Date not set")
+    : (draft.title.trim() || "Merry Christmas");
 
   const editor = (
     <div className={`ed-root ed-shell${embedded ? " ed-embedded" : ""}${sheet ? " ed-sheet" : ""}${!embedded && !signedIn ? " ed-as-guest" : ""}${expanded || guestPreview ? " is-expanded" : ""}${guestPreview ? " is-guest-preview" : ""}`}>
@@ -1139,7 +1144,7 @@ export function Editor({
               <div>
                 <p>{template.name} · {link ? "live" : "draft"}</p>
                 <strong>{draft.names.trim() || template.name}</strong>
-                <span>{draft.date ? formatShortDate(draft.date).toUpperCase() : "Date not set"}</span>
+                <span>{liveWhen}</span>
               </div>
             </div>
           </div>
@@ -1204,9 +1209,10 @@ export function Editor({
           {tab === "Details" ? (
             <div className="ed-stack">
               <div className="ed-intro">
-                <h2>Invitation details</h2>
+                <h2>{template.id === "christmas" ? "Wish details" : "Invitation details"}</h2>
                 <p className="ed-lead">Only the wording this design actually prints.</p>
               </div>
+              {template.id === "christmas" ? null : (
               <div className="ed-field">
                 <span className="ed-label">Occasion</span>
                 <div className="ed-grid-2">
@@ -1217,6 +1223,7 @@ export function Editor({
                   ))}
                 </div>
               </div>
+              )}
               {usesField(template, "names") ? (
                 <div className={couple ? "ed-grid-2" : "ed-field"}>
                   <div className="ed-field">
@@ -1774,7 +1781,7 @@ export function Editor({
           <aside className="ed-proto-livecopy">
             <p>Live preview · {template.name}</p>
             <strong>{draft.names.trim() || template.name}</strong>
-            <span>{draft.date ? formatShortDate(draft.date).toUpperCase() : "Date not set"}</span>
+            <span>{liveWhen}</span>
             <small>This is exactly how it opens on your guests' phones. Change anything on the left and it updates instantly.</small>
           </aside>
           <div className="ed-stage">

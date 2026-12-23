@@ -74,6 +74,15 @@ export const EVENTS: EventDef[] = [
     hostsLabel: "Hosted by",
     titleLabel: "Gathering line",
   },
+  {
+    id: "christmas",
+    label: "Christmas",
+    cardLabel: "Christmas",
+    detailLabel: "",
+    namesLabel: "Your name",
+    hostsLabel: "From",
+    titleLabel: "Greeting",
+  },
 ];
 
 export function getEvent(id: string | undefined) {

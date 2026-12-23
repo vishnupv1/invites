@@ -332,14 +332,16 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
   */
   const sentence = template.description.split(".")[0]?.trim() || template.tagline;
   const blurb = sentence.length > 42 ? `${sentence.slice(0, 40).trim()}…` : sentence;
+  const hasRsvp = template.meta.components.some((item) => item.id === "rsvp");
+  const hasMap = Boolean(template.asks.location) || template.meta.components.some((item) => item.id === "ceremony");
   const included = [
-    "Animated opening",
+    hasRsvp ? "Animated opening" : "A greeting to open",
     "Unlimited guests",
-    isMultiFunction(template) ? "Several functions, each with RSVP" : "One gathering with RSVP",
-    "Maps and directions",
-    template.asks.photos || template.asks.audio ? "Your photos and music" : "The details guests need",
-    "Free edits forever",
-  ];
+    hasRsvp ? (isMultiFunction(template) ? "Several functions, each with RSVP" : "One gathering with RSVP") : "Share on WhatsApp",
+    hasMap ? "Maps and directions" : template.id === "christmas" ? "A wish for someone special" : "The details guests need",
+    template.asks.photos || template.asks.audio ? "Your photos and music" : "Free edits forever",
+    hasMap || template.asks.photos || template.asks.audio ? "Free edits forever" : null,
+  ].filter((item): item is string => Boolean(item));
 
   return (
     <IrApp>
@@ -396,7 +398,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
         </ul>
         <div className="ir-detail-cta">
           <PrimaryButton href={createTo}>Try it with your names</PrimaryButton>
-          <p>{PRICE_LINE}</p>
+          <p>{template.free ? "Free to design, preview, and publish. Guests never pay." : PRICE_LINE}</p>
         </div>
         <TemplateFacts template={template} occasions={occasionTopics.map((item) => item.label)} />
         <details className="ir-detail-more">

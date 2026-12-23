@@ -26,7 +26,7 @@ function editedLabel(iso: string) {
 
 function eventMeta(invite: SavedInvite) {
   const event = invite.event ? getEvent(invite.event)?.label : "";
-  return [event, formatShortDate(invite.date), invite.venue].filter(Boolean).join(" · ");
+  return [event, invite.date ? formatShortDate(invite.date) : "", invite.venue].filter(Boolean).join(" · ");
 }
 
 export function LibraryPane({ view }: { view: View }) {
@@ -120,7 +120,7 @@ export function LibraryPane({ view }: { view: View }) {
             />
             <div>
               <span className="rsvp-pill yes">{invite.status !== "live" ? "Draft" : invite.date && new Date(`${invite.date}T00:00:00`) < new Date(new Date().toDateString()) ? "Ended" : "Live"}</span>
-              <b>{invite.names || "Untitled event"}</b>
+              <b>{invite.names || "Untitled"}</b>
               {eventMeta(invite) ? <small>{eventMeta(invite)}</small> : null}
               <div className="rsvp-lib-actions">
                 {pending === invite.id ? null : (

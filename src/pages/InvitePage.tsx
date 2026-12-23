@@ -25,7 +25,9 @@ export function InvitePage() {
   useEffect(() => {
     if (!loaded?.fields.names) return;
     document.title = `${loaded.fields.names} | InvitesReady`;
-    const description = [loaded.fields.date, loaded.fields.venue].filter(Boolean).join(" · ") || "Open the invitation and reply on the page.";
+    const description = loaded.template.id === "christmas"
+      ? (loaded.fields.message || loaded.fields.title || "Open the Christmas wish.")
+      : [loaded.fields.date, loaded.fields.venue].filter(Boolean).join(" · ") || "Open the invitation and reply on the page.";
     const set = (attribute: "name" | "property", key: string, value: string) => {
       let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
       if (!tag) {

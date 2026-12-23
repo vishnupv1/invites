@@ -5,7 +5,8 @@ export type EventId =
   | "anniversary"
   | "engagement"
   | "housewarming"
-  | "baptism";
+  | "baptism"
+  | "christmas";
 
 export type InviteFields = {
   event: EventId;
@@ -155,7 +156,8 @@ export type TemplateStyle =
   | "peony"
   | "deepam"
   | "redthread"
-  | "bettertogether";
+  | "bettertogether"
+  | "christmas";
 
 export type Template = {
   id: string;

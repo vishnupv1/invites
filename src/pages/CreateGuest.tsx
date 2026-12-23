@@ -11,7 +11,7 @@ import { hold, SmartButton, Spinner } from "../components/Loader";
 import { Notice, type NoticeTone } from "../components/Notice";
 import { Checkout } from "../components/Checkout";
 import { EVENTS } from "../data/events";
-import { TEMPLATES, formatPrice, sampleFor, withCatalogMeta } from "../data/templates";
+import { TEMPLATES, formatPrice, sampleFor, usesField, withCatalogMeta } from "../data/templates";
 import { Editor } from "./Editor";
 import { trackFirstEdit, trackLogin, trackPublish, trackSaveDraft, trackShareWhatsApp, trackSignUp, trackStartDesign } from "../lib/analytics";
 import { guestInviteUrl, whatsAppShareHref } from "../lib/share";
@@ -32,6 +32,7 @@ const BLURB: Record<string, string> = {
   baptism: "Naming and christening",
   anniversary: "Milestones together",
   reception: "The evening after",
+  christmas: "A wish to send",
 };
 const OCCASION_ICONS: Record<string, LucideIcon> = {
   marriage: Gem,
@@ -283,9 +284,12 @@ export function CreateGuest() {
   const previewNames = typedNames || "Your names";
   const previewWhen = date ? `${formatLongDate(date)}${time ? ` · ${formatTime(time)}` : ""}` : "Date and time";
   const shownNames = editorSummary.names.trim() || previewNames;
-  const shownWhen = editorSummary.date
-    ? `${formatLongDate(editorSummary.date)}${editorSummary.time ? ` · ${formatTime(editorSummary.time)}` : ""}`
-    : previewWhen;
+  const needsDate = Boolean(template && usesField(template, "date"));
+  const shownWhen = !needsDate
+    ? (template?.name ?? "Christmas Wish")
+    : editorSummary.date
+      ? `${formatLongDate(editorSummary.date)}${editorSummary.time ? ` · ${formatTime(editorSummary.time)}` : ""}`
+      : previewWhen;
   const ownsTemplate = Boolean(template && (adminTest || template.free || owned.includes(template.id) || library.owns(template.id, template.free)));
   const link = liveCode ? guestInviteUrl(liveCode, template?.id) : "";
 
@@ -398,7 +402,7 @@ export function CreateGuest() {
     const summaryNames = editorSummary.names.trim();
     const summaryDate = editorSummary.date;
     if (!summaryNames && (!name1.trim() || (two && !name2.trim()))) return notify("Add the names before you publish.", "warn");
-    if (!summaryDate && !date) return notify("Add the date before you publish.", "warn");
+    if (needsDate && !summaryDate && !date) return notify("Add the date before you publish.", "warn");
     setBusy(true);
     setPubPhase("loading");
     try {
@@ -415,7 +419,7 @@ export function CreateGuest() {
       if (!savedInvite) {
         const id = await draftOnThisAccount();
         if (!id) {
-          notify("Add the names and a date before you publish.", "warn");
+          notify(needsDate ? "Add the names and a date before you publish." : "Add the names before you publish.", "warn");
           return;
         }
         savedInvite = await publishSaved(id);

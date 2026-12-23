@@ -1,4 +1,10 @@
 {
+  "christmas": {
+    "style": "Snowy cottage",
+    "occasion": "Christmas",
+    "languages": ["English"],
+    "hook": "with Santa opening onto a snowy cottage and a wish card"
+  },
   "bettertogether": {
     "style": "Garden path",
     "occasion": "Wedding",

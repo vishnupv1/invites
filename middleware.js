@@ -47,7 +47,9 @@ function inviteCopy(invite) {
     ? parsed.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
     : date;
   const title = `${names} | InvitesReady`;
-  const description = [when, venue].filter(Boolean).join(" · ") || "Open the invitation and reply on the page.";
+  const description = invite.templateId === "christmas"
+    ? String(fields.message || fields.title || "Open the Christmas wish.").trim()
+    : [when, venue].filter(Boolean).join(" · ") || "Open the invitation and reply on the page.";
   return { title, description, image: photoUrl(fields, invite.templateId), names };
 }
 

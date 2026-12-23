@@ -8,6 +8,7 @@ const META = catalogMeta as Record<string, TemplateMeta>;
 
 /** When each design was first added. Newer dates sort first in every catalog. */
 const TEMPLATE_CREATED: Record<string, string> = {
+  christmas: "2026-12-23T10:04:00+05:30",
   bettertogether: "2026-12-07T23:27:00+05:30",
   redthread: "2026-12-07T19:11:00+05:30",
   lotusengage: "2026-12-03T23:00:00+05:30",
@@ -97,6 +98,33 @@ function sample(
 }
 
 export const TEMPLATES: Template[] = [
+  {
+    id: "christmas",
+    name: "Christmas Wish",
+    style: "christmas",
+    price: 0,
+    free: true,
+    events: ["christmas"],
+    tagline: "Christmas",
+    description: "Santa opens onto a Christmas wish, a snowy cottage, and a card for someone special.",
+    asks: { photos: 0, audio: false, location: false },
+    meta: META.christmas,
+    samples: {
+      christmas: sample("christmas", {
+        hosts: "With love, always",
+        names: "Meera",
+        title: "Merry Christmas",
+        detail: "",
+        date: "",
+        time: "",
+        venue: "",
+        address: "",
+        message: "May your heart be light, your home be happy, and your new year sparkle with beautiful possibilities.",
+        dress: "",
+        rsvpBy: "",
+      }),
+    },
+  },
   {
     id: "bettertogether",
     name: "Better Together",
