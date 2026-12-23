@@ -199,7 +199,7 @@ function GuestPreview({ template, fields, swatch, lang }: { template: Template; 
     case "peace":
       return <PeaceInvite fields={fields} theme={peaceThemeOf(swatch)} demo />;
     default:
-      return <InviteView template={template} fields={fields} />;
+      return <InviteView template={template} fields={fields} live={template.style === "christmas"} />;
   }
 }
 

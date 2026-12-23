@@ -4,6 +4,7 @@ import type { InviteFields } from "../types";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import { InstagramLink } from "./InstagramLink";
+import { FallingSnow } from "./shell/FallingSnow";
 import "./christmas.css";
 
 const ART = {
@@ -54,7 +55,7 @@ export function ChristmasInvite({ fields, quiet = false }: { fields: InviteField
 
   return (
     <article className={`xm${quiet ? " is-quiet" : ""}${opened ? " is-open" : ""}`}>
-      {quiet ? null : <div className="xm-snow" aria-hidden="true" />}
+      {quiet ? null : <FallingSnow fixed />}
 
       {opened ? (
         <>

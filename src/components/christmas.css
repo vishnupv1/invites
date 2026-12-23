@@ -229,33 +229,10 @@ html.ir-embed .xm-sec { min-height: 844px; }
   font-size: 12px;
 }
 .xm-close footer a { color: var(--pine); }
-.xm-snow {
-  pointer-events: none;
-  position: sticky;
-  top: 0;
-  height: 0;
-  z-index: 3;
-}
-.xm-snow::before, .xm-snow::after {
-  content: "";
-  position: fixed;
-  inset: -20% 0 0;
-  background-image: radial-gradient(2px 2px at 20% 30%, #fff 40%, transparent 60%),
-    radial-gradient(2px 2px at 70% 10%, #fff 40%, transparent 60%),
-    radial-gradient(1.5px 1.5px at 40% 70%, #fff 40%, transparent 60%),
-    radial-gradient(2px 2px at 85% 55%, #fff 40%, transparent 60%);
-  background-size: 180px 220px;
-  opacity: 0.55;
-  animation: xm-fall 14s linear infinite;
-}
-.xm-snow::after { opacity: 0.3; animation-duration: 20s; background-size: 240px 280px; }
-@keyframes xm-fall { to { transform: translateY(18%); } }
 @media (prefers-reduced-motion: reduce) {
-  .xm-snow { display: none; }
   .xm-hold, .xm-hold.is-opening .xm-gift-lid { animation: none; }
   .xm-hold.is-opening .xm-gift-lid { opacity: 0; }
 }
-html.ir-embed-still .xm-snow { display: none; }
 html.ir-embed-still .xm-gate,
 html.ir-embed-card .xm-gate {
   justify-content: flex-start;

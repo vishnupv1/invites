@@ -1904,7 +1904,7 @@ export function Editor({
                   ) : template.style === "peace" ? (
                     <PeaceInvite fields={previewFields} theme={peaceThemeOf(model.swatch)} allowMusic={model.sections.find((item) => item.id === "music")?.on !== false} />
                   ) : (
-                    <InviteView template={template} fields={previewFields} />
+                    <InviteView template={template} fields={previewFields} live={template.style === "christmas"} />
                   )}
                 </div>
                 {previewFields.audio ? <SongControl src={previewFields.audio} autoplay={false} /> : null}

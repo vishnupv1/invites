@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { InviteView } from "../components/InviteView";
 import { DesktopNav } from "../components/shell/DesktopNav";
 import { FallingDots } from "../components/shell/FallingDots";
+import { FallingSnow } from "../components/shell/FallingSnow";
 import { IrApp } from "../components/shell/IrApp";
 import { PhoneFrame } from "../components/shell/PhoneFrame";
 import { PrimaryButton } from "../components/shell/PrimaryButton";
@@ -221,6 +222,7 @@ export function Home({ focus }: { focus?: string }) {
         <DesktopNav tone="burgundy" />
         <header className="ir-hero">
           <FallingDots />
+          <FallingSnow fixed />
           <div className="ir-hero-main">
             <div className="ir-hero-copy">
               <p className="ir-overline ir-hero-kicker">Digital wedding invitations</p>

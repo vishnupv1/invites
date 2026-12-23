@@ -1,0 +1,31 @@
+.ir-snow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+}
+.ir-snow.is-fixed {
+  position: fixed;
+  z-index: 8;
+}
+.ir-detail-frame .ir-snow.is-fixed,
+.ir-preview-stage .ir-snow.is-fixed,
+.ed-frame .ir-snow.is-fixed {
+  position: absolute;
+  z-index: 3;
+}
+.ir-snow img {
+  position: absolute;
+  top: -12%;
+  height: auto;
+  opacity: 0.96;
+  animation: ir-snow-fall 10s linear infinite;
+}
+@keyframes ir-snow-fall {
+  from { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+  to { transform: translate3d(var(--drift, 12px), 118vh, 0) rotate(280deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ir-snow { display: none; }
+}
