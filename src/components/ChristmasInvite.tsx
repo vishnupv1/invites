@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { InviteFields } from "../types";
 import { useFonts } from "../lib/fonts";
@@ -21,7 +21,8 @@ const ART = {
 };
 
 export function ChristmasInvite({ fields, quiet = false }: { fields: InviteFields; quiet?: boolean }) {
-  useFonts("Inspiration", "Caramel", "Great Vibes", "Cormorant Garamond", "Cinzel Decorative");
+  useFonts("Inspiration", "Caramel", "Nunito", "Great Vibes", "Cormorant Garamond", "Cinzel Decorative");
+  const rootRef = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<"closed" | "opening" | "wish">("closed");
   const opened = phase === "wish";
   const sender = fields.names.trim() || fields.hosts.trim() || "With love";
@@ -40,6 +41,44 @@ export function ChristmasInvite({ fields, quiet = false }: { fields: InviteField
     return () => window.clearTimeout(id);
   }, [phase]);
 
+  useEffect(() => {
+    if (!opened) return;
+    const root = rootRef.current;
+    if (!root) return;
+    const sections = [...root.querySelectorAll<HTMLElement>(".xm-sec")];
+    const reduce = quiet || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      sections.forEach((section) => section.classList.add("is-in"));
+      return;
+    }
+    let scroller: HTMLElement | Window = window;
+    const mark = () => {
+      const viewBottom = scroller instanceof Window ? window.innerHeight : scroller.getBoundingClientRect().bottom;
+      for (const section of sections) {
+        if (section.classList.contains("is-in")) continue;
+        if (section.getBoundingClientRect().top < viewBottom - 36) section.classList.add("is-in");
+      }
+    };
+    const frame = window.requestAnimationFrame(() => {
+      let node: HTMLElement | null = root;
+      while (node) {
+        const overflowY = getComputedStyle(node).overflowY;
+        const canScroll = (overflowY === "auto" || overflowY === "scroll") && node.scrollHeight > node.clientHeight + 1;
+        if (canScroll) {
+          scroller = node;
+          break;
+        }
+        node = node.parentElement;
+      }
+      mark();
+      scroller.addEventListener("scroll", mark, { passive: true });
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      scroller.removeEventListener("scroll", mark);
+    };
+  }, [opened, quiet]);
+
   async function shareWish() {
     const text = `${greeting}! ${wish} — ${sender}`;
     try {
@@ -54,7 +93,7 @@ export function ChristmasInvite({ fields, quiet = false }: { fields: InviteField
   }
 
   return (
-    <article className={`xm${quiet ? " is-quiet" : ""}${opened ? " is-open" : ""}`}>
+    <article ref={rootRef} className={`xm${quiet ? " is-quiet" : ""}${opened ? " is-open" : ""}`}>
       {quiet ? null : <FallingSnow fixed />}
 
       {opened ? (

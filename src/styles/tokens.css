@@ -69,21 +69,67 @@
 
   .ir-app .ir-reveal {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(28px);
   }
 
   .ir-app .ir-reveal.is-in {
+    animation: ir-rise 0.9s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  .ir-app .ir-reveal .ir-tpl-card,
+  .ir-app .ir-reveal .ir-steps li,
+  .ir-app .ir-reveal .ir-points li,
+  .ir-app .ir-reveal .ir-faqs details,
+  .ir-app .ir-reveal .ir-topics li {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .ir-app .ir-reveal.is-in .ir-tpl-card,
+  .ir-app .ir-reveal.is-in .ir-steps li,
+  .ir-app .ir-reveal.is-in .ir-points li,
+  .ir-app .ir-reveal.is-in .ir-faqs details,
+  .ir-app .ir-reveal.is-in .ir-topics li {
     animation: ir-rise 0.8s cubic-bezier(.2, .7, .2, 1) both;
   }
+
+  .ir-app .ir-reveal.is-in .ir-tpl-card:nth-child(1),
+  .ir-app .ir-reveal.is-in .ir-steps li:nth-child(1),
+  .ir-app .ir-reveal.is-in .ir-points li:nth-child(1),
+  .ir-app .ir-reveal.is-in .ir-faqs details:nth-child(1),
+  .ir-app .ir-reveal.is-in .ir-topics li:nth-child(1) { animation-delay: 0.06s; }
+  .ir-app .ir-reveal.is-in .ir-tpl-card:nth-child(2),
+  .ir-app .ir-reveal.is-in .ir-steps li:nth-child(2),
+  .ir-app .ir-reveal.is-in .ir-points li:nth-child(2),
+  .ir-app .ir-reveal.is-in .ir-faqs details:nth-child(2),
+  .ir-app .ir-reveal.is-in .ir-topics li:nth-child(2) { animation-delay: 0.12s; }
+  .ir-app .ir-reveal.is-in .ir-tpl-card:nth-child(3),
+  .ir-app .ir-reveal.is-in .ir-steps li:nth-child(3),
+  .ir-app .ir-reveal.is-in .ir-points li:nth-child(3),
+  .ir-app .ir-reveal.is-in .ir-faqs details:nth-child(3),
+  .ir-app .ir-reveal.is-in .ir-topics li:nth-child(3) { animation-delay: 0.18s; }
+  .ir-app .ir-reveal.is-in .ir-tpl-card:nth-child(4),
+  .ir-app .ir-reveal.is-in .ir-faqs details:nth-child(4),
+  .ir-app .ir-reveal.is-in .ir-topics li:nth-child(4) { animation-delay: 0.24s; }
+  .ir-app .ir-reveal.is-in .ir-tpl-card:nth-child(5),
+  .ir-app .ir-reveal.is-in .ir-faqs details:nth-child(5),
+  .ir-app .ir-reveal.is-in .ir-topics li:nth-child(5) { animation-delay: 0.3s; }
+  .ir-app .ir-reveal.is-in .ir-tpl-card:nth-child(6),
+  .ir-app .ir-reveal.is-in .ir-faqs details:nth-child(6),
+  .ir-app .ir-reveal.is-in .ir-topics li:nth-child(6) { animation-delay: 0.36s; }
+  .ir-app .ir-reveal.is-in .ir-tpl-card:nth-child(n+7),
+  .ir-app .ir-reveal.is-in .ir-topics li:nth-child(n+7) { animation-delay: 0.42s; }
 }
 
 @keyframes ir-rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(18px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
