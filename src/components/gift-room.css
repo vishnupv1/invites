@@ -1,0 +1,190 @@
+.gr {
+  --ink: #fff6ec;
+  --plum: #2a1a33;
+  --coral: #ff8f73;
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--ink);
+  font: 17px/1.5 Figtree, system-ui, sans-serif;
+  background: linear-gradient(#5d4c86, #c97f93 55%, #f5b08d);
+  color-scheme: dark;
+}
+.gr * { box-sizing: border-box; }
+.gr-pin {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  min-height: 100%;
+}
+.gr-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity .9s;
+}
+.gr-stage.on { opacity: 1; }
+.gr-stage.hot { cursor: pointer; }
+.gr-shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 52%;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(34, 18, 40, .94));
+}
+.gr-ui {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 max(5vw, 20px) max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+.gr-copy { max-width: 34rem; }
+.gr-copy.is-scrolling {
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+.gr-ui:has(.gr-copy.is-scrolling) { justify-content: center; }
+.gr-copy.is-scrolling .gr-from { margin-bottom: 10px; }
+.gr .gr-copy.is-scrolling h1,
+.ir-app .gr .gr-copy.is-scrolling h1,
+.ir-app .ir-preview .gr .gr-copy.is-scrolling h1,
+.ir-detail-frame .gr .gr-copy.is-scrolling h1,
+.ir-app .ir-detail-frame .gr .gr-copy.is-scrolling h1 {
+  margin: 0;
+  font: 600 15px/1.2 Figtree, system-ui, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 236, .58);
+}
+.gr-scroll-cue {
+  display: none;
+  width: 10px;
+  height: 10px;
+  margin: 10px auto 0;
+  border-right: 1.5px solid rgba(255, 246, 236, .5);
+  border-bottom: 1.5px solid rgba(255, 246, 236, .5);
+  transform: rotate(45deg);
+}
+.gr-copy.is-scrolling .gr-scroll-cue {
+  display: block;
+  animation: gr-scroll-nudge 1.4s ease-in-out infinite;
+}
+@keyframes gr-scroll-nudge {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: .35; }
+  50% { transform: rotate(45deg) translate(3px, 3px); opacity: .7; }
+}
+.gr-from {
+  margin: 0 0 8px;
+  font: 600 13px/1.2 Figtree, system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #ffd9a0;
+}
+.gr-cap { transition: opacity .28s, transform .28s; }
+.gr-cap.out { opacity: 0; transform: translateY(10px); }
+.gr h1,
+.ir-app .gr h1,
+.ir-app .ir-preview .gr h1 {
+  font: 400 clamp(28px, 5.4vw, 52px)/1.05 Gloock, Georgia, serif;
+  margin: 0 0 10px;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.gr-cap p:not(.gr-hint) {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.gr-cap p:empty,
+.gr-hint:empty { display: none; }
+.gr-cap .gr-hint {
+  margin: 12px 0 0;
+  font: 600 12px/1.3 Figtree, system-ui, sans-serif;
+  letter-spacing: .04em;
+  color: #ffd9a0;
+}
+.gr-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  width: 100%;
+  background: var(--coral);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+  opacity: .92;
+}
+.gr-walk { height: 1200%; }
+.gr.is-still { overflow: hidden; }
+.gr.is-still .gr-walk { height: 0; }
+html.ir-embed .gr {
+  height: 844px;
+  min-height: 844px;
+  max-height: 844px;
+}
+.ir-detail-frame > .gr,
+.ir-preview-stage .gr {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+.ed-frame.ed-phone .gr {
+  height: 100cqh;
+  min-height: 0;
+  max-height: 100cqh;
+}
+.ir-detail-frame .gr-shade {
+  height: 64%;
+}
+.ir-detail-frame .gr-ui {
+  padding: 0 12px 48px;
+}
+.ir-detail-frame .gr-copy {
+  width: 100%;
+  padding: 10px 12px 11px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(34, 18, 40, .28), rgba(34, 18, 40, .82));
+}
+.ir-detail-frame .gr-copy.is-scrolling {
+  padding: 0;
+  background: none;
+}
+.ir-detail-frame .gr-from {
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+.ir-detail-frame .gr h1,
+.ir-app .ir-detail-frame .gr h1 {
+  margin-bottom: 6px;
+  font-size: 26px;
+}
+.ir-detail-frame .gr-cap p:not(.gr-hint) {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.ir-detail-frame .gr-cap .gr-hint {
+  margin-top: 8px;
+  font-size: 11px;
+}
+@media (max-width: 600px) {
+  .gr-ui { gap: 12px; }
+  .gr-cap p:not(.gr-hint) { font-size: 15px; line-height: 1.45; }
+  .gr-cap .gr-hint { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gr * { transition: none !important; }
+  .gr-copy.is-scrolling .gr-scroll-cue { animation: none; opacity: .5; }
+}

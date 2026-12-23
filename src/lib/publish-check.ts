@@ -1,4 +1,4 @@
-import { sampleFor, usesField } from "../data/templates";
+import { isWishTemplate, sampleFor, usesField } from "../data/templates";
 import type { InviteFields, Template } from "../types";
 
 export type PublishCheck = {
@@ -22,7 +22,7 @@ export function publishChecks(template: Template, fields: InviteFields): Publish
   const checks: PublishCheck[] = [
     {
       ok: filled(fields.names) && !same(fields.names, sample.names),
-      text: template.id === "christmas" ? "Your name, not the sample name" : "Your names, not the sample names",
+      text: isWishTemplate(template) ? "Your name, not the sample name" : "Your names, not the sample names",
       tab: "Details",
     },
   ];

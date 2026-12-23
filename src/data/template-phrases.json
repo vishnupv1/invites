@@ -5,6 +5,18 @@
     "languages": ["English"],
     "hook": "with Santa opening onto a snowy cottage and a wish card"
   },
+  "giftroom": {
+    "style": "3D house walk",
+    "occasion": "Christmas",
+    "languages": ["English"],
+    "hook": "with a scroll through a Christmas house that ends at gifts you can open"
+  },
+  "cabin": {
+    "style": "Snowy cabin walk",
+    "occasion": "Christmas",
+    "languages": ["English"],
+    "hook": "with a scroll through the snow into Santa's cabin"
+  },
   "bettertogether": {
     "style": "Garden path",
     "occasion": "Wedding",

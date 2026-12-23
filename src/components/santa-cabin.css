@@ -1,0 +1,190 @@
+.sc {
+  --ink: #f7fbff;
+  --plum: #12304a;
+  --coral: #ff6b5e;
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--ink);
+  font: 17px/1.5 "Nunito Sans", system-ui, sans-serif;
+  background: linear-gradient(#0c1c44, #1d4a78 50%, #a9d3d8);
+  color-scheme: dark;
+}
+.sc * { box-sizing: border-box; }
+.sc-pin {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  min-height: 100%;
+}
+.sc-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity .9s;
+}
+.sc-stage.on { opacity: 1; }
+.sc-stage.hot { cursor: pointer; }
+.sc-shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 52%;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(9, 24, 44, .94));
+}
+.sc-ui {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 max(5vw, 20px) max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+.sc-copy { max-width: 34rem; }
+.sc-copy.is-scrolling {
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+.sc-ui:has(.sc-copy.is-scrolling) { justify-content: center; }
+.sc-copy.is-scrolling .sc-from { margin-bottom: 10px; }
+.sc .sc-copy.is-scrolling h1,
+.ir-app .sc .sc-copy.is-scrolling h1,
+.ir-app .ir-preview .sc .sc-copy.is-scrolling h1,
+.ir-detail-frame .sc .sc-copy.is-scrolling h1,
+.ir-app .ir-detail-frame .sc .sc-copy.is-scrolling h1 {
+  margin: 0;
+  font: 600 15px/1.2 "Nunito Sans", system-ui, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(247, 251, 255, .58);
+}
+.sc-scroll-cue {
+  display: none;
+  width: 10px;
+  height: 10px;
+  margin: 10px auto 0;
+  border-right: 1.5px solid rgba(247, 251, 255, .5);
+  border-bottom: 1.5px solid rgba(247, 251, 255, .5);
+  transform: rotate(45deg);
+}
+.sc-copy.is-scrolling .sc-scroll-cue {
+  display: block;
+  animation: sc-scroll-nudge 1.4s ease-in-out infinite;
+}
+@keyframes sc-scroll-nudge {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: .35; }
+  50% { transform: rotate(45deg) translate(3px, 3px); opacity: .7; }
+}
+.sc-from {
+  margin: 0 0 8px;
+  font: 600 13px/1.2 "Nunito Sans", system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #ffd27a;
+}
+.sc-cap { transition: opacity .28s, transform .28s; }
+.sc-cap.out { opacity: 0; transform: translateY(10px); }
+.sc h1,
+.ir-app .sc h1,
+.ir-app .ir-preview .sc h1 {
+  font: 400 clamp(28px, 5.4vw, 52px)/1.05 Caprasimo, Georgia, serif;
+  margin: 0 0 10px;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.sc-cap p:not(.sc-hint) {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.sc-cap p:empty,
+.sc-hint:empty { display: none; }
+.sc-cap .sc-hint {
+  margin: 12px 0 0;
+  font: 600 12px/1.3 "Nunito Sans", system-ui, sans-serif;
+  letter-spacing: .04em;
+  color: #ffd27a;
+}
+.sc-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  width: 100%;
+  background: var(--coral);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+  opacity: .92;
+}
+.sc-walk { height: 1200%; }
+.sc.is-still { overflow: hidden; }
+.sc.is-still .sc-walk { height: 0; }
+html.ir-embed .sc {
+  height: 844px;
+  min-height: 844px;
+  max-height: 844px;
+}
+.ir-detail-frame > .sc,
+.ir-preview-stage .sc {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+.ed-frame.ed-phone .sc {
+  height: 100cqh;
+  min-height: 0;
+  max-height: 100cqh;
+}
+.ir-detail-frame .sc-shade {
+  height: 64%;
+}
+.ir-detail-frame .sc-ui {
+  padding: 0 12px 48px;
+}
+.ir-detail-frame .sc-copy {
+  width: 100%;
+  padding: 10px 12px 11px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(9, 24, 44, .28), rgba(9, 24, 44, .82));
+}
+.ir-detail-frame .sc-copy.is-scrolling {
+  padding: 0;
+  background: none;
+}
+.ir-detail-frame .sc-from {
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+.ir-detail-frame .sc h1,
+.ir-app .ir-detail-frame .sc h1 {
+  margin-bottom: 6px;
+  font-size: 26px;
+}
+.ir-detail-frame .sc-cap p:not(.sc-hint) {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.ir-detail-frame .sc-cap .sc-hint {
+  margin-top: 8px;
+  font-size: 11px;
+}
+@media (max-width: 600px) {
+  .sc-ui { gap: 12px; }
+  .sc-cap p:not(.sc-hint) { font-size: 15px; line-height: 1.45; }
+  .sc-cap .sc-hint { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc * { transition: none !important; }
+  .sc-copy.is-scrolling .sc-scroll-cue { animation: none; opacity: .5; }
+}

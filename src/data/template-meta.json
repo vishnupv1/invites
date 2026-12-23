@@ -1450,5 +1450,35 @@
       { "id": "message", "label": "Wish", "configurable": true, "fields": ["message"] },
       { "id": "music", "label": "Music", "configurable": true, "fields": ["audio"] }
     ]
+  },
+  "giftroom": {
+    "names": "family",
+    "ceremony": "Christmas wish",
+    "themes": [{ "id": "giftroom", "name": "Gift Room" }],
+    "defaultTheme": "giftroom",
+    "shots": [],
+    "rsvp": { "meal": false, "song": false, "maxGuests": 0 },
+    "components": [
+      { "id": "opening", "label": "The house", "configurable": false, "fields": [] },
+      { "id": "names", "label": "Your name", "configurable": true, "fields": ["names"] },
+      { "id": "line", "label": "Greeting", "configurable": true, "fields": ["title"] },
+      { "id": "message", "label": "Wish", "configurable": true, "fields": ["message"] },
+      { "id": "music", "label": "Music", "configurable": true, "fields": ["audio"] }
+    ]
+  },
+  "cabin": {
+    "names": "family",
+    "ceremony": "Christmas wish",
+    "themes": [{ "id": "cabin", "name": "Santa's Cabin" }],
+    "defaultTheme": "cabin",
+    "shots": [],
+    "rsvp": { "meal": false, "song": false, "maxGuests": 0 },
+    "components": [
+      { "id": "opening", "label": "The cabin", "configurable": false, "fields": [] },
+      { "id": "names", "label": "Your name", "configurable": true, "fields": ["names"] },
+      { "id": "line", "label": "Greeting", "configurable": true, "fields": ["title"] },
+      { "id": "message", "label": "Wish", "configurable": true, "fields": ["message"] },
+      { "id": "music", "label": "Music", "configurable": true, "fields": ["audio"] }
+    ]
   }
 }

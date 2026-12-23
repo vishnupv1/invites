@@ -45,6 +45,9 @@ import { PeonyInvite } from "../components/PeonyInvite";
 import { DeepamInvite } from "../components/DeepamInvite";
 import { RedThreadInvite } from "../components/RedThreadInvite";
 import { BetterTogetherInvite } from "../components/BetterTogetherInvite";
+import { ChristmasInvite } from "../components/ChristmasInvite";
+import { GiftRoomInvite } from "../components/GiftRoomInvite";
+import { SantaCabinInvite } from "../components/SantaCabinInvite";
 import { WeddingRideInvite } from "../components/WeddingRideInvite";
 import { StarryFairytaleInvite } from "../components/StarryFairytaleInvite";
 import { PeaceInvite } from "../components/PeaceInvite";
@@ -112,6 +115,9 @@ export function OpenInvite() {
       {template.style === "deepam" ? <DeepamInvite fields={fields} /> : null}
       {template.style === "redthread" ? <RedThreadInvite fields={fields} /> : null}
       {template.style === "bettertogether" ? <BetterTogetherInvite fields={fields} /> : null}
+      {template.style === "christmas" ? <ChristmasInvite fields={fields} /> : null}
+      {template.style === "giftroom" ? <GiftRoomInvite fields={fields} /> : null}
+      {template.style === "cabin" ? <SantaCabinInvite fields={fields} /> : null}
       {template.style === "raas" ? <RaasInvite fields={fields} /> : null}
       {template.style === "starryfairytale" ? <StarryFairytaleInvite fields={fields} /> : null}
     </div>

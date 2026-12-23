@@ -201,7 +201,7 @@ function GuestPreview({ template, fields, swatch, lang }: { template: Template; 
     case "peace":
       return <PeaceInvite fields={fields} theme={peaceThemeOf(swatch)} demo />;
     default:
-      return <InviteView template={template} fields={fields} live={template.style === "christmas"} />;
+      return <InviteView template={template} fields={fields} live={template.events.includes("christmas")} />;
   }
 }
 
@@ -340,7 +340,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
     hasRsvp ? "Animated opening" : "A greeting to open",
     "Unlimited guests",
     hasRsvp ? (isMultiFunction(template) ? "Several functions, each with RSVP" : "One gathering with RSVP") : "Share on WhatsApp",
-    hasMap ? "Maps and directions" : template.id === "christmas" ? "A wish for someone special" : "The details guests need",
+    hasMap ? "Maps and directions" : template.events.includes("christmas") ? "A wish for someone special" : "The details guests need",
     template.asks.photos && template.asks.audio ? "Your photos and music" : template.asks.audio ? "Music" : template.asks.photos ? "Your photos" : "Free edits forever",
     hasMap || template.asks.photos || template.asks.audio ? "Free edits forever" : null,
   ].filter((item): item is string => Boolean(item));

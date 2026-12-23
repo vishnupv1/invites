@@ -65,7 +65,7 @@ import { getEvent } from "../data/events";
 import { eventName, titleArtOn, withEventName, withTitleArt } from "../data/custom";
 import { DateField, TimeField } from "../components/WhenFields";
 import { PackFields } from "./PackFields";
-import { formatPrice, getTemplate, hasComponent, sampleFor, usesField } from "../data/templates";
+import { formatPrice, getTemplate, hasComponent, isWishTemplate, sampleFor, usesField } from "../data/templates";
 import { isMultiFunction } from "../lib/multi-function";
 import { missingChecks, publishChecks } from "../lib/publish-check";
 import { readCoupleNames } from "../lib/couple-names";
@@ -627,7 +627,7 @@ export function Editor({
   const photoShots = template.id === "shaadi" ? shaadiPhotoShots(draft.lines, template.meta.shots) : template.meta.shots;
   const captions = photoNotes(draft.notes, photoShots);
   const themeName = template.meta.themes.find((item) => item.id === model.swatch)?.name ?? "This design";
-  const nameLabel = template.id === "christmas" ? "Your name" : template.meta.names === "child" ? "Child's name" : template.meta.names === "family" ? "Family name" : "Your name";
+  const nameLabel = isWishTemplate(template) ? "Your name" : template.meta.names === "child" ? "Child's name" : template.meta.names === "family" ? "Family name" : "Your name";
   const tabs = TABS.filter((item) => {
     if (item.id === "Music") return true;
     if (item.id === "Functions") return hasComponent(template, "ceremony");
@@ -1209,10 +1209,10 @@ export function Editor({
           {tab === "Details" ? (
             <div className="ed-stack">
               <div className="ed-intro">
-                <h2>{template.id === "christmas" ? "Wish details" : "Invitation details"}</h2>
+                <h2>{isWishTemplate(template) ? "Wish details" : "Invitation details"}</h2>
                 <p className="ed-lead">Only the wording this design actually prints.</p>
               </div>
-              {template.id === "christmas" ? null : (
+              {isWishTemplate(template) ? null : (
               <div className="ed-field">
                 <span className="ed-label">Occasion</span>
                 <div className="ed-grid-2">
@@ -1904,7 +1904,7 @@ export function Editor({
                   ) : template.style === "peace" ? (
                     <PeaceInvite fields={previewFields} theme={peaceThemeOf(model.swatch)} allowMusic={model.sections.find((item) => item.id === "music")?.on !== false} />
                   ) : (
-                    <InviteView template={template} fields={previewFields} live={template.style === "christmas"} />
+                    <InviteView template={template} fields={previewFields} live={isWishTemplate(template)} />
                   )}
                 </div>
                 {previewFields.audio ? <SongControl src={previewFields.audio} autoplay={false} /> : null}

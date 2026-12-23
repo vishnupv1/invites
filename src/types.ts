@@ -157,7 +157,9 @@ export type TemplateStyle =
   | "deepam"
   | "redthread"
   | "bettertogether"
-  | "christmas";
+  | "christmas"
+  | "giftroom"
+  | "cabin";
 
 export type Template = {
   id: string;

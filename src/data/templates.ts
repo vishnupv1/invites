@@ -8,6 +8,8 @@ const META = catalogMeta as Record<string, TemplateMeta>;
 
 /** When each design was first added. Newer dates sort first in every catalog. */
 const TEMPLATE_CREATED: Record<string, string> = {
+  cabin: "2026-12-23T17:23:00+05:30",
+  giftroom: "2026-12-23T17:11:00+05:30",
   christmas: "2026-12-23T10:04:00+05:30",
   bettertogether: "2026-12-07T23:27:00+05:30",
   redthread: "2026-12-07T19:11:00+05:30",
@@ -98,6 +100,62 @@ function sample(
 }
 
 export const TEMPLATES: Template[] = [
+  {
+    id: "cabin",
+    name: "Santa's Cabin",
+    style: "cabin",
+    price: 0,
+    free: true,
+    events: ["christmas"],
+    tagline: "Christmas",
+    description: "A 3D walk through the snow into Santa's cabin, ending at the tree, Santa, and gifts you can open.",
+    asks: { photos: 0, audio: true, location: false },
+    meta: META.cabin,
+    samples: {
+      christmas: sample("christmas", {
+        hosts: "With love, always",
+        names: "Meera",
+        title: "Merry Christmas",
+        detail: "",
+        date: "",
+        time: "",
+        audio: "/music/carol-of-the-bells.mp3",
+        venue: "",
+        address: "",
+        message: "May your heart be light, your home be happy, and your new year sparkle with beautiful possibilities.",
+        dress: "",
+        rsvpBy: "",
+      }),
+    },
+  },
+  {
+    id: "giftroom",
+    name: "Gift Room",
+    style: "giftroom",
+    price: 0,
+    free: true,
+    events: ["christmas"],
+    tagline: "Christmas",
+    description: "A 3D walk through a Christmas house that ends at gifts you can open, with a wish from you.",
+    asks: { photos: 0, audio: true, location: false },
+    meta: META.giftroom,
+    samples: {
+      christmas: sample("christmas", {
+        hosts: "With love, always",
+        names: "Meera",
+        title: "Merry Christmas",
+        detail: "",
+        date: "",
+        time: "",
+        audio: "/music/carol-of-the-bells.mp3",
+        venue: "",
+        address: "",
+        message: "May your heart be light, your home be happy, and your new year sparkle with beautiful possibilities.",
+        dress: "",
+        rsvpBy: "",
+      }),
+    },
+  },
   {
     id: "christmas",
     name: "Christmas Wish",
@@ -1569,6 +1627,10 @@ export function withCatalogMeta(template: Omit<Template, "meta"> & { meta?: Temp
       rsvp: { meal: false, song: false, maxGuests: 4 },
     },
   };
+}
+
+export function isWishTemplate(template: { id: string }) {
+  return template.id === "christmas" || template.id === "giftroom" || template.id === "cabin";
 }
 
 export function usesField(template: Template, field: keyof InviteFields) {
