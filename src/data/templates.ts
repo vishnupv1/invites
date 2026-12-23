@@ -107,7 +107,7 @@ export const TEMPLATES: Template[] = [
     events: ["christmas"],
     tagline: "Christmas",
     description: "Santa opens onto a Christmas wish, a snowy cottage, and a card for someone special.",
-    asks: { photos: 0, audio: false, location: false },
+    asks: { photos: 0, audio: true, location: false },
     meta: META.christmas,
     samples: {
       christmas: sample("christmas", {
@@ -117,6 +117,7 @@ export const TEMPLATES: Template[] = [
         detail: "",
         date: "",
         time: "",
+        audio: "/music/carol-of-the-bells.mp3",
         venue: "",
         address: "",
         message: "May your heart be light, your home be happy, and your new year sparkle with beautiful possibilities.",

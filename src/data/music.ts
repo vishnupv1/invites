@@ -1,4 +1,5 @@
 export const SONGS = [
+  { name: "Carol of the Bells", by: "Lindsey Stirling", src: "/music/carol-of-the-bells.mp3" },
   { name: "Indian Wedding", by: "Jonas Blakewood", src: "/music/indian-wedding.mp3" },
   { name: "Indian Hindi", by: "Sub Clair", src: "/music/indian-hindi.mp3" },
   { name: "Indian Wedding", by: "Monda Music", src: "/music/indian-wedding-monda.mp3" },

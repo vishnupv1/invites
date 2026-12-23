@@ -20,6 +20,7 @@
   top: -12%;
   height: auto;
   opacity: 0.96;
+  filter: drop-shadow(0 1px 1px rgba(23, 56, 44, 0.28));
   animation: ir-snow-fall 10s linear infinite;
 }
 @keyframes ir-snow-fall {

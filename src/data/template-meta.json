@@ -1447,7 +1447,8 @@
       { "id": "opening", "label": "Santa", "configurable": false, "fields": [] },
       { "id": "names", "label": "Your name", "configurable": true, "fields": ["names"] },
       { "id": "line", "label": "Greeting", "configurable": true, "fields": ["title"] },
-      { "id": "message", "label": "Wish", "configurable": true, "fields": ["message"] }
+      { "id": "message", "label": "Wish", "configurable": true, "fields": ["message"] },
+      { "id": "music", "label": "Music", "configurable": true, "fields": ["audio"] }
     ]
   }
 }

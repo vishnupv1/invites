@@ -21,7 +21,7 @@ const ART = {
 };
 
 export function ChristmasInvite({ fields, quiet = false }: { fields: InviteFields; quiet?: boolean }) {
-  useFonts("Great Vibes", "Cormorant Garamond", "Cinzel Decorative");
+  useFonts("Inspiration", "Caramel", "Great Vibes", "Cormorant Garamond", "Cinzel Decorative");
   const [phase, setPhase] = useState<"closed" | "opening" | "wish">("closed");
   const opened = phase === "wish";
   const sender = fields.names.trim() || fields.hosts.trim() || "With love";

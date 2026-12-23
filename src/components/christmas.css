@@ -15,7 +15,7 @@
   height: 100%;
   min-height: 100dvh;
   overflow: hidden;
-  background: #10271e;
+  background: var(--cream);
 }
 .xm * { box-sizing: border-box; }
 .xm h1, .xm h2, .xm h3,
@@ -76,24 +76,29 @@ html.ir-embed .xm-sec { min-height: 844px; }
 }
 .xm-kicker.is-red { color: var(--red); }
 .xm-hero, .xm-gate {
-  background: radial-gradient(ellipse at 50% 42%, #385344 0, #1d3b2e 46%, #10271e 100%);
-  color: #fff;
+  background: var(--cream);
+  color: var(--ink);
 }
 .xm-hero h1, .xm-gate h1, .xm-close h2, .xm-story h2, .xm-wish h2, .xm-winter h2, .xm-tree h2 {
   line-height: 0.95;
 }
 .xm-hero h1, .xm-gate h1,
 .ir-app .xm-hero h1, .ir-app .xm-gate h1,
-.ir-app .ir-preview .xm-hero h1, .ir-app .ir-preview .xm-gate h1 { font-size: clamp(52px, 14vw, 78px); color: #fff3d9; }
+.ir-app .ir-preview .xm-hero h1, .ir-app .ir-preview .xm-gate h1 {
+  font-family: "Inspiration", cursive;
+  font-size: clamp(52px, 14vw, 78px);
+  line-height: 1.05;
+  color: var(--pine);
+}
 .xm-sub, .xm-story p, .xm-winter p, .xm-tree p, .xm-close p, .xm-caption {
   max-width: 32ch;
   font-size: 18px;
   line-height: 1.45;
 }
-.xm-hero .xm-sub, .xm-gate .xm-sub { color: #f3e7d2; }
+.xm-hero .xm-sub, .xm-gate .xm-sub { color: #5d5b4b; }
 .xm-art { width: min(100%, 340px); height: auto; display: block; }
 .xm-cottage { width: min(100%, 360px); }
-.xm-dear { font-family: "Great Vibes", cursive; font-size: 32px; color: #fff3d9; }
+.xm-dear, .ir-app .xm-dear { font-family: "Caramel", cursive; font-size: 36px; color: var(--pine); }
 .xm-hold {
   position: relative;
   width: min(92%, 340px);
@@ -148,7 +153,7 @@ html.ir-embed .xm-sec { min-height: 844px; }
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #e4c987;
+  color: var(--red);
 }
 @keyframes xm-float { 50% { transform: translateY(-8px); } }
 .xm-story, .xm-wish, .xm-tree, .xm-close { background: #f7efdf; }
@@ -159,14 +164,14 @@ html.ir-embed .xm-sec { min-height: 844px; }
 }
 .xm-story h2, .ir-app .xm-story h2 { color: var(--red); }
 .xm-gift, .xm-sleigh {
-  background: #1a3b2e;
-  color: #fff;
+  background: #f7efdf;
+  color: var(--ink);
 }
 .xm-gift h2, .xm-sleigh h2,
 .ir-app .xm-gift h2, .ir-app .xm-sleigh h2 {
   font-family: "Great Vibes", cursive;
   font-size: clamp(36px, 10vw, 52px);
-  color: #fff0d4;
+  color: var(--pine);
 }
 .xm-santa { width: min(78%, 280px); }
 .xm-btn {
@@ -175,7 +180,7 @@ html.ir-embed .xm-sec { min-height: 844px; }
   border: 1px solid #d9bd7c;
   border-radius: 999px;
   background: transparent;
-  color: #f6e4b9;
+  color: var(--pine);
   font-family: "Cinzel Decorative", serif;
   font-size: 10px;
   letter-spacing: 0.14em;
@@ -183,7 +188,7 @@ html.ir-embed .xm-sec { min-height: 844px; }
   cursor: pointer;
 }
 .xm-btn.is-solid { background: var(--pine); border-color: var(--pine); color: #fff; }
-.xm-caption { color: #e9d9b7; }
+.xm-caption { color: #5d5b4b; }
 .xm-frame { position: relative; width: min(100%, 340px); }
 .xm-frame img { width: 100%; display: block; }
 .xm-frame-copy {
@@ -243,6 +248,7 @@ html.ir-embed-still .xm-gate h1,
 html.ir-embed-card .xm-gate h1,
 .ir-app html.ir-embed-still .xm-gate h1,
 .ir-app html.ir-embed-card .xm-gate h1 {
+  font-family: "Inspiration", cursive;
   font-size: 46px;
 }
 html.ir-embed-still .xm-gate .xm-sub,

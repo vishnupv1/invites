@@ -6,6 +6,8 @@ import { FavoriteHeart } from "../components/FavoriteHeart";
 import { BackIcon, HeartIcon, PlayIcon, SparkIcon } from "../components/shell/marks";
 import { IrApp } from "../components/shell/IrApp";
 import { PlayingInvite } from "../components/shell/PlayingInvite";
+import { AudioClipGuard } from "../components/AudioClipGuard";
+import { SongControl } from "../components/SongControl";
 import { PrimaryButton } from "../components/shell/PrimaryButton";
 import { StickyFooterCTA } from "../components/shell/StickyFooterCTA";
 import { useFavs } from "../lib/favorites";
@@ -339,7 +341,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
     "Unlimited guests",
     hasRsvp ? (isMultiFunction(template) ? "Several functions, each with RSVP" : "One gathering with RSVP") : "Share on WhatsApp",
     hasMap ? "Maps and directions" : template.id === "christmas" ? "A wish for someone special" : "The details guests need",
-    template.asks.photos || template.asks.audio ? "Your photos and music" : "Free edits forever",
+    template.asks.photos && template.asks.audio ? "Your photos and music" : template.asks.audio ? "Music" : template.asks.photos ? "Your photos" : "Free edits forever",
     hasMap || template.asks.photos || template.asks.audio ? "Free edits forever" : null,
   ].filter((item): item is string => Boolean(item));
 
@@ -545,6 +547,9 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
         <SiteFooter />
       </div>
       </div>
+
+      {fields.audio ? <SongControl src={fields.audio} /> : null}
+      {fields.audio ? <AudioClipGuard src={fields.audio} /> : null}
 
       {open ? null : (
         <StickyFooterCTA href={createTo} label="Try it with your names" note={`${formatPrice(template)} when you publish`} />

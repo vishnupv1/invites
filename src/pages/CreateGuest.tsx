@@ -233,7 +233,7 @@ export function CreateGuest() {
         venue: venue || sample.venue,
         message: message || sample.message,
         photos: [],
-        audio: "",
+        audio: sample.audio,
         receptionVenue: receptionOn ? sample.receptionVenue : "",
         receptionTime: receptionOn ? sample.receptionTime : "",
         receptionAddress: receptionOn ? sample.receptionAddress : "",
