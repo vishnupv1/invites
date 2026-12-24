@@ -1,10 +1,18 @@
 import * as THREE from "three";
 
+function webglAvailable() {
+  const probe = document.createElement("canvas");
+  const gl = probe.getContext("webgl2") || probe.getContext("webgl");
+  if (!gl) return false;
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return true;
+}
+
 export function createWalkRenderer(canvas: HTMLCanvasElement) {
+  if (!webglAvailable()) return null;
   const attempts: THREE.WebGLRendererParameters[] = [
     { canvas, antialias: true, alpha: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: false },
     { canvas, antialias: false, alpha: false, powerPreference: "default", failIfMajorPerformanceCaveat: false },
-    { canvas, antialias: false, alpha: false, failIfMajorPerformanceCaveat: false },
   ];
   for (const options of attempts) {
     try {

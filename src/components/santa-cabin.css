@@ -150,6 +150,11 @@ html.ir-embed .sc {
   min-height: 0;
   max-height: 100%;
 }
+.ir-detail-frame > .sc {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .ed-frame.ed-phone .sc {
   height: 100cqh;
   min-height: 0;

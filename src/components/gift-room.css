@@ -150,6 +150,11 @@ html.ir-embed .gr {
   min-height: 0;
   max-height: 100%;
 }
+.ir-detail-frame > .gr {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .ed-frame.ed-phone .gr {
   height: 100cqh;
   min-height: 0;
