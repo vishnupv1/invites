@@ -16,3 +16,14 @@
   cursor: pointer;
 }
 .ed-screen .song-toggle { position: absolute; }
+.song-toggle.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: song-wait 0.9s linear infinite;
+}
+@keyframes song-wait { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .song-toggle.is-loading::after { animation: none; } }

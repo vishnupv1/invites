@@ -1,19 +1,25 @@
 import { useEffect, useRef, useState } from "react";
-import { fallbackCover } from "../../lib/cover";
+import { fallbackCover, insideCover } from "../../lib/cover";
 import { CARD_STAGE_HEIGHT, CARD_STAGE_WIDTH, watchInviteScroll } from "./card-preview";
 
 type Props = {
   templateId: string;
   scroll: number;
   live: boolean;
+  inside?: boolean;
 };
+
+/** The 3D rooms are too heavy for a card. */
+export function stillOnly(templateId: string) {
+  return templateId === "giftroom" || templateId === "cabin";
+}
 
 function embedReady(iframe: HTMLIFrameElement | null) {
   const href = iframe?.contentDocument?.defaultView?.location?.href ?? "";
   return href.includes("/embed/");
 }
 
-export function CardInvitePane({ templateId, scroll, live }: Props) {
+export function CardInvitePane({ templateId, scroll, live, inside = false }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(0);
@@ -47,12 +53,18 @@ export function CardInvitePane({ templateId, scroll, live }: Props) {
     setLoaded((value) => value + 1);
   }
 
-  const walkStill = templateId === "giftroom";
-
   return (
     <div ref={root} className="ir-tpl-pane">
-      <img src={fallbackCover(templateId)} alt="" />
-      {live && scale > 0 && !walkStill ? (
+      <img
+        src={inside && !stillOnly(templateId) ? insideCover(templateId) : fallbackCover(templateId)}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onError={(event) => {
+          if (inside && !event.currentTarget.src.endsWith(fallbackCover(templateId))) event.currentTarget.src = fallbackCover(templateId);
+        }}
+      />
+      {live && scale > 0 && !stillOnly(templateId) ? (
         <iframe
           ref={frame}
           title=""

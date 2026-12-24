@@ -16,3 +16,5 @@ node --test src/lib/*.test.mjs
 ```
 
 Every design loads on its own. Import designs from `src/components/designs.tsx`, never from their own file, or every guest downloads them. A test checks this.
+
+A new design needs two stills for its card: `public/covers/<id>.webp` for the opening, and `public/covers/inside/<id>.webp` for the page after it. Pictures must be under 400 KB. A test checks both.

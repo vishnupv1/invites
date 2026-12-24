@@ -207,8 +207,9 @@ export function Home({ focus }: { focus?: string }) {
 
   const byId = new Map(catalog.map((item) => [item.id, item]));
   const featured = FEATURED.map((id) => byId.get(id) ?? getTemplate(id)).filter((item): item is Template => Boolean(item)).sort(compareTemplatesNewestFirst);
-  const lead = featured[0] ?? catalog[0];
-  const second = featured[1];
+  // The front phone plays, so it is never a 3D room. Those show as a still behind it.
+  const lead = featured.find((item) => !isWalkTemplate(item)) ?? catalog[0];
+  const second = featured.find((item) => item !== lead);
   // const from = lowestPaid(catalog);
   const namesInMarquee = catalog.map((item) => item.name);
 

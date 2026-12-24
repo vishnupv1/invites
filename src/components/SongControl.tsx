@@ -8,6 +8,7 @@ export function SongControl({ src, autoplay = true }: { src: string; autoplay?: 
   const want = useRef(autoplay);
   const heard = useRef(false);
   const [on, setOn] = useState(autoplay);
+  const [loading, setLoading] = useState(false);
 
   function targets() {
     const file = songFile(src);
@@ -41,7 +42,8 @@ export function SongControl({ src, autoplay = true }: { src: string; autoplay?: 
     want.current = true;
     setOn(true);
     heard.current = false;
-    play();
+    // Browsers only allow sound after a tap, so nothing is fetched before one.
+    if (navigator.userActivation?.hasBeenActive !== false) play();
     if (!autoplay) return;
     const onGesture = () => {
       if (want.current) play();
@@ -70,7 +72,7 @@ export function SongControl({ src, autoplay = true }: { src: string; autoplay?: 
 
   return (
     <>
-      <button type="button" className="song-toggle" aria-pressed={on} aria-label={on ? "Mute music" : "Play music"} onClick={toggle}>
+      <button type="button" className={loading ? "song-toggle is-loading" : "song-toggle"} aria-busy={loading} aria-pressed={on} aria-label={on ? "Mute music" : "Play music"} onClick={toggle}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
           <circle cx="7" cy="18" r="2.4" />
@@ -78,7 +80,7 @@ export function SongControl({ src, autoplay = true }: { src: string; autoplay?: 
           {on ? null : <path d="M5 19 19 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />}
         </svg>
       </button>
-      <audio ref={own} src={assetUrl(src)} loop preload="auto" />
+      <audio ref={own} src={assetUrl(src)} loop preload="none" onWaiting={() => setLoading(true)} onPlaying={() => setLoading(false)} onPause={() => setLoading(false)} onError={() => setLoading(false)} />
     </>
   );
 }

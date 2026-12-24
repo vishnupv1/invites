@@ -131,6 +131,38 @@
   cursor: default;
 }
 
+.ir-tpl-play {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  z-index: 3;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #2b2320;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(43, 35, 32, 0.16);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.ir-tpl-play span { font-size: 10px; }
+.ir-tpl-play b { margin-left: 7px; font-weight: 600; }
+
+@media (max-width: 699px) {
+  .ir-tpl-play {
+    bottom: 22px;
+    width: 38px;
+    min-height: 38px;
+    padding: 0 0 0 2px;
+  }
+  .ir-tpl-play b { display: none; }
+}
+
 .ir-tpl-dots {
   position: absolute;
   left: 0;

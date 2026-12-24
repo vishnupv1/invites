@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { CardInvitePane } from "./CardInvitePane";
+import { CardInvitePane, stillOnly } from "./CardInvitePane";
 import { CARD_SLIDES } from "./card-preview";
+import { claimLive, releaseLive } from "./one-live";
+
+const HOVER_WAIT = 350;
 
 type Props = {
   templateId: string;
@@ -15,19 +18,31 @@ export function TemplateCardPreview({ templateId, name }: Props) {
   const [live, setLive] = useState(false);
   const current = CARD_SLIDES[slide] ?? CARD_SLIDES[0];
   const last = CARD_SLIDES.length - 1;
+  const hover = useRef(0);
+
+  const stop = useCallback(() => {
+    setLive(false);
+    setSlide(0);
+  }, []);
+
+  useEffect(() => () => window.clearTimeout(hover.current), []);
 
   useEffect(() => {
     const node = root.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setLive(Boolean(entry?.isIntersecting)),
-      { rootMargin: "240px 0px", threshold: 0.01 },
-    );
+    if (!live || !node) return;
+    claimLive(stop);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry && !entry.isIntersecting) stop();
+    });
     observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      releaseLive(stop);
+    };
+  }, [live, stop]);
 
   function go(next: number) {
+    setLive(true);
     setSlide(Math.min(last, Math.max(0, next)));
   }
 
@@ -48,6 +63,18 @@ export function TemplateCardPreview({ templateId, name }: Props) {
     <div
       ref={root}
       className="ir-tpl-preview"
+      onPointerMove={(event) => {
+        // Scrolling a card under a resting mouse is not a hover.
+        if (event.pointerType !== "mouse" || live || hover.current || !(event.movementX || event.movementY)) return;
+        hover.current = window.setTimeout(() => {
+          hover.current = 0;
+          setLive(true);
+        }, HOVER_WAIT);
+      }}
+      onPointerLeave={() => {
+        window.clearTimeout(hover.current);
+        hover.current = 0;
+      }}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => {
@@ -66,9 +93,14 @@ export function TemplateCardPreview({ templateId, name }: Props) {
       >
         <span className="ir-tpl-pair">
           <CardInvitePane key={`left-${live}`} templateId={templateId} scroll={current.left} live={live} />
-          <CardInvitePane key={`right-${live}`} templateId={templateId} scroll={current.right} live={live} />
+          <CardInvitePane key={`right-${live}`} templateId={templateId} scroll={current.right} live={live} inside />
         </span>
       </Link>
+      {live || stillOnly(templateId) ? null : (
+        <button type="button" className="ir-tpl-play" aria-label={`Play ${name} preview`} onClick={() => setLive(true)}>
+          <span aria-hidden="true">▶</span><b>Play</b>
+        </button>
+      )}
       <button
         type="button"
         className="ir-tpl-arrow is-prev"
