@@ -47,7 +47,7 @@ export function CardInvitePane({ templateId, scroll, live }: Props) {
     setLoaded((value) => value + 1);
   }
 
-  const walkStill = templateId === "cabin" || templateId === "giftroom";
+  const walkStill = templateId === "giftroom";
 
   return (
     <div ref={root} className="ir-tpl-pane">

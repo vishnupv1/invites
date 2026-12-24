@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 import { createWalkRenderer, releaseWalkRenderer, showWalkStill } from "../lib/walk-gl";
+import comforterFace from "../../public/fonts/comforter.typeface.json";
 
 export type CabinStop = {
   at: number;
@@ -289,10 +290,9 @@ let santa,waveArm,santaHead;
 
 /* ---------- 3D greeting above Santa ---------- */
 const greet3d=((PATH.find(k=>k.stop&&k.stop[1])||{}).stop||[])[0]||'Merry Christmas';
-let merry=null, merryGone=false;
-if([...greet3d].every(ch=>ch.trim()===''||ch.charCodeAt(0)<256||'’‘“”–—…•'.includes(ch))){
- new FontLoader().load('/fonts/comforter.typeface.json',font=>{
-  if(merryGone)return;
+let merry=null, merryGone=false, redraw=()=>{};
+const placeMerry=font=>{
+  if(merryGone||merry)return;
   const text=[...greet3d].every(ch=>font.data.glyphs[ch])?greet3d:'Merry Christmas';
   const geo=new TextGeometry(text,{font,size:.4,height:.07,curveSegments:4,bevelEnabled:true,bevelThickness:.01,bevelSize:.006,bevelOffset:0,bevelSegments:1});
   geo.computeBoundingBox();
@@ -301,8 +301,10 @@ if([...greet3d].every(ch=>ch.trim()===''||ch.charCodeAt(0)<256||'’‘“”–
   merry=new T.Mesh(geo,new T.MeshStandardMaterial({color:'#ffd768',metalness:.55,roughness:.28,emissive:'#ffb62e',emissiveIntensity:.42}));
   merry.castShadow=true;merry.position.set(.55,2.62,-15.02);if(w>2.7)merry.scale.setScalar(2.7/w);
   scene.add(merry);halo(2.1,.55,2.62,-14.9,scene,.38);
- });
-}
+  redraw();
+};
+try{ placeMerry(new FontLoader().parse(comforterFace)); }
+catch{ new FontLoader().load('/fonts/comforter.typeface.json',placeMerry); }
 
 /* ---------- The gifts ---------- */
 const gifts=[];
@@ -350,7 +352,7 @@ cam.rotation.order='YXZ';
 
 /* ---------- Scroll and words ---------- */
 const stops=PATH.filter(k=>k.stop), cap=els.cap; let shown=0,capTimer;
-const room=()=>Math.max(1, els.scroller.scrollHeight-els.scroller.clientHeight), target=()=>quiet?0:Math.min(1,Math.max(0,els.scroller.scrollTop/room()));
+const room=()=>Math.max(1, els.scroller.scrollHeight-els.scroller.clientHeight), target=()=>quiet?.93:Math.min(1,Math.max(0,els.scroller.scrollTop/room()));
 const nearest=p=>p>=.9?stops.length-1:0;
 const words=(i,a=stops[i].stop)=>{cap.classList.add('out');clearTimeout(capTimer);capTimer=setTimeout(()=>{cap.children[0].textContent=a[0];cap.children[1].textContent=a[1];if(cap.children[2])cap.children[2].textContent=a[2]||'';cap.parentElement.classList.toggle('is-scrolling',!a[1]);cap.classList.remove('out')},calm?0:240)};
 const say=i=>{if(i===shown)return;shown=i;words(i)};
@@ -391,7 +393,7 @@ const frame=ms=>{
 };
 renderer.shadowMap.needsUpdate=true;
 let raf=0;
-if(quiet) frame(0);
+if(quiet){ redraw=()=>frame(0); frame(0); }
 else{
   const loop=ms=>{raf=requestAnimationFrame(loop);frame(ms)};
   raf=requestAnimationFrame(loop);
