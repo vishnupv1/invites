@@ -16,9 +16,9 @@ export type CabinEls = {
   bar: HTMLElement;
 };
 
-export function cabinPath(greeting: string, wish: string): CabinStop[] {
+export function cabinPath(greeting: string, wish: string, scroll = "Scroll", hint = "Tap Santa or a gift."): CabinStop[] {
   return [
-    { at: 0, pos: [-7.5, 4.6, 27], look: [0, 4.3, 0], stop: ["Scroll", "", ""] },
+    { at: 0, pos: [-7.5, 4.6, 27], look: [0, 4.3, 0], stop: [scroll, "", ""] },
     { at: 0.085, pos: [-0.6, 1.9, 15.5], look: [4.2, 0.9, 7.4] },
     { at: 0.11, pos: [-0.2, 1.75, 13.8], look: [4, 0.9, 7.4] },
     { at: 0.165, pos: [0, 1.6, 7.6], look: [0, 2.5, 0] },
@@ -34,12 +34,12 @@ export function cabinPath(greeting: string, wish: string): CabinStop[] {
     { at: 0.71, pos: [-1.4, 1.6, -8.9], look: [-4.3, 0.85, -10.35] },
     { at: 0.8, pos: [-2, 1.6, -12.2], look: [-3, 2.8, -19.8] },
     { at: 0.83, pos: [-2, 1.6, -12.4], look: [-2.9, 2.8, -19.8] },
-    { at: 0.93, pos: [-2.95, 1.85, -12.3], look: [1.7, 1.85, -16.4], stop: [greeting, wish, "Tap Santa or a gift."] },
+    { at: 0.93, pos: [-2.95, 1.85, -12.3], look: [1.7, 1.85, -16.4], stop: [greeting, wish, hint] },
     { at: 1, pos: [-2.6, 1.8, -12.5], look: [1.7, 1.75, -16.3] },
   ];
 }
 
-export function mountCabin(els: CabinEls, path: CabinStop[], quiet: boolean) {
+export function mountCabin(els: CabinEls, path: CabinStop[], quiet: boolean, talk?: { santaHo?: string; santaWish?: string; failTitle?: string; failBody?: string }) {
 
 /* ---------- The walk: edit text, timing and camera here ----------
    at   = how far down the page (0 to 1)
@@ -51,7 +51,7 @@ const canvas = els.canvas;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let renderer=null;
 try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'}); }catch(e){}
-if(!renderer){ els.cap.innerHTML='<h1>Santa’s cabin</h1><p>This walk could not start. Check that 3D graphics (hardware acceleration) are on in this browser, then reload.</p>'; els.walk.style.height='100%'; }
+if(!renderer){ els.cap.innerHTML='<h1>'+(talk?.failTitle||'Santa’s cabin')+'</h1><p>'+(talk?.failBody||'This walk could not start. Check that 3D graphics (hardware acceleration) are on in this browser, then reload.')+'</p>'; els.walk.style.height='100%'; }
 else{
 const T=THREE, scene=new T.Scene(), cam=new T.PerspectiveCamera(50,1,.05,300);
 renderer.outputColorSpace=T.SRGBColorSpace;
@@ -293,13 +293,15 @@ const paper=(kind,a,b)=>paint(256,256,(c)=>{c.fillStyle=a;c.fillRect(0,0,256,256
 
 const PAPERS=[['dot','#c4202f','#fff1dc'],['stripe','#fff6e8','#c4202f'],['star','#1f6b4a','#ffd98a'],['','#cfa06a',''],['check','#fff1dc','#2f7a58'],['','#7fb6cf',''],['star','#8e1524','#fff1dc'],['stripe','#1f6b4a','#4f9a74'],['dot','#fff6e8','#5f93ab'],['','#c4202f',''],['dot','#cfa06a','#fff6e8'],['','#1f6b4a','']].map(([k,a,b])=>[mat('#fff',.5,{map:paper(k,a,b)}),a]);
 const RIB=['#ffd98a','#c4202f','#1f6b4a','#fff6e8','#e8b04a','#5f93ab'].map(c=>mat(c,.3,{side:T.DoubleSide,envMapIntensity:.9}));
-const TISSUE=mat('#fff6e6',.9,{side:T.DoubleSide});
+const FUR=mat('#c48a4a',1), BELLY=mat('#efd2a4',1), STARMAT=mat('#ffd56a',.28,{metalness:.55,emissive:'#ffbf55',emissiveIntensity:.4});
+const STARGEO=(()=>{const s=new T.Shape();for(let i=0;i<10;i++){const r=i%2?.38:1,a=i*Math.PI/5-Math.PI/2;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r)}s.closePath();return new T.ExtrudeGeometry(s,{depth:.16,bevelEnabled:false})})();
+const teddy=(k,to)=>{const t=group(0,0,0,0,to);t.scale.setScalar(k);const b=ball(.22,FUR,0,.24,0,t);b.scale.y=1.1;ball(.15,BELLY,0,.24,.1,t).scale.y=1.15;ball(.175,FUR,0,.58,.02,t);ball(.075,BELLY,0,.54,.16,t);ball(.022,M.black,0,.57,.23,t);for(const s of [-1,1]){ball(.065,FUR,s*.13,.73,0,t);ball(.04,BELLY,s*.13,.73,.04,t);ball(.018,M.black,s*.065,.62,.175,t);const a=ball(.085,FUR,s*.23,.32,.07,t);a.scale.set(.8,1.6,.8);a.rotation.z=s*.6;const l=ball(.1,FUR,s*.15,.09,.2,t);l.scale.z=1.6;ball(.06,BELLY,s*.15,.09,.33,t).scale.z=.5;const w=ball(.06,M.red,s*.07,.42,.17,t);w.scale.set(1.2,.75,.5)}ball(.03,M.red,0,.42,.2,t);return t};
 const bow=(k,m,to,y)=>{const g=group(0,y,0,.6,to);g.scale.setScalar(k);for(let i=0;i<6;i++){const p=group(0,0,0,i*Math.PI/3,g),l=add(new T.TorusGeometry(.13,.045,8,22),m,.13,.07,0,p);l.scale.set(1,.62,1);l.rotation.z=.45;l.scale.z=1.5}ball(.07,m,0,.1,0,g);for(const s of [-1,1]){const t=box(.32,.012,.09,m,s*.28,.012,.12*s,g);t.rotation.y=s*.5}};
 const gift=(x,y,z,w,h,d,ry,pi,ri,top)=>{const g=group(x,y,z,ry),[m]=PAPERS[pi],r=RIB[ri],b=Math.min(w,d)*.13,lh=Math.max(.09,h*.2),bh=h-lh;
  box(w,bh,d,m,0,bh/2,0,g);box(w+.008,bh,b,r,0,bh/2,0,g);box(b,bh,d+.008,r,0,bh/2,0,g);
- let inside=null;if(top){inside=group(0,bh,0,0,g);box(w*.9,.006,d*.9,M.dark,0,.004,0,inside);for(let i=0;i<9;i++){const a=i*.7,q=add(new T.ConeGeometry(w*.17,h*.55,4,1,true),i%2?TISSUE:r,Math.cos(a)*w*.25,h*.1,Math.sin(a)*d*.25,inside);q.rotation.set(Math.PI+Math.sin(a)*.45,a,Math.cos(a)*.45)}inside.visible=false}
+ let inside=null,bear=null,pal=null,stars=[];if(top){inside=group(0,bh,0,0,g);box(w*.9,.006,d*.9,M.dark,0,.004,0,inside);bear=teddy(Math.min(w,d)*1.18,inside);bear.position.set(-w*.08,-h*1.05,0);pal=teddy(Math.min(w,d)*.78,inside);pal.position.set(w*.2,-h*1.18,d*.06);for(let i=0;i<7;i++){const a=i*Math.PI*2/7,q=add(STARGEO,STARMAT,Math.cos(a)*w*.28,.08,Math.sin(a)*d*.28,inside);q.scale.setScalar(Math.min(w,d)*.22);q.userData={x:q.position.x,z:q.position.z,o:i};stars.push(q)}inside.visible=false}
  const l=group(0,bh,0,0,g);box(w+.05,lh,d+.05,m,0,lh/2,0,l);box(w+.06,lh+.008,b,r,0,lh/2,0,l);box(b,lh+.008,d+.06,r,0,lh/2,0,l);if(top)bow(Math.min(1.25,Math.max(.5,w*1.1)),r,l,lh);
- const o={g,l,inside,bh,h,w,top,t:-1,open:false};g.traverse(c=>c.userData.gift=o);gifts.push(o);if(y<.1)ground(x,z,w*1.5,d*1.5,ry);return o};
+ const o={g,l,inside,bear,pal,stars,bh,h,w,d,top,t:-1,open:false};g.traverse(c=>c.userData.gift=o);gifts.push(o);if(y<.1)ground(x,z,w*1.5,d*1.5,ry);return o};
 
 [ // x, y, z, width, height, depth, turn, paper, ribbon, on top?
  [2.2,0,-15.75,.85,.62,.75,-.15,0,3,0],[2.22,.62,-15.75,.55,.42,.5,.2,2,0,1],
@@ -317,7 +319,7 @@ const fall=t=>{fo.forEach(([x,y,z,v,o],i)=>{let Y=((y-t*v)%16+16)%16;fp[i*3]=x+M
 {const m=new T.PointsMaterial({size:.2,map:smoke[0].material.map,color:'#ffffff',transparent:true,opacity:.95,depthWrite:false,fog:false});const p=new T.Points(flake,m);p.frustumCulled=false;scene.add(p)}
 
 /* ---------- Confetti ---------- */
-const CN=260,conf=new T.InstancedMesh(new T.PlaneGeometry(.045,.07),new T.MeshBasicMaterial({color:'#fff',side:T.DoubleSide}),CN),bits=Array.from({length:CN},(_,i)=>{conf.setColorAt(i,new T.Color(pick(['#c9303c','#f3c247','#e97f8f','#2f9aa5','#fff1dc','#a56cb3'])));return{p:new T.Vector3(0,-9,0),v:new T.Vector3(),r:rr(0,6),life:0}});conf.frustumCulled=false;scene.add(conf);let ci=0,dummy=new T.Object3D();bits.forEach((b,i)=>{dummy.position.copy(b.p);dummy.updateMatrix();conf.setMatrixAt(i,dummy.matrix)});
+const CN=260,conf=new T.InstancedMesh(STARGEO,new T.MeshBasicMaterial({color:'#fff',side:T.DoubleSide}),CN),bits=Array.from({length:CN},(_,i)=>{conf.setColorAt(i,new T.Color(pick(['#ffd56a','#ffe9a8','#fff6d8','#f3c247','#fff1dc','#ffcf7a'])));return{p:new T.Vector3(0,-9,0),v:new T.Vector3(),r:rr(0,6),life:0}});conf.frustumCulled=false;scene.add(conf);let ci=0,dummy=new T.Object3D();bits.forEach((b,i)=>{dummy.position.copy(b.p);dummy.updateMatrix();conf.setMatrixAt(i,dummy.matrix)});
 const burst=p=>{for(let i=0;i<60;i++){const b=bits[ci++%CN];b.p.copy(p);b.v.set(rr(-1.3,1.3),rr(2,4.2),rr(-.9,1.5));b.life=2.6}};
 
 /* ---------- Camera path ---------- */
@@ -331,14 +333,14 @@ cam.rotation.order='YXZ';
 const stops=PATH.filter(k=>k.stop), cap=els.cap; let shown=0,capTimer;
 const room=()=>Math.max(1, els.scroller.scrollHeight-els.scroller.clientHeight), target=()=>quiet?0:Math.min(1,Math.max(0,els.scroller.scrollTop/room()));
 const nearest=p=>p>=.9?stops.length-1:0;
-const words=(i,a=stops[i].stop)=>{cap.classList.add('out');clearTimeout(capTimer);capTimer=setTimeout(()=>{cap.children[0].textContent=a[0];cap.children[1].textContent=a[1];if(cap.children[2])cap.children[2].textContent=a[2]||'';cap.parentElement.classList.toggle('is-scrolling',a[0]==='Scroll');cap.classList.remove('out')},calm?0:240)};
+const words=(i,a=stops[i].stop)=>{cap.classList.add('out');clearTimeout(capTimer);capTimer=setTimeout(()=>{cap.children[0].textContent=a[0];cap.children[1].textContent=a[1];if(cap.children[2])cap.children[2].textContent=a[2]||'';cap.parentElement.classList.toggle('is-scrolling',!a[1]);cap.classList.remove('out')},calm?0:240)};
 const say=i=>{if(i===shown)return;shown=i;words(i)};
 
 /* ---------- Opening gifts ---------- */
 const ray=new T.Raycaster(),mouse=new T.Vector2();
 const hit=e=>{if(cur<.9)return null;const box=canvas.getBoundingClientRect();mouse.set((e.clientX-box.left)/box.width*2-1,1-(e.clientY-box.top)/box.height*2);ray.setFromCamera(mouse,cam);const h=ray.intersectObjects([santa,...gifts.map(g=>g.g)],true)[0];return h&&(h.object.userData.gift||'santa')};
 let ho=0;
-canvas.addEventListener('click',e=>{const o=hit(e);if(o==='santa'){if(!ho){ho=2.4;words(shown,['Ho ho ho!','Merry Christmas! Go on, open one.','']);burst(new T.Vector3(.55,2.2,-15.4))}return}if(!o||o.t>=0)return;o.t=0;if(o.top&&!o.open)burst(o.g.localToWorld(new T.Vector3(0,o.h,0)))});
+canvas.addEventListener('click',e=>{const o=hit(e);if(o==='santa'){if(!ho){ho=2.4;words(shown,[talk?.santaHo||'Ho ho ho!',talk?.santaWish||'Merry Christmas! Go on, open one.','']);burst(new T.Vector3(.55,2.2,-15.4))}return}if(!o||o.t>=0)return;o.t=0;if(o.top&&!o.open)burst(o.g.localToWorld(new T.Vector3(0,o.h,0)))});
 canvas.addEventListener('pointermove',e=>canvas.classList.toggle('hot',e.pointerType==='mouse'&&!!hit(e)));
 
 /* ---------- Frame loop ---------- */
@@ -360,9 +362,9 @@ const frame=ms=>{
     cat.scale.y=1+.025*Math.sin(t*1.7);bulbs.forEach((b,i)=>b.material.opacity=.45+.25*Math.sin(t*1.6+i*1.7));
     waveArm.rotation.z=.62+.24*Math.sin(t*(ho>0?11:4.2));santaHead.rotation.set(.03*Math.sin(t*1.3),.1*Math.sin(t*.7),.05*Math.sin(t*2.1))}
   if(ho>0){ho=Math.max(0,ho-dt);santa.position.y=calm?0:Math.abs(Math.sin((2.4-ho)*5.2))*.09*Math.min(1,ho);if(!ho){santa.position.y=0;if(shown===stops.length-1)words(shown)}}
-  for(const o of gifts)if(o.t>=0){o.t+=dt*(calm?9:1.5);const k=Math.min(1,o.t);if(o.top){const a=o.open?1-ease(k):1-(1-k)**3;o.l.position.set(o.w*.42*a,o.bh+Math.sin(Math.min(1,a)*Math.PI*.62)*o.h*.62*(o.open?a:1),0);o.l.rotation.z=-.75*a;o.inside.visible=a>.02;o.inside.scale.y=Math.max(.01,a)}else o.g.rotation.z=Math.sin(k*Math.PI*5)*.025*(1-k);
+  for(const o of gifts)if(o.t>=0){o.t+=dt*(calm?9:1.5);const k=Math.min(1,o.t);if(o.top){const a=o.open?1-ease(k):1-(1-k)**3;o.l.position.set(o.w*.42*a,o.bh+Math.sin(Math.min(1,a)*Math.PI*.62)*o.h*.62*(o.open?a:1),0);o.l.rotation.z=-.75*a;o.inside.visible=a>.02;if(o.bear){o.bear.position.y=-o.h*1.05+a*(o.h*1.05+.05);o.bear.rotation.y=a*.45}if(o.pal){o.pal.position.y=-o.h*1.18+a*(o.h*1.18+.02);o.pal.rotation.y=-a*.35}o.stars.forEach(s=>{s.position.set(s.userData.x*(.7+a*1.35),.12+a*(.52+s.userData.o*.055),s.userData.z*(.7+a*1.35));s.rotation.set(-.35+a*.5,s.userData.o+a*1.4,a*(s.userData.o%2?1:-1))})}else o.g.rotation.z=Math.sin(k*Math.PI*5)*.025*(1-k);
     if(k>=1){o.t=-1;if(o.top)o.open=!o.open;renderer.shadowMap.needsUpdate=true}}
-  let live=false;bits.forEach((b,i)=>{if(b.life<=0)return;live=true;b.life-=dt;b.v.y-=5.2*dt;b.v.multiplyScalar(1-1.3*dt);b.p.addScaledVector(b.v,dt);if(b.p.y<.05){b.p.y=.05;b.v.set(0,0,0)}dummy.position.copy(b.p);dummy.rotation.set(b.r+t*5,b.r*2+t*3,0);dummy.scale.setScalar(Math.min(1,Math.max(0,b.life*2)));dummy.updateMatrix();conf.setMatrixAt(i,dummy.matrix)});if(live)conf.instanceMatrix.needsUpdate=true;
+  let live=false;bits.forEach((b,i)=>{if(b.life<=0)return;live=true;b.life-=dt;b.v.y-=5.2*dt;b.v.multiplyScalar(1-1.3*dt);b.p.addScaledVector(b.v,dt);if(b.p.y<.05){b.p.y=.05;b.v.set(0,0,0)}dummy.position.copy(b.p);dummy.rotation.set(b.r+t*5,b.r*2+t*3,0);dummy.scale.setScalar(Math.min(1,Math.max(0,b.life*2))*.07);dummy.updateMatrix();conf.setMatrixAt(i,dummy.matrix)});if(live)conf.instanceMatrix.needsUpdate=true;
   say(nearest(cur));els.bar.style.transform=`scaleX(${cur})`;
   renderer.render(scene,cam);
   if(!canvas.classList.contains('on'))canvas.classList.add('on');

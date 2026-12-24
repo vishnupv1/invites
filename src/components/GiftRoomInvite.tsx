@@ -1,19 +1,23 @@
 import { useEffect, useRef } from "react";
 import type { InviteFields } from "../types";
 import { useFonts } from "../lib/fonts";
+import { sendingLine, wishCopy, wishLangOf, wishUsesMalayalam } from "../lib/wish-copy";
 import { giftRoomPath, mountGiftRoom } from "./gift-room-scene";
 import "./gift-room.css";
 
 export function GiftRoomInvite({ fields, quiet = false }: { fields: InviteFields; quiet?: boolean }) {
-  useFonts("Figtree", "Gloock");
+  const lang = wishLangOf(fields);
+  const copy = wishCopy(lang);
+  useFonts("Figtree", "Gloock", "Noto Sans Malayalam");
   const scroller = useRef<HTMLDivElement>(null);
   const walk = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const cap = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const sender = fields.names.trim() || fields.hosts.trim() || "With love";
-  const greeting = fields.title.trim() || "Merry Christmas";
-  const wish = fields.message.trim() || "May your heart be light, your home be happy, and your new year sparkle with beautiful possibilities.";
+  const sender = fields.names.trim() || fields.hosts.trim() || copy.love;
+  const greeting = fields.title.trim() || copy.greeting;
+  const wish = fields.message.trim() || copy.wish;
+  const malayalam = wishUsesMalayalam(lang, sender, greeting, wish);
 
   useEffect(() => {
     if (!scroller.current || !walk.current || !canvas.current || !cap.current || !bar.current) return;
@@ -25,21 +29,22 @@ export function GiftRoomInvite({ fields, quiet = false }: { fields: InviteFields
         cap: cap.current,
         bar: bar.current,
       },
-      giftRoomPath(greeting, wish),
+      giftRoomPath(greeting, wish, copy.scroll, copy.roomHint),
       quiet,
+      { failTitle: copy.roomFail, failBody: copy.fail },
     );
-  }, [greeting, wish, quiet]);
+  }, [greeting, wish, quiet, copy.scroll, copy.roomHint, copy.roomFail, copy.fail]);
 
   return (
-    <div className={quiet ? "gr is-still" : "gr"} ref={scroller}>
+    <div className={`${quiet ? "gr is-still" : "gr"}${malayalam ? " is-ml" : ""}`} ref={scroller} lang={lang === "ml" ? "ml" : undefined}>
       <div className="gr-pin">
-        <canvas ref={canvas} className="gr-stage" aria-label="A 3D walk from the street, through a house, to a corner full of gifts" />
+        <canvas ref={canvas} className="gr-stage" aria-label={copy.roomAria} />
         <div className="gr-shade" />
         <div className="gr-ui">
           <div className={quiet ? "gr-copy" : "gr-copy is-scrolling"}>
-            <p className="gr-from">From {sender}</p>
+            <p className="gr-from">{sendingLine(sender, lang)}</p>
             <div ref={cap} className="gr-cap" aria-live="polite">
-              <h1>{quiet ? greeting : "Scroll"}</h1>
+              <h1>{quiet ? greeting : copy.scroll}</h1>
               <p>{quiet ? wish : ""}</p>
               <p className="gr-hint" />
             </div>

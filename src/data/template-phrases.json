@@ -8,13 +8,13 @@
   "giftroom": {
     "style": "3D house walk",
     "occasion": "Christmas",
-    "languages": ["English"],
+    "languages": ["English", "Malayalam"],
     "hook": "with a scroll through a Christmas house that ends at gifts you can open"
   },
   "cabin": {
     "style": "Snowy cabin walk",
     "occasion": "Christmas",
-    "languages": ["English"],
+    "languages": ["English", "Malayalam"],
     "hook": "with a scroll through the snow into Santa's cabin"
   },
   "bettertogether": {

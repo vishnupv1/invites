@@ -72,6 +72,7 @@ import { PRICE_LINE } from "../lib/price-copy";
 import phrases from "../data/template-phrases.json" with { type: "json" };
 import { primaryTopicForTemplate, templateSeo, topicsForTemplate } from "../data/topics";
 import { templateFacts } from "../lib/template-facts.mjs";
+import { defaultsForWishLang, type WishLang } from "../lib/wish-copy";
 import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
 import { useLibrary } from "../state";
 import type { EventId, InviteFields, Template } from "../types";
@@ -266,6 +267,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
   );
   const [swatchFor, setSwatchFor] = useState<{ id: string; swatch: string } | null>(null);
   const [lang, setLang] = useState<ThiruvizhaLang>("both");
+  const [wishLang, setWishLang] = useState<WishLang>("en");
   const { signedIn, ready } = useSession();
   const account = ready && signedIn;
   const requested = params.get("event") as EventId | null;
@@ -307,7 +309,12 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
 
   const swatch = swatchFor?.id === template.id ? swatchFor.swatch : template.meta.defaultTheme;
   const themeName = template.meta.themes.find((item) => item.id === swatch)?.name;
-  const fields = sampleFor(template, event);
+  const sample = sampleFor(template, event);
+  const malayalamWish = template.id === "cabin" || template.id === "giftroom";
+  const wishDefaults = malayalamWish ? defaultsForWishLang(wishLang, sample.title, sample.message) : null;
+  const fields = wishDefaults
+    ? { ...sample, lines: wishLang === "en" ? "" : wishLang, title: wishDefaults.title, message: wishDefaults.message }
+    : sample;
   const others = templatesFor(event).filter((item) => item.id !== template.id).slice(0, 4);
   const tamil = template.style === "thiruvizha";
   const seo = templateSeo(template.id);
@@ -366,7 +373,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
         <Link className="ir-detail-back" to={catalogTo} aria-label="Back to templates"><BackIcon /></Link>
         <FavoriteHeart className="ir-detail-save" liked={favs.includes(template.id)} name={template.name} onClick={() => toggle(template.id)} />
         <div ref={previewRef} className={device === "desk" ? "ir-detail-frame is-desk" : "ir-detail-frame"}>
-          <GuestPreview key={`${template.id}-${swatch}-${lang}-${event}`} template={template} fields={fields} swatch={swatch} lang={lang} />
+          <GuestPreview key={`${template.id}-${swatch}-${lang}-${wishLang}-${event}`} template={template} fields={fields} swatch={swatch} lang={lang} />
         </div>
         <p className="ir-detail-pill"><PlayIcon /> Playing the opening</p>
       </div>
@@ -433,6 +440,11 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
                   <dt>Languages</dt>
                   <dd>English, Tamil, or both</dd>
                 </div>
+              ) : malayalamWish ? (
+                <div>
+                  <dt>Languages</dt>
+                  <dd>English or Malayalam</dd>
+                </div>
               ) : null}
               {template.asks.audio ? (
                 <div>
@@ -490,6 +502,22 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
                     ] as const
                   ).map(([item, label]) => (
                     <button key={item} type="button" aria-pressed={lang === item} onClick={() => setLang(item)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : malayalamWish ? (
+              <div className="buy-block">
+                <span>Language</span>
+                <div className="buy-langs" role="group" aria-label="Language">
+                  {(
+                    [
+                      ["en", "English"],
+                      ["ml", "മലയാളം"],
+                    ] as const
+                  ).map(([item, label]) => (
+                    <button key={item} type="button" lang={item === "ml" ? "ml" : undefined} aria-pressed={wishLang === item} onClick={() => setWishLang(item)}>
                       {label}
                     </button>
                   ))}

@@ -184,6 +184,25 @@ html.ir-embed .gr {
   .gr-cap p:not(.gr-hint) { font-size: 15px; line-height: 1.45; }
   .gr-cap .gr-hint { font-size: 12px; }
 }
+.gr.is-ml,
+.gr.is-ml .gr-from,
+.gr.is-ml .gr-cap p,
+.gr.is-ml .gr-hint {
+  font-family: "Noto Sans Malayalam", Figtree, system-ui, sans-serif;
+}
+.gr.is-ml .gr-from,
+.gr.is-ml .gr-copy.is-scrolling h1,
+.ir-app .gr.is-ml .gr-copy.is-scrolling h1 {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.gr.is-ml h1,
+.ir-app .gr.is-ml h1,
+.ir-app .ir-preview .gr.is-ml h1 {
+  font-family: "Noto Sans Malayalam", Gloock, Georgia, serif;
+  font-weight: 600;
+  line-height: 1.25;
+}
 @media (prefers-reduced-motion: reduce) {
   .gr * { transition: none !important; }
   .gr-copy.is-scrolling .gr-scroll-cue { animation: none; opacity: .5; }

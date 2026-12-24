@@ -69,6 +69,7 @@ import { formatPrice, getTemplate, hasComponent, isWishTemplate, sampleFor, uses
 import { isMultiFunction } from "../lib/multi-function";
 import { missingChecks, publishChecks } from "../lib/publish-check";
 import { readCoupleNames } from "../lib/couple-names";
+import { defaultsForWishLang, wishLangOf, type WishLang } from "../lib/wish-copy";
 import { assetUrl, ensureSession, getInviteRecord, getToken, listPurchases, publishSaved, saveDraft, updateInvite, uploadMedia, type EditorState } from "../api";
 import { searchPlaces, type PlaceHit } from "../lib/media";
 import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
@@ -1288,6 +1289,27 @@ export function Editor({
                     <>
                       <button type="button" className="ed-chip" aria-pressed={engageLang === "en"} onClick={() => setEngageLang("en")}>English</button>
                       <button type="button" className="ed-chip" lang="ml" aria-pressed={engageLang === "ml"} onClick={() => setEngageLang("ml")}>മലയാളം</button>
+                    </>
+                  ) : template.id === "cabin" || template.id === "giftroom" ? (
+                    <>
+                      {([
+                        ["en", "English"],
+                        ["ml", "മലയാളം"],
+                      ] as const).map(([item, label]) => (
+                        <button
+                          key={item}
+                          type="button"
+                          className="ed-chip"
+                          lang={item === "ml" ? "ml" : undefined}
+                          aria-pressed={wishLangOf(draft) === item}
+                          onClick={() => {
+                            const next = defaultsForWishLang(item as WishLang, draft.title, draft.message);
+                            patchDraft({ lines: item === "en" ? "" : item, title: next.title, message: next.message });
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
                     </>
                   ) : (
                     <>
