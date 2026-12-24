@@ -22,6 +22,7 @@ import { fallbackCover } from "../lib/cover";
 import { PRICE_LINE, PRICE_RANGE } from "../lib/price-copy";
 import { trackNamesEntered } from "../lib/analytics";
 import { saveCoupleNames } from "../lib/couple-names";
+import { designLoading } from "../lib/design-loading";
 import type { Template } from "../types";
 import "./shell-home.css";
 
@@ -76,7 +77,7 @@ function HeroPhone({ template, className = "", still = false }: { template: Temp
       });
       if (!opener) {
         if (tries < 30) {
-          tries += 1;
+          if (!designLoading(root)) tries += 1;
           play = window.setTimeout(attempt, 40);
         }
         return;

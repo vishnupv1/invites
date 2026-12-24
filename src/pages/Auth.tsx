@@ -11,6 +11,7 @@ import { ArrowIcon, BackIcon, CheckIcon } from "../components/shell/marks";
 import { getTemplate, sampleFor } from "../data/templates";
 import { trackEvent } from "../lib/analytics";
 import { prepareGoogleSignIn, signInWithGoogle } from "../lib/google";
+import { designLoading } from "../lib/design-loading";
 import type { InviteFields, Template } from "../types";
 import "./auth.css";
 
@@ -97,7 +98,7 @@ function SignInPhone({ template, fields }: { template: Template; fields: InviteF
       });
       if (!opener) {
         if (tries < 30) {
-          tries += 1;
+          if (!designLoading(root)) tries += 1;
           play = window.setTimeout(attempt, 40);
         }
         return;

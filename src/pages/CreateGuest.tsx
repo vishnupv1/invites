@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { getHost, getToken, listEvents, listPurchases, listTemplates, logIn, publishSaved, saveDraft, signUp, updateInvite } from "../api";
+import { getHost, getToken, listEvents, listPurchases, listTemplates, logIn, publishSaved, saveDraft, signUp, updateInvite, type EditorState } from "../api";
 import { DesktopNav } from "../components/shell/DesktopNav";
 import { PlayingInvite } from "../components/shell/PlayingInvite";
 import { IrApp } from "../components/shell/IrApp";
@@ -151,7 +151,9 @@ export function CreateGuest() {
   const creatingRef = useRef<Promise<string> | null>(null);
   const liveRef = useRef(false);
 
+  const editorOwnsRef = useRef(false);
   const onEditorInvite = useCallback((id: string) => {
+    editorOwnsRef.current = true;
     inviteIdRef.current = id;
   }, []);
   const onEditorSummary = useCallback((summary: { names: string; date: string; time: string; venue: string }) => {
@@ -250,6 +252,8 @@ export function CreateGuest() {
     const editor = { swatch, receptionOn };
     const timer = window.setTimeout(() => {
       const run = async () => {
+        // The editor saves the full draft. This shorter form must not replace it.
+        if (editorOwnsRef.current) return;
         if (liveRef.current && inviteIdRef.current) {
           const saved = await updateInvite(inviteIdRef.current, templateIdNow, payload, editor);
           trackSaveDraft(saved, templateIdNow);
@@ -378,7 +382,7 @@ export function CreateGuest() {
     const localKey = `invitesready.editor-draft.v1.${template.id}`;
     const localRaw = localStorage.getItem(localKey);
     const local = localRaw
-      ? (JSON.parse(localRaw) as { fields?: InviteFields; editor?: { swatch: string; receptionOn: boolean; sections: { id: string; on: boolean }[] } })
+      ? (JSON.parse(localRaw) as { fields?: InviteFields; editor?: EditorState })
       : null;
     const source = local?.fields ?? fields;
     if (!source) return "";

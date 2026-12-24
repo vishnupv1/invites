@@ -8,3 +8,11 @@ npm run dev
 ```
 
 The dev server proxies `/api` and `/media` to `http://127.0.0.1:4010`. Start the API first. Paid templates open Razorpay Checkout; the API creates and verifies each payment before recording the purchase.
+
+## Tests
+
+```bash
+node --test src/lib/*.test.mjs
+```
+
+Every design loads on its own. Import designs from `src/components/designs.tsx`, never from their own file, or every guest downloads them. A test checks this.

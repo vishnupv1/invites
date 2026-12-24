@@ -28,7 +28,7 @@ export function localFontReader(root) {
 }
 
 export async function fetchInvite(code, apiBase) {
-  const response = await fetch(`${apiBase}/api/invites/${encodeURIComponent(code)}`);
+  const response = await fetch(`${apiBase}/api/invites/${encodeURIComponent(code)}`, { signal: AbortSignal.timeout(6000) });
   if (!response.ok) return null;
   return response.json();
 }

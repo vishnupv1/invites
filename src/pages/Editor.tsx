@@ -1,57 +1,61 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { AnnaInvite, type AnnaTheme } from "../components/AnnaInvite";
-import { AureliaInvite } from "../components/AureliaInvite";
-import { Baptism2Invite } from "../components/Baptism2Invite";
-import { BeachInvite } from "../components/BeachInvite";
-import { BotanicaInvite } from "../components/BotanicaInvite";
-import { GrandDoorInvite } from "../components/GrandDoorInvite";
-import { GrandEnvelopeInvite } from "../components/GrandEnvelopeInvite";
-import { HeavenlyInvite } from "../components/HeavenlyInvite";
-import { PullInvite } from "../components/PullInvite";
-import { InlandInvite } from "../components/InlandInvite";
-import { HomeInvite } from "../components/HomeInvite";
-import { VivahInvite } from "../components/VivahInvite";
-import { GazalInvite } from "../components/GazalInvite";
-import { ShaadiInvite } from "../components/ShaadiInvite";
-import { ThiruvizhaInvite, type ThiruvizhaLang } from "../components/ThiruvizhaInvite";
-import { PastalInvite } from "../components/PastalInvite";
-import { PalaceInvite } from "../components/PalaceInvite";
-import { MoonlitInvite } from "../components/MoonlitInvite";
-import { VillaInvite } from "../components/VillaInvite";
-import { HansaInvite } from "../components/HansaInvite";
-import { BloomInvite } from "../components/BloomInvite";
-import { LaceInvite } from "../components/LaceInvite";
-import { GoaInvite } from "../components/GoaInvite";
-import { LotusInvite } from "../components/LotusInvite";
-import { LotusEngageInvite } from "../components/LotusEngageInvite";
-import { RoseInvite } from "../components/RoseInvite";
-import { FirstDanceInvite, firstDanceThemeOf } from "../components/FirstDanceInvite";
-import { SatinBowInvite } from "../components/SatinBowInvite";
-import { TempleBellsInvite } from "../components/TempleBellsInvite";
-import { JournalInvite } from "../components/JournalInvite";
-import { PeacockInvite } from "../components/PeacockInvite";
-import { BackwaterInvite } from "../components/BackwaterInvite";
-import { BlockbusterInvite } from "../components/BlockbusterInvite";
-import { JasmineInvite } from "../components/JasmineInvite";
-import { CelestialInvite } from "../components/CelestialInvite";
-import { RaasInvite } from "../components/RaasInvite";
-import { MarbleInvite } from "../components/MarbleInvite";
-import { ForeverInvite } from "../components/ForeverInvite";
-import { EstateInvite } from "../components/EstateInvite";
-import { BaliInvite } from "../components/BaliInvite";
-import { SecretGardenInvite } from "../components/SecretGardenInvite";
-import { SageInvite } from "../components/SageInvite";
-import { PeonyInvite } from "../components/PeonyInvite";
-import { DeepamInvite } from "../components/DeepamInvite";
-import { RedThreadInvite } from "../components/RedThreadInvite";
-import { BetterTogetherInvite } from "../components/BetterTogetherInvite";
+import {
+  AnnaInvite,
+  AureliaInvite,
+  BackwaterInvite,
+  BaliInvite,
+  Baptism2Invite,
+  BeachInvite,
+  BetterTogetherInvite,
+  BlockbusterInvite,
+  BloomInvite,
+  BotanicaInvite,
+  CelestialInvite,
+  DeepamInvite,
+  EstateInvite,
+  FirstDanceInvite,
+  ForeverInvite,
+  GazalInvite,
+  GoaInvite,
+  GrandDoorInvite,
+  GrandEnvelopeInvite,
+  HansaInvite,
+  HeavenlyInvite,
+  HomeInvite,
+  InlandInvite,
+  JasmineInvite,
+  JournalInvite,
+  LaceInvite,
+  LotusEngageInvite,
+  LotusInvite,
+  MarbleInvite,
+  MoonlitInvite,
+  PalaceInvite,
+  PastalInvite,
+  PeaceInvite,
+  PeacockInvite,
+  PeonyInvite,
+  PullInvite,
+  RaasInvite,
+  RedThreadInvite,
+  RoseInvite,
+  SageInvite,
+  SatinBowInvite,
+  SecretGardenInvite,
+  ShaadiInvite,
+  StarryFairytaleInvite,
+  TempleBellsInvite,
+  ThiruvizhaInvite,
+  VillaInvite,
+  VivahInvite,
+  WeddingRideInvite,
+} from "../components/designs";
+import type { AnnaTheme } from "../components/AnnaInvite";
+import type { ThiruvizhaLang } from "../components/ThiruvizhaInvite";
 import { AudioClipGuard } from "../components/AudioClipGuard";
 import { ClipWave } from "../components/ClipWave";
 import { SongControl } from "../components/SongControl";
-import { WeddingRideInvite } from "../components/WeddingRideInvite";
-import { StarryFairytaleInvite } from "../components/StarryFairytaleInvite";
-import { PeaceInvite } from "../components/PeaceInvite";
 import { SHAADI_SHOTS, SHAADI_STORY_COUNT, festivitiesOf, shaadiPhotoShots, type ShaadiFunction } from "../components/shaadi";
 import { clipStart, librarySong, songFile, SONGS, withClip } from "../data/music";
 import { notesJson, photoCrop, photoNotes, spliceNotes, type PhotoNote } from "../data/photos";
@@ -64,15 +68,17 @@ import { ArrowIcon, BackIcon, CheckIcon, PencilIcon, PlayIcon } from "../compone
 import { getEvent } from "../data/events";
 import { eventName, titleArtOn, withEventName, withTitleArt } from "../data/custom";
 import { DateField, TimeField } from "../components/WhenFields";
+import { draftDecision, sameDraft } from "../lib/draft-choice";
+import { splitFields } from "../lib/hidden-fields";
 import { PackFields } from "./PackFields";
 import { formatPrice, getTemplate, hasComponent, isWishTemplate, sampleFor, usesField } from "../data/templates";
 import { isMultiFunction } from "../lib/multi-function";
 import { missingChecks, publishChecks } from "../lib/publish-check";
 import { readCoupleNames } from "../lib/couple-names";
 import { defaultsForWishLang, wishLangOf, type WishLang } from "../lib/wish-copy";
-import { assetUrl, getInviteRecord, getToken, listPurchases, publishSaved, saveDraft, updateInvite, uploadMedia, type EditorState } from "../api";
+import { assetUrl, getInviteRecord, getToken, listPurchases, publishSaved, saveDraft, updateInvite, uploadMedia, type EditorState, type InviteRecord } from "../api";
 import { searchPlaces, type PlaceHit } from "../lib/media";
-import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
+import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, firstDanceThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
 import { useLibrary } from "../state";
 import { useSession } from "../session";
 import { hold, SmartButton, Spinner } from "../components/Loader";
@@ -195,19 +201,13 @@ function sectionsFor(template: Template, draft: InviteFields): Section[] {
   }));
 }
 
-function shownFields(model: Model): InviteFields {
+function splitModel(model: Model) {
   const on = (id: string) => model.sections.find((item) => item.id === id)?.on !== false;
-  const draft = model.draft;
-  return {
-    ...draft,
-    dress: on("dress") ? draft.dress : "",
-    photos: on("gallery") ? draft.photos : [],
-    message: on("message") ? draft.message : "",
-    audio: on("music") ? draft.audio : "",
-    receptionTime: on("reception") && model.receptionOn ? draft.receptionTime : "",
-    receptionVenue: on("reception") && model.receptionOn ? draft.receptionVenue : "",
-    receptionAddress: on("reception") && model.receptionOn ? draft.receptionAddress : "",
-  };
+  return splitFields(model.draft, (id) => (id === "reception" ? on(id) && model.receptionOn : on(id)));
+}
+
+function shownFields(model: Model): InviteFields {
+  return splitModel(model).shown;
 }
 
 function editorState(model: Model): EditorState {
@@ -215,11 +215,16 @@ function editorState(model: Model): EditorState {
     swatch: model.swatch,
     receptionOn: model.receptionOn,
     sections: model.sections.map((item) => ({ id: item.id, on: item.on })),
+    hidden: splitModel(model).hidden,
   };
 }
 
+function sideOf(model: Model) {
+  return { fields: shownFields(model), editor: editorState(model) };
+}
+
 function modelFromSaved(template: Template, fields: InviteFields, editor?: EditorState | null): Model {
-  const merged = { ...sampleFor(template, fields.event), ...fields };
+  const merged = { ...sampleFor(template, fields.event), ...fields, ...editor?.hidden };
   if (template.id === "peace" && merged.detail === "Priya & Vivek") merged.detail = "Our guest";
   const base = sectionsFor(template, merged);
   const saved = new Map((editor?.sections ?? []).map((item) => [item.id, item.on]));
@@ -239,12 +244,25 @@ function readLocal(templateId: string) {
   try {
     const raw = localStorage.getItem(localDraftKey(templateId));
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as { fields?: InviteFields; editor?: EditorState | null };
+    const parsed = JSON.parse(raw) as { fields?: InviteFields; editor?: EditorState | null; at?: number };
     if (!parsed.fields) return null;
     return parsed;
   } catch {
     return null;
   }
+}
+
+/** Saving the same content again, as signing in does, does not count as an edit. */
+function writeLocal(templateId: string, side: { fields: InviteFields; editor: EditorState }) {
+  const before = readLocal(templateId);
+  const same = before?.fields && sameDraft(side, { fields: before.fields, editor: before.editor });
+  localStorage.setItem(localDraftKey(templateId), JSON.stringify({ ...side, at: (same && before.at) || Date.now() }));
+}
+
+function editedLabel(value: string | number | undefined) {
+  const at = value ? new Date(value) : null;
+  if (!at || Number.isNaN(at.getTime())) return "edited just now";
+  return `edited ${at.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}`;
 }
 
 function modelFor(template: Template, eventId: string | undefined): Model {
@@ -355,6 +373,10 @@ export function Editor({
   const persistRef = useRef<() => Promise<void>>(async () => undefined);
   const beginPublishRef = useRef<() => void>(() => undefined);
   const resumePublish = useRef(false);
+  const [choosing, setChoosing] = useState(false);
+  const [draftChoice, setDraftChoice] = useState<InviteRecord | null>(null);
+  const settled = useRef<{ promise: Promise<void>; done: () => void } | null>(null);
+  const openedSaved = useRef(false);
   const resumeUpload = useRef<(() => Promise<void>) | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
@@ -394,36 +416,107 @@ export function Editor({
     };
   }, [template, inviteQuery, navigate, params]);
 
+  /** True until we know whether this account already has a draft of this design. Nothing is saved to it before that. */
+  function mustSettle() {
+    return !resumedRef.current && !inviteIdRef.current && !inviteQuery && params.get("fresh") !== "1";
+  }
+
+  function settle() {
+    if (!mustSettle()) return Promise.resolve();
+    if (!settled.current) {
+      let done: () => void = () => undefined;
+      const promise = new Promise<void>((resolve) => { done = resolve; });
+      settled.current = { promise, done };
+    }
+    return settled.current.promise;
+  }
+
+  function finishSettling() {
+    resumedRef.current = true;
+    settled.current?.done();
+    settled.current = null;
+  }
+
+  function openSaved(record: InviteRecord) {
+    if (!template) return;
+    inviteIdRef.current = record.id;
+    codeRef.current = record.code;
+    statusRef.current = record.status === "live" ? "live" : "draft";
+    dirtyRef.current = false;
+    openedSaved.current = true;
+    const next = modelFromSaved(template, record.fields, record.editor);
+    modelRef.current = next;
+    setModel(next);
+    setPast([]);
+    setFuture([]);
+    setSaveLabel("Draft saved");
+    localStorage.removeItem(localDraftKey(template.id));
+    onInviteRef.current?.(record.id);
+    finishSettling();
+    if (!embedded) navigate(keepFrom(`/create/${template.id}?invite=${record.id}`), { replace: true });
+  }
+
+  /** The draft on this device goes on as its own invitation. The one on the account is left alone. */
+  function keepThisDevice() {
+    setDraftChoice(null);
+    dirtyRef.current = true;
+    finishSettling();
+    void persistRef.current();
+  }
+
+  /** The draft on this device is saved as its own draft first, then the one on the account opens. */
+  async function continueSaved(record: InviteRecord) {
+    const current = modelRef.current;
+    if (!current || !template) return;
+    setChoosing(true);
+    try {
+      const { fields, editor } = sideOf(current);
+      const other = await saveDraft(template.id, fields, editor);
+      trackSaveDraft(other, template.id);
+      setDraftChoice(null);
+      openSaved(record);
+      remember(other);
+      notify("Your other version is kept under Drafts.");
+    } catch (reason) {
+      notify(reason instanceof Error ? reason.message : "Could not save this version. Try again.", "bad");
+    } finally {
+      setChoosing(false);
+    }
+  }
+
   useEffect(() => {
     if (resumedRef.current || !template || !signedIn || !libraryReady || inviteQuery || params.get("fresh") === "1") return;
-    resumedRef.current = true;
-    const local = readLocal(template.id);
-    const existing = invites.find((item) => item.templateId === template.id && item.status === "draft");
-    if (existing) {
-      inviteIdRef.current = existing.id;
-      codeRef.current = existing.code;
-      statusRef.current = "draft";
-      onInviteRef.current?.(existing.id);
-      if (dirtyRef.current || local?.fields) {
-        dirtyRef.current = true;
-        void persistRef.current();
-      } else if (embedded) {
-        getInviteRecord(existing.id)
-          .then((record) => {
-            if (record.templateId !== template.id) return;
-            setModel(modelFromSaved(template, record.fields, record.editor));
-            setSaveLabel("Draft saved");
-          })
-          .catch(() => undefined);
-      } else {
-        navigate(keepFrom(`/create/${template.id}?invite=${existing.id}`), { replace: true });
-      }
-      return;
-    }
-    if (local?.fields) {
+    const local = Boolean(readLocal(template.id)?.fields);
+    const existing = inviteIdRef.current ? undefined : invites.find((item) => item.templateId === template.id && item.status === "draft");
+    const saveOwn = () => {
+      finishSettling();
+      if (!local && !dirtyRef.current) return;
       dirtyRef.current = true;
       void persistRef.current();
+    };
+    if (!existing) {
+      saveOwn();
+      return;
     }
+    let cancel = false;
+    getInviteRecord(existing.id)
+      .then((record) => {
+        const current = modelRef.current;
+        if (cancel || resumedRef.current || !current) return;
+        if (!local && !dirtyRef.current) return openSaved(record);
+        const samples = template.events.flatMap((event) => {
+          const sample = modelFor(template, event);
+          return [sample, { ...sample, draft: { ...sample.draft, names: sampleFor(template, event).names } }];
+        });
+        const saved = sideOf(modelFromSaved(template, record.fields, record.editor));
+        if (draftDecision(sideOf(current), saved, samples.map(sideOf)) === "saved") openSaved(record);
+        else setDraftChoice(record);
+      })
+      .catch(() => {
+        // The saved draft could not be read, so it is left alone. This one is saved on its own.
+        if (!cancel && !resumedRef.current) saveOwn();
+      });
+    return () => { cancel = true; };
   }, [template, signedIn, libraryReady, inviteQuery, invites, navigate, params, remember]);
 
   useEffect(() => {
@@ -500,13 +593,18 @@ export function Editor({
   }, [device, model, tab]);
 
   persistRef.current = async () => {
+    if (!modelRef.current || !template || !dirtyRef.current) return;
+    if (getToken() && mustSettle()) {
+      // Kept on this device while we check the account, in case the page closes first.
+      writeLocal(template.id, sideOf(modelRef.current));
+      await settle();
+    }
     const current = modelRef.current;
-    if (!current || !template || !dirtyRef.current) return;
+    if (!current || !dirtyRef.current) return;
     dirtyRef.current = false;
-    const fields = shownFields(current);
-    const editor = editorState(current);
+    const { fields, editor } = sideOf(current);
     if (!getToken()) {
-      localStorage.setItem(localDraftKey(template.id), JSON.stringify({ fields, editor, at: Date.now() }));
+      writeLocal(template.id, { fields, editor });
       setSaveLabel("Saved on this device");
       return;
     }
@@ -668,6 +766,12 @@ export function Editor({
       return;
     }
     void persistRef.current();
+    openedSaved.current = false;
+    await settle();
+    if (openedSaved.current) {
+      notify("This is your saved draft. Publish it when you are ready.");
+      return;
+    }
     if (statusRef.current === "live" && codeRef.current && template) {
       setLink(guestInviteUrl(codeRef.current, template.id));
       setGuestPreview(false);
@@ -1025,6 +1129,9 @@ export function Editor({
       return;
     }
     if (authIntent === "publish") {
+      openedSaved.current = false;
+      await settle();
+      if (openedSaved.current) return;
       if (await ownsNow(true)) void showLive();
       else setPayOpen(true);
     }
@@ -1366,9 +1473,8 @@ export function Editor({
                             update({
                               receptionOn: false,
                               sections: model.sections.map((item) => (item.id === "reception" ? { ...item, on: false } : item)),
-                              draft: { ...draft, receptionTime: "", receptionVenue: "", receptionAddress: "" },
                             });
-                            notify(`${template.meta.reception} removed. Use undo to bring it back.`, "warn");
+                            notify(`${template.meta.reception} removed. Add it again to bring it back.`, "warn");
                           }}
                         >
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a33b45" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -2088,6 +2194,26 @@ export function Editor({
           }}
           onAlreadyOwned={() => { void showLive(); }}
         />
+      ) : null}
+      {draftChoice ? (
+        <div className="ed-modal" role="presentation">
+          <div className="ed-dialog" role="dialog" aria-modal="true" aria-labelledby="ed-draft-title">
+            <h2 id="ed-draft-title">You have two versions</h2>
+            <p className="ed-lead">Your account already has a draft of this design. Choose the one to continue with. The other stays under Drafts.</p>
+            <ul className="ed-versions">
+              <li>
+                <b>{draft.names.trim() || "No names yet"}</b>
+                <small>On this device · {editedLabel(readLocal(template.id)?.at)}</small>
+                <button type="button" className="ed-go" disabled={choosing} onClick={keepThisDevice}>Continue with this one</button>
+              </li>
+              <li>
+                <b>{draftChoice.fields.names?.trim() || "No names yet"}</b>
+                <small>In your account · {editedLabel(draftChoice.updatedAt || draftChoice.createdAt)}</small>
+                <button type="button" className="ed-go quiet" disabled={choosing} onClick={() => { void continueSaved(draftChoice); }}>Continue with this one</button>
+              </li>
+            </ul>
+          </div>
+        </div>
       ) : null}
       {checkOpen ? (
         <div className="ed-modal" role="presentation" onClick={() => setCheckOpen(false)}>

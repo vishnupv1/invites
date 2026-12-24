@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { InviteView } from "../components/InviteView";
 import { getTemplate, sampleFor } from "../data/templates";
+import { designLoading } from "../lib/design-loading";
 
 const OPENER = /^(break the seal|open invitation|open the invitation|join our journey|tear open|untie the ribbon|light the lantern|pull the rope|pull to open|open the doors|enter the invitation|enter the celebration|lift the veil|open the door|open your gift|reveal the date|tap the bottle|tap the seal|start the show|view invitation|swipe or tap)/i;
 const GUARD = Symbol.for("ir.embedScrollGuard");
@@ -89,7 +90,7 @@ export function EmbedInvite() {
     const attempt = () => {
       const opener = [...node.querySelectorAll("button")].find((button) => isOpener(controlName(button)));
       if (!opener && tries < 40) {
-        tries += 1;
+        if (!designLoading(node)) tries += 1;
         play = window.setTimeout(attempt, 50);
         return;
       }

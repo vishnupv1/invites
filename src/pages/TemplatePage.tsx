@@ -12,57 +12,60 @@ import { PrimaryButton } from "../components/shell/PrimaryButton";
 import { StickyFooterCTA } from "../components/shell/StickyFooterCTA";
 import { useFavs } from "../lib/favorites";
 import { useSession } from "../session";
-import { AnnaInvite } from "../components/AnnaInvite";
-import { AureliaInvite } from "../components/AureliaInvite";
-import { Baptism2Invite } from "../components/Baptism2Invite";
-import { BeachInvite } from "../components/BeachInvite";
-import { BotanicaInvite } from "../components/BotanicaInvite";
+import {
+  AnnaInvite,
+  AureliaInvite,
+  BackwaterInvite,
+  BaliInvite,
+  Baptism2Invite,
+  BeachInvite,
+  BetterTogetherInvite,
+  BlockbusterInvite,
+  BloomInvite,
+  BotanicaInvite,
+  CelestialInvite,
+  DeepamInvite,
+  EstateInvite,
+  FirstDanceInvite,
+  ForeverInvite,
+  GazalInvite,
+  GoaInvite,
+  GrandDoorInvite,
+  GrandEnvelopeInvite,
+  HansaInvite,
+  HeavenlyInvite,
+  HomeInvite,
+  InlandInvite,
+  JasmineInvite,
+  JournalInvite,
+  LaceInvite,
+  LotusEngageInvite,
+  LotusInvite,
+  MarbleInvite,
+  MoonlitInvite,
+  PalaceInvite,
+  PastalInvite,
+  PeaceInvite,
+  PeacockInvite,
+  PeonyInvite,
+  PullInvite,
+  RaasInvite,
+  RedThreadInvite,
+  RoseInvite,
+  SageInvite,
+  SatinBowInvite,
+  SecretGardenInvite,
+  ShaadiInvite,
+  StarryFairytaleInvite,
+  TempleBellsInvite,
+  ThiruvizhaInvite,
+  VillaInvite,
+  VivahInvite,
+  WeddingRideInvite,
+} from "../components/designs";
+import type { ThiruvizhaLang } from "../components/ThiruvizhaInvite";
 import { Checkout } from "../components/Checkout";
-import { GazalInvite } from "../components/GazalInvite";
-import { GrandDoorInvite } from "../components/GrandDoorInvite";
-import { GrandEnvelopeInvite } from "../components/GrandEnvelopeInvite";
-import { HeavenlyInvite } from "../components/HeavenlyInvite";
-import { PullInvite } from "../components/PullInvite";
-import { InlandInvite } from "../components/InlandInvite";
-import { HomeInvite } from "../components/HomeInvite";
 import { InviteView } from "../components/InviteView";
-import { ShaadiInvite } from "../components/ShaadiInvite";
-import { ThiruvizhaInvite, type ThiruvizhaLang } from "../components/ThiruvizhaInvite";
-import { PastalInvite } from "../components/PastalInvite";
-import { PalaceInvite } from "../components/PalaceInvite";
-import { MoonlitInvite } from "../components/MoonlitInvite";
-import { VillaInvite } from "../components/VillaInvite";
-import { HansaInvite } from "../components/HansaInvite";
-import { BloomInvite } from "../components/BloomInvite";
-import { LaceInvite } from "../components/LaceInvite";
-import { GoaInvite } from "../components/GoaInvite";
-import { LotusInvite } from "../components/LotusInvite";
-import { LotusEngageInvite } from "../components/LotusEngageInvite";
-import { RoseInvite } from "../components/RoseInvite";
-import { FirstDanceInvite, firstDanceThemeOf } from "../components/FirstDanceInvite";
-import { SatinBowInvite } from "../components/SatinBowInvite";
-import { TempleBellsInvite } from "../components/TempleBellsInvite";
-import { JournalInvite } from "../components/JournalInvite";
-import { PeacockInvite } from "../components/PeacockInvite";
-import { BackwaterInvite } from "../components/BackwaterInvite";
-import { BlockbusterInvite } from "../components/BlockbusterInvite";
-import { JasmineInvite } from "../components/JasmineInvite";
-import { CelestialInvite } from "../components/CelestialInvite";
-import { RaasInvite } from "../components/RaasInvite";
-import { MarbleInvite } from "../components/MarbleInvite";
-import { ForeverInvite } from "../components/ForeverInvite";
-import { EstateInvite } from "../components/EstateInvite";
-import { BaliInvite } from "../components/BaliInvite";
-import { SecretGardenInvite } from "../components/SecretGardenInvite";
-import { SageInvite } from "../components/SageInvite";
-import { PeonyInvite } from "../components/PeonyInvite";
-import { DeepamInvite } from "../components/DeepamInvite";
-import { RedThreadInvite } from "../components/RedThreadInvite";
-import { BetterTogetherInvite } from "../components/BetterTogetherInvite";
-import { WeddingRideInvite } from "../components/WeddingRideInvite";
-import { StarryFairytaleInvite } from "../components/StarryFairytaleInvite";
-import { PeaceInvite } from "../components/PeaceInvite";
-import { VivahInvite } from "../components/VivahInvite";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { getEvent } from "../data/events";
@@ -73,12 +76,13 @@ import phrases from "../data/template-phrases.json" with { type: "json" };
 import { primaryTopicForTemplate, templateSeo, topicsForTemplate } from "../data/topics";
 import { templateFacts } from "../lib/template-facts.mjs";
 import { defaultsForWishLang, type WishLang } from "../lib/wish-copy";
-import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
+import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, firstDanceThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
 import { useLibrary } from "../state";
 import type { EventId, InviteFields, Template } from "../types";
 import { formatShortDate } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { trackTemplatePreview } from "../lib/analytics";
+import { designLoading } from "../lib/design-loading";
 import "./purchase.css";
 import "./shell-detail.css";
 
@@ -284,7 +288,7 @@ export function TemplatePage({ library = false }: { library?: boolean }) {
         return /^(break the seal|open invitation|open the invitation|tear open|untie the ribbon|light the lantern|pull the rope|open the doors|enter the invitation|lift the veil|open the door|open your gift|reveal the date|tap the bottle)/i.test(label);
       });
       if (!opener && tries < 30) {
-        tries += 1;
+        if (!designLoading(root)) tries += 1;
         play = window.setTimeout(attempt, 40);
         return;
       }

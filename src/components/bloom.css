@@ -497,6 +497,7 @@
 }
 .bl-btn.solid {
   border: none;
+  padding: 12px 18px;
   background: var(--rose);
   color: #fff;
   box-shadow: 0 8px 18px rgba(185, 120, 110, 0.28);

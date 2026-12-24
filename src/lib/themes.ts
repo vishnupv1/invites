@@ -2,6 +2,7 @@ import type { AnnaTheme } from "../components/AnnaInvite";
 import type { Baptism2Theme } from "../components/Baptism2Invite";
 import type { BeachTheme } from "../components/BeachInvite";
 import type { BotanicaTheme } from "../components/BotanicaInvite";
+import type { FirstDanceTheme } from "../components/FirstDanceInvite";
 import type { HomeTheme } from "../components/HomeInvite";
 import type { PeaceTheme } from "../components/PeaceInvite";
 import type { ShaadiTheme } from "../components/ShaadiInvite";
@@ -96,4 +97,9 @@ export function baptism2ThemeOf(swatch: string): Baptism2Theme {
 export function weddingRideThemeOf(swatch: string): WeddingRideTheme {
   if (swatch === "rose" || swatch === "dusk") return swatch;
   return "sunlit";
+}
+
+export function firstDanceThemeOf(swatch: string): FirstDanceTheme {
+  if (swatch === "rose" || swatch === "twilight") return swatch;
+  return "ivory";
 }

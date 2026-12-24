@@ -1,56 +1,58 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useEffect } from "react";
-import { AnnaInvite } from "../components/AnnaInvite";
-import { Baptism2Invite } from "../components/Baptism2Invite";
-import { BeachInvite } from "../components/BeachInvite";
-import { BotanicaInvite } from "../components/BotanicaInvite";
-import { GrandDoorInvite } from "../components/GrandDoorInvite";
-import { GrandEnvelopeInvite } from "../components/GrandEnvelopeInvite";
-import { HeavenlyInvite } from "../components/HeavenlyInvite";
-import { PullInvite } from "../components/PullInvite";
-import { InlandInvite } from "../components/InlandInvite";
-import { HomeInvite } from "../components/HomeInvite";
-import { VivahInvite } from "../components/VivahInvite";
-import { AureliaInvite } from "../components/AureliaInvite";
-import { GazalInvite } from "../components/GazalInvite";
-import { ThiruvizhaInvite } from "../components/ThiruvizhaInvite";
-import { PastalInvite } from "../components/PastalInvite";
-import { PalaceInvite } from "../components/PalaceInvite";
-import { MoonlitInvite } from "../components/MoonlitInvite";
-import { VillaInvite } from "../components/VillaInvite";
-import { HansaInvite } from "../components/HansaInvite";
-import { BloomInvite } from "../components/BloomInvite";
-import { LaceInvite } from "../components/LaceInvite";
-import { GoaInvite } from "../components/GoaInvite";
-import { LotusInvite } from "../components/LotusInvite";
-import { LotusEngageInvite } from "../components/LotusEngageInvite";
-import { RoseInvite } from "../components/RoseInvite";
-import { FirstDanceInvite } from "../components/FirstDanceInvite";
-import { SatinBowInvite } from "../components/SatinBowInvite";
-import { TempleBellsInvite } from "../components/TempleBellsInvite";
-import { JournalInvite } from "../components/JournalInvite";
-import { PeacockInvite } from "../components/PeacockInvite";
-import { BackwaterInvite } from "../components/BackwaterInvite";
-import { BlockbusterInvite } from "../components/BlockbusterInvite";
-import { JasmineInvite } from "../components/JasmineInvite";
-import { CelestialInvite } from "../components/CelestialInvite";
-import { RaasInvite } from "../components/RaasInvite";
-import { MarbleInvite } from "../components/MarbleInvite";
-import { ForeverInvite } from "../components/ForeverInvite";
-import { EstateInvite } from "../components/EstateInvite";
-import { BaliInvite } from "../components/BaliInvite";
-import { SecretGardenInvite } from "../components/SecretGardenInvite";
-import { SageInvite } from "../components/SageInvite";
-import { PeonyInvite } from "../components/PeonyInvite";
-import { DeepamInvite } from "../components/DeepamInvite";
-import { RedThreadInvite } from "../components/RedThreadInvite";
-import { BetterTogetherInvite } from "../components/BetterTogetherInvite";
-import { ChristmasInvite } from "../components/ChristmasInvite";
-import { GiftRoomInvite } from "../components/GiftRoomInvite";
-import { SantaCabinInvite } from "../components/SantaCabinInvite";
-import { WeddingRideInvite } from "../components/WeddingRideInvite";
-import { StarryFairytaleInvite } from "../components/StarryFairytaleInvite";
-import { PeaceInvite } from "../components/PeaceInvite";
+import {
+  AnnaInvite,
+  AureliaInvite,
+  BackwaterInvite,
+  BaliInvite,
+  Baptism2Invite,
+  BeachInvite,
+  BetterTogetherInvite,
+  BlockbusterInvite,
+  BloomInvite,
+  BotanicaInvite,
+  CelestialInvite,
+  ChristmasInvite,
+  DeepamInvite,
+  EstateInvite,
+  FirstDanceInvite,
+  ForeverInvite,
+  GazalInvite,
+  GiftRoomInvite,
+  GoaInvite,
+  GrandDoorInvite,
+  GrandEnvelopeInvite,
+  HansaInvite,
+  HeavenlyInvite,
+  HomeInvite,
+  InlandInvite,
+  JasmineInvite,
+  JournalInvite,
+  LaceInvite,
+  LotusEngageInvite,
+  LotusInvite,
+  MarbleInvite,
+  MoonlitInvite,
+  PalaceInvite,
+  PastalInvite,
+  PeaceInvite,
+  PeacockInvite,
+  PeonyInvite,
+  PullInvite,
+  RaasInvite,
+  RedThreadInvite,
+  RoseInvite,
+  SageInvite,
+  SantaCabinInvite,
+  SatinBowInvite,
+  SecretGardenInvite,
+  StarryFairytaleInvite,
+  TempleBellsInvite,
+  ThiruvizhaInvite,
+  VillaInvite,
+  VivahInvite,
+  WeddingRideInvite,
+} from "../components/designs";
 import { getTemplate, sampleFor } from "../data/templates";
 import { trackTemplatePreview } from "../lib/analytics";
 import "./open-invite.css";

@@ -1,4 +1,5 @@
 import { TEMPLATES, compareTemplatesNewestFirst } from "./data/templates";
+import type { HiddenFields } from "./lib/hidden-fields";
 import type { Reply } from "./lib/rsvp";
 import type { EventId, InviteFields, SavedInvite, Template } from "./types";
 
@@ -283,6 +284,8 @@ export type EditorState = {
   swatch?: string;
   receptionOn?: boolean;
   sections?: { id: string; on: boolean }[];
+  /** Content of sections that are switched off. Only the host gets this back. */
+  hidden?: HiddenFields;
 };
 
 export type InviteRecord = SavedInvite & { fields: InviteFields; editor?: EditorState | null };
@@ -313,8 +316,8 @@ export function deleteInvite(id: string) {
   return request<{ ok: true }>(`/api/invites/record/${id}`, { method: "DELETE" });
 }
 
-export function getPublicInvite(slug: string) {
-  return request<{ slug: string; templateId: string; fields: InviteFields; swatch?: string; greetings?: { name: string; note: string }[] }>(`/api/invites/${slug}`);
+export function getPublicInvite(slug: string, signal?: AbortSignal) {
+  return request<{ slug: string; templateId: string; fields: InviteFields; swatch?: string; greetings?: { name: string; note: string }[] }>(`/api/invites/${encodeURIComponent(slug)}`, { signal });
 }
 
 const REPLIES = "invitesready.replies.v1";

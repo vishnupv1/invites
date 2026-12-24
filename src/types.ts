@@ -184,6 +184,7 @@ export type SavedInvite = {
   title: string;
   date: string;
   createdAt: string;
+  updatedAt?: string;
   replies?: number;
   yes?: number;
   event?: string;

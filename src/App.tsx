@@ -1,35 +1,50 @@
-import { lazy, Suspense, useLayoutEffect, useState, type ReactNode } from "react";
+import { lazy, Suspense, useLayoutEffect, useState, type ComponentType, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
-import { Admin } from "./pages/Admin";
-import { Auth } from "./pages/Auth";
-import { CreateGuest } from "./pages/CreateGuest";
-import { Editor } from "./pages/Editor";
-import { Home } from "./pages/Home";
-import { InvitePage } from "./pages/InvitePage";
-import { SiteFooter } from "./components/SiteFooter";
-import { DesktopNav } from "./components/shell/DesktopNav";
-import { IrApp } from "./components/shell/IrApp";
 import { WhatsAppBubble } from "./components/shell/WhatsAppBubble";
 import { PageMeta } from "./lib/seo";
-import { Studio } from "./pages/Studio";
-import { TemplatePage } from "./pages/TemplatePage";
+import { DesignWait } from "./components/DesignWait";
+import { LoadBoundary } from "./components/LoadBoundary";
 import { Spinner } from "./components/Loader";
-import { OpenInvite } from "./pages/OpenInvite";
-import { BrowsePage } from "./pages/BrowsePage";
-import { EmbedInvite } from "./pages/EmbedInvite";
-import { GuideArticle, GuidesIndex } from "./pages/Guides";
-import { Topic } from "./pages/Topic";
+import { loadChunk } from "./lib/load-chunk";
 import { TOPICS } from "./data/topics";
 import { redirectTarget } from "./data/paths";
-import { Feedback } from "./pages/Feedback";
-import { Contact, Privacy, Refunds, Terms } from "./pages/Legal";
-import { Occasions } from "./pages/Occasions";
-import { Pricing } from "./pages/Pricing";
-import { NotFound, Unauthorized } from "./pages/Unauthorized";
-import { WelcomeSignIn } from "./components/WelcomeSignIn";
 import { useSession } from "./session";
 
-const DesignCheck = lazy(() => import("./pages/DesignCheck"));
+/** Each page is its own download, so a guest opening an invitation never fetches the editor or the dashboard. */
+function page<P>(load: () => Promise<ComponentType<P>>) {
+  return lazy(() => loadChunk(load).then((component) => ({ default: component })));
+}
+
+const Admin = page(() => import("./pages/Admin").then((module) => module.Admin));
+const Auth = page(() => import("./pages/Auth").then((module) => module.Auth));
+const CreateGuest = page(() => import("./pages/CreateGuest").then((module) => module.CreateGuest));
+const Editor = page(() => import("./pages/Editor").then((module) => module.Editor));
+const Home = page(() => import("./pages/Home").then((module) => module.Home));
+const InvitePage = page(() => import("./pages/InvitePage").then((module) => module.InvitePage));
+const Studio = page(() => import("./pages/Studio").then((module) => module.Studio));
+const TemplatePage = page(() => import("./pages/TemplatePage").then((module) => module.TemplatePage));
+const OpenInvite = page(() => import("./pages/OpenInvite").then((module) => module.OpenInvite));
+const BrowsePage = page(() => import("./pages/BrowsePage").then((module) => module.BrowsePage));
+const EmbedInvite = page(() => import("./pages/EmbedInvite").then((module) => module.EmbedInvite));
+const Topic = page(() => import("./pages/Topic").then((module) => module.Topic));
+const Feedback = page(() => import("./pages/Feedback").then((module) => module.Feedback));
+const Occasions = page(() => import("./pages/Occasions").then((module) => module.Occasions));
+const Pricing = page(() => import("./pages/Pricing").then((module) => module.Pricing));
+const GuideArticle = page(() => import("./pages/Guides").then((module) => module.GuideArticle));
+const GuidesIndex = page(() => import("./pages/Guides").then((module) => module.GuidesIndex));
+const Contact = page(() => import("./pages/Legal").then((module) => module.Contact));
+const Privacy = page(() => import("./pages/Legal").then((module) => module.Privacy));
+const Refunds = page(() => import("./pages/Legal").then((module) => module.Refunds));
+const Terms = page(() => import("./pages/Legal").then((module) => module.Terms));
+const NotFound = page(() => import("./pages/Unauthorized").then((module) => module.NotFound));
+const Unauthorized = page(() => import("./pages/Unauthorized").then((module) => module.Unauthorized));
+const Shell = page(() => import("./components/shell/SiteShell").then((module) => module.SiteShell));
+const WelcomeSignIn = page(() => import("./components/WelcomeSignIn").then((module) => module.WelcomeSignIn));
+const DesignCheck = page(() => import("./pages/DesignCheck").then((module) => module.default));
+
+function isGuestPage(pathname: string) {
+  return pathname.startsWith("/i/") || pathname.startsWith("/embed/");
+}
 
 function adminMayOpen(pathname: string) {
   return (
@@ -62,7 +77,8 @@ function SessionGate({ children }: { children: ReactNode }) {
   if (ready && !opened) setOpened(true);
   // Signing in from the editor must not close it, or the file being added is lost.
   const editing = opened && (pathname === "/create" || pathname.startsWith("/create/"));
-  if (!ready && !editing) return <div className="acct-wait" aria-busy="true" aria-label="Loading"><Spinner size="md" /></div>;
+  // An invitation never waits for the account check. The API may be slow or down.
+  if (!ready && !editing && !isGuestPage(pathname)) return <div className="acct-wait" aria-busy="true" aria-label="Loading"><Spinner size="md" /></div>;
   if (host?.admin && !adminMayOpen(pathname)) return <Navigate to="/admin" replace />;
   return children;
 }
@@ -87,24 +103,28 @@ function LegacyRedirect() {
   return <Navigate to={target} replace />;
 }
 
-function Shell({ children }: { children: ReactNode }) {
-  return (
-    <IrApp>
-      <DesktopNav />
-      <main className="wrap">{children}</main>
-      <SiteFooter />
-    </IrApp>
-  );
+/** Guests get a plain wait, with nothing of the site's own look before the invitation. */
+function PageWait({ guest }: { guest: boolean }) {
+  if (guest) return <DesignWait />;
+  return <div className="acct-wait" aria-busy="true" aria-label="Loading"><Spinner size="md" /></div>;
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const guest = isGuestPage(pathname);
   return (
     <>
       <PageMeta />
       <ScrollToTop />
       <SessionGate>
-      <WelcomeSignIn />
+      {guest ? null : (
+        <LoadBoundary quiet at={pathname}>
+          <Suspense fallback={null}><WelcomeSignIn /></Suspense>
+        </LoadBoundary>
+      )}
       <WhatsAppBubble />
+      <LoadBoundary at={pathname}>
+      <Suspense fallback={<PageWait guest={guest} />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/how" element={<Home focus="how" />} />
@@ -115,11 +135,7 @@ export default function App() {
         <Route path="/login" element={<Auth />} />
         <Route
           path="/design-check"
-          element={
-            <Suspense fallback={<div className="acct-wait" aria-busy="true" aria-label="Loading"><Spinner size="md" /></div>}>
-              <DesignCheck />
-            </Suspense>
-          }
+          element={<DesignCheck />}
         />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
@@ -161,6 +177,8 @@ export default function App() {
         <Route path="/i/:code" element={<InvitePage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
+      </LoadBoundary>
       </SessionGate>
     </>
   );

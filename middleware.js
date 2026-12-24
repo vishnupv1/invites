@@ -3,6 +3,7 @@ import { inviteShareCopy } from "./src/lib/invite-og-copy.mjs";
 
 const API = "https://invites-be.vercel.app";
 const SITE = "https://invitesready.com";
+const LIMIT = 2000;
 
 export const config = {
   matcher: ["/template/:path*", "/i/:path*"],
@@ -17,27 +18,43 @@ function escapeHtml(value) {
 function setMeta(html, attribute, name, content) {
   const pattern = new RegExp(`<meta[^>]+${attribute}="${name}"[^>]*>`, "i");
   const tag = `<meta ${attribute}="${name}" content="${escapeHtml(content)}" />`;
-  if (pattern.test(html)) return html.replace(pattern, tag);
-  return html.replace("</head>", `${tag}</head>`);
+  // A function, because a name such as "A $& B" is a pattern to replace() when it is given as text.
+  if (pattern.test(html)) return html.replace(pattern, () => tag);
+  return html.replace("</head>", () => `${tag}</head>`);
+}
+
+/** The invitation for the link preview, or null when the API has no such invitation, is down, or is too slow. */
+async function loadInvite(code) {
+  try {
+    const response = await fetch(`${API}/api/invites/${encodeURIComponent(code)}`, { signal: AbortSignal.timeout(LIMIT) });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadPage(origin) {
+  try {
+    const response = await fetch(`${origin}/app.html`, { signal: AbortSignal.timeout(LIMIT) });
+    return response.ok ? await response.text() : "";
+  } catch {
+    return "";
+  }
 }
 
 async function inviteHtml(request, code) {
   const origin = new URL(request.url).origin;
-  const [inviteResponse, pageResponse] = await Promise.all([
-    fetch(`${API}/api/invites/${encodeURIComponent(code)}`),
-    fetch(`${origin}/app.html`),
-  ]);
-  if (!pageResponse.ok) return next();
-  let html = await pageResponse.text();
-  if (!inviteResponse.ok) {
+  const [invite, page] = await Promise.all([loadInvite(code), loadPage(origin)]);
+  if (!page) return next();
+  let html = page;
+  if (!invite?.fields) {
     html = setMeta(html, "name", "robots", "noindex, nofollow");
     return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   }
-  const invite = await inviteResponse.json();
   const copy = inviteShareCopy(invite);
   const url = `${SITE}/i/${encodeURIComponent(code)}`;
   const image = `${origin}/og/i/${encodeURIComponent(code)}.jpg`;
-  html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(copy.title)}</title>`);
+  html = html.replace(/<title>[^<]*<\/title>/i, () => `<title>${escapeHtml(copy.title)}</title>`);
   html = setMeta(html, "name", "description", copy.description);
   html = setMeta(html, "name", "robots", "noindex, nofollow");
   html = setMeta(html, "property", "og:title", copy.title);

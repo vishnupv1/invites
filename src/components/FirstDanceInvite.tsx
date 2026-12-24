@@ -44,11 +44,6 @@ const FILTERS: Record<FirstDanceTheme, string> = {
   twilight: "brightness(0.8) saturate(0.85) hue-rotate(-24deg)",
 };
 
-export function firstDanceThemeOf(swatch: string): FirstDanceTheme {
-  if (swatch === "rose" || swatch === "twilight") return swatch;
-  return "ivory";
-}
-
 function coupleOf(names: string) {
   const parts = names.split(/\s+&\s+/).map((part) => part.trim()).filter(Boolean);
   return { first: parts[0] || "Kabir", second: parts[1] || "Ananya" };

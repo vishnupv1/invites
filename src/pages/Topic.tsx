@@ -3,7 +3,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { OccasionArticle } from "../components/OccasionArticle";
 import { getTemplate, sampleFor, designCtaLabel, compareTemplatesNewestFirst } from "../data/templates";
 import { topicByPath, TOPICS } from "../data/topics";
-import { InlandInvite } from "../components/InlandInvite";
+import { InlandInvite } from "../components/designs";
 import { TemplateCard } from "../components/shell/TemplateCard";
 
 export function Topic() {

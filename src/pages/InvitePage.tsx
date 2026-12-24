@@ -1,18 +1,19 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useParams } from "react-router-dom";
 import { getPublicInvite, sendGreeting } from "../api";
 import { AudioClipGuard } from "../components/AudioClipGuard";
 import { GuestCta } from "../components/GuestCta";
 import { InviteSite } from "../components/InviteSite";
-import { Spinner } from "../components/Loader";
-import { DesktopNav } from "../components/shell/DesktopNav";
-import { IrApp } from "../components/shell/IrApp";
+import { DesignWait } from "../components/DesignWait";
 import { SongControl } from "../components/SongControl";
 import { getTemplate } from "../data/templates";
 import { trackRsvpSubmit } from "../lib/analytics";
 import { decodeInvite } from "../lib/codec";
+import { loadChunk } from "../lib/load-chunk";
 import type { InviteFields, Template } from "../types";
-import "./legal.css";
+import { isNotFound, openWithRetries } from "../lib/open-invite";
+
+const InviteProblem = lazy(() => loadChunk(() => import("./InviteProblem")).then((module) => ({ default: module.InviteProblem })));
 
 export function InvitePage() {
   const { code = "" } = useParams();
@@ -20,7 +21,12 @@ export function InvitePage() {
   const [loaded, setLoaded] = useState<{ template: Template; fields: InviteFields; swatch: string; greetings: { name: string; note: string }[] } | null>(
     legacy && getTemplate(legacy.t) ? { template: getTemplate(legacy.t)!, fields: legacy.f, swatch: "", greetings: [] } : null,
   );
+  const [attempt, setAttempt] = useState(0);
   const [missing, setMissing] = useState<"incomplete" | "missing" | "failed" | null>(code.length < 4 ? "incomplete" : null);
+  const retry = useCallback(() => {
+    setMissing(null);
+    setAttempt((count) => count + 1);
+  }, []);
 
   useEffect(() => {
     if (!loaded?.fields.names) return;
@@ -48,43 +54,36 @@ export function InvitePage() {
   }, [loaded, code]);
 
   useEffect(() => {
-    if (legacy || code.length < 4) return;
-    getPublicInvite(code)
+    if (legacy || code.length < 4 || loaded) return;
+    const stop = new AbortController();
+    openWithRetries((signal) => getPublicInvite(code, signal), stop.signal)
       .then((invite) => {
+        if (stop.signal.aborted) return;
         const template = getTemplate(invite.templateId);
         if (!template) setMissing("missing");
         else setLoaded({ template, fields: invite.fields, swatch: invite.swatch ?? "", greetings: invite.greetings ?? [] });
       })
       .catch((error: unknown) => {
-        const message = error instanceof Error ? error.message : "";
-        setMissing(message === "Invitation not found." ? "missing" : "failed");
+        if (stop.signal.aborted) return;
+        setMissing(isNotFound(error) ? "missing" : "failed");
       });
-  }, [code, legacy]);
+    return () => stop.abort();
+  }, [code, legacy, loaded, attempt]);
 
-  if (missing || (!legacy && !loaded)) {
-    if (!loaded && !missing) return <main className="public missing" aria-busy="true"><p className="wait-line"><Spinner size="md" /> Opening the invitation…</p></main>;
-    const heading = missing === "incomplete"
-      ? "This invitation link is incomplete."
-      : missing === "failed"
-        ? "We couldn’t open that invitation."
-        : "We couldn’t find that invitation.";
+  useEffect(() => {
+    if (missing !== "failed") return;
+    window.addEventListener("online", retry);
+    return () => window.removeEventListener("online", retry);
+  }, [missing, retry]);
+
+  if (!loaded) {
+    if (!missing) return <DesignWait />;
     return (
-      <IrApp>
-        <DesktopNav />
-        <div className="legal">
-          <main>
-            <h1>{heading}</h1>
-            <p className="legal-lede">{missing === "missing" ? "Check the link, or ask the host to send it again." : "Check the link and try again."}</p>
-            <div className="legal-actions">
-              <Link className="legal-go" to="/">Back to home</Link>
-            </div>
-          </main>
-        </div>
-      </IrApp>
+      <Suspense fallback={<DesignWait />}>
+        <InviteProblem kind={missing} onRetry={retry} />
+      </Suspense>
     );
   }
-
-  if (!loaded) return <main className="public missing" aria-busy="true"><p className="wait-line"><Spinner size="md" /> Opening the invitation…</p></main>;
 
   return (
     <div className="guest-page">

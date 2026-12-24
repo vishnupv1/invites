@@ -1,0 +1,36 @@
+.design-wait,
+.design-failed {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  background: #fbf7f2;
+  color: #2b2320;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  text-align: center;
+}
+
+.design-wait .spin {
+  opacity: 0;
+  animation: spin-turn 0.8s linear infinite, design-wait-in 0.3s ease 0.35s forwards;
+}
+
+.design-failed p { margin: 0; max-width: 30ch; line-height: 1.5; }
+
+.design-failed button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid #2b2320;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@keyframes design-wait-in { to { opacity: 1; } }

@@ -4,60 +4,63 @@ import type { InviteFields, Template } from "../types";
 import { formatLongDate, formatTime } from "../lib/dates";
 import { assetUrl } from "../api";
 import "./invite-site.css";
-import { AnnaInvite } from "./AnnaInvite";
-import { Baptism2Invite } from "./Baptism2Invite";
-import { BeachInvite } from "./BeachInvite";
-import { BotanicaInvite } from "./BotanicaInvite";
-import { GrandDoorInvite } from "./GrandDoorInvite";
-import { GrandEnvelopeInvite } from "./GrandEnvelopeInvite";
-import { HeavenlyInvite } from "./HeavenlyInvite";
-import { PullInvite } from "./PullInvite";
-import { InlandInvite } from "./InlandInvite";
-import { HomeInvite } from "./HomeInvite";
-import { VivahInvite } from "./VivahInvite";
-import { AureliaInvite } from "./AureliaInvite";
-import { GazalInvite, type GazalWish } from "./GazalInvite";
-import { ShaadiInvite } from "./ShaadiInvite";
-import { ThiruvizhaInvite } from "./ThiruvizhaInvite";
-import { PastalInvite } from "./PastalInvite";
-import { PalaceInvite } from "./PalaceInvite";
-import { MoonlitInvite } from "./MoonlitInvite";
-import { VillaInvite } from "./VillaInvite";
-import { HansaInvite } from "./HansaInvite";
-import { BloomInvite } from "./BloomInvite";
-import { LaceInvite } from "./LaceInvite";
-import { GoaInvite } from "./GoaInvite";
-import { LotusInvite } from "./LotusInvite";
-import { LotusEngageInvite } from "./LotusEngageInvite";
-import { RoseInvite } from "./RoseInvite";
-import { FirstDanceInvite, firstDanceThemeOf } from "./FirstDanceInvite";
-import { SatinBowInvite } from "./SatinBowInvite";
-import { TempleBellsInvite } from "./TempleBellsInvite";
-import { JournalInvite } from "./JournalInvite";
-import { PeacockInvite } from "./PeacockInvite";
-import { BackwaterInvite } from "./BackwaterInvite";
-import { BlockbusterInvite } from "./BlockbusterInvite";
-import { JasmineInvite } from "./JasmineInvite";
-import { CelestialInvite } from "./CelestialInvite";
-import { RaasInvite } from "./RaasInvite";
-import { MarbleInvite } from "./MarbleInvite";
-import { ForeverInvite } from "./ForeverInvite";
-import { EstateInvite } from "./EstateInvite";
-import { BaliInvite } from "./BaliInvite";
-import { SecretGardenInvite } from "./SecretGardenInvite";
-import { SageInvite } from "./SageInvite";
-import { PeonyInvite } from "./PeonyInvite";
-import { DeepamInvite } from "./DeepamInvite";
-import { RedThreadInvite } from "./RedThreadInvite";
-import { BetterTogetherInvite } from "./BetterTogetherInvite";
-import { ChristmasInvite } from "./ChristmasInvite";
-import { GiftRoomInvite } from "./GiftRoomInvite";
-import { SantaCabinInvite } from "./SantaCabinInvite";
-import { WeddingRideInvite } from "./WeddingRideInvite";
-import { StarryFairytaleInvite } from "./StarryFairytaleInvite";
-import { PeaceInvite } from "./PeaceInvite";
+import {
+  AnnaInvite,
+  AureliaInvite,
+  BackwaterInvite,
+  BaliInvite,
+  Baptism2Invite,
+  BeachInvite,
+  BetterTogetherInvite,
+  BlockbusterInvite,
+  BloomInvite,
+  BotanicaInvite,
+  CelestialInvite,
+  ChristmasInvite,
+  DeepamInvite,
+  EstateInvite,
+  FirstDanceInvite,
+  ForeverInvite,
+  GazalInvite,
+  GiftRoomInvite,
+  GoaInvite,
+  GrandDoorInvite,
+  GrandEnvelopeInvite,
+  HansaInvite,
+  HeavenlyInvite,
+  HomeInvite,
+  InlandInvite,
+  JasmineInvite,
+  JournalInvite,
+  LaceInvite,
+  LotusEngageInvite,
+  LotusInvite,
+  MarbleInvite,
+  MoonlitInvite,
+  PalaceInvite,
+  PastalInvite,
+  PeaceInvite,
+  PeacockInvite,
+  PeonyInvite,
+  PullInvite,
+  RaasInvite,
+  RedThreadInvite,
+  RoseInvite,
+  SageInvite,
+  SantaCabinInvite,
+  SatinBowInvite,
+  SecretGardenInvite,
+  ShaadiInvite,
+  StarryFairytaleInvite,
+  TempleBellsInvite,
+  ThiruvizhaInvite,
+  VillaInvite,
+  VivahInvite,
+  WeddingRideInvite,
+} from "./designs";
+import type { GazalWish } from "./GazalInvite";
 import { InstagramLink } from "./InstagramLink";
-import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
+import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, firstDanceThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import { useRsvp, type OnReply } from "../lib/rsvp";
