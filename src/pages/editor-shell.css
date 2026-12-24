@@ -495,6 +495,94 @@
   display: none;
 }
 
+@media (max-width: 860px) {
+  .ed-shell.is-guest-preview .ed-canvas {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom)) !important;
+    background: #1c1618;
+  }
+
+  .ed-shell.is-guest-preview .ed-caption {
+    display: none !important;
+  }
+
+  .ed-shell.is-guest-preview .ed-gp {
+    display: contents;
+  }
+
+  .ed-shell.is-guest-preview .ed-gp-top {
+    position: static;
+    order: 0;
+    left: auto;
+    right: auto;
+    top: auto;
+    flex-shrink: 0;
+    pointer-events: auto;
+  }
+
+  .ed-shell.is-guest-preview .ed-stage {
+    position: relative !important;
+    inset: auto !important;
+    order: 1;
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .ed-shell.is-guest-preview .ed-frame.ed-phone,
+  .ed-shell.is-guest-preview .ed-frame.ed-desk {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: 100% !important;
+    max-height: 100%;
+    min-height: 0;
+    flex: 0 1 auto;
+    border-radius: 36px;
+    padding: 8px;
+    background: #111;
+    border: 0;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+
+  .ed-shell.is-guest-preview .ed-frame.ed-phone .ed-screen,
+  .ed-shell.is-guest-preview .ed-screen {
+    height: 100%;
+    border-radius: 28px;
+  }
+
+  .ed-shell.is-guest-preview .ed-gp-sheet {
+    position: static;
+    order: 2;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+  }
+}
+
+@media (min-width: 500px) and (max-width: 860px) {
+  .ed-shell.is-guest-preview .ed-frame.ed-phone,
+  .ed-shell.is-guest-preview .ed-frame.ed-desk {
+    width: min(100%, 430px);
+    max-width: 430px;
+  }
+}
+
 @media (min-width: 861px) {
   .ed-shell.is-guest-preview .ed-canvas {
     background: #2a2622;

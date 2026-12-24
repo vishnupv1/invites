@@ -1909,24 +1909,24 @@ export function Editor({
                 </div>
                 {previewFields.audio ? <SongControl src={previewFields.audio} autoplay={false} /> : null}
               </div>
-              {guestPreview ? (
-                <div className="ed-gp">
-                  <div className="ed-gp-top">
-                    <button type="button" aria-label="Back to editor" onClick={() => setGuestPreview(false)}><BackIcon /></button>
-                    <span>Exactly what guests will see</span>
-                  </div>
-                  <div className="ed-gp-sheet">
-                    <button type="button" onClick={() => setGuestPreview(false)}>Edit</button>
-                    <button type="button" className="ed-gp-go" onClick={beginPublish}>
-                      <span>{link ? "Share invitation" : needsPay ? `Publish · ${formatPrice(template)}` : "Publish"}</span>
-                      <b aria-hidden="true"><ArrowIcon /></b>
-                    </button>
-                    <p>Edits stay free</p>
-                  </div>
-                </div>
-              ) : null}
             </div>
           </div>
+          {guestPreview ? (
+            <div className="ed-gp">
+              <div className="ed-gp-top">
+                <button type="button" aria-label="Back to editor" onClick={() => setGuestPreview(false)}><BackIcon /></button>
+                <span>Exactly what guests will see</span>
+              </div>
+              <div className="ed-gp-sheet">
+                <button type="button" onClick={() => setGuestPreview(false)}>Edit</button>
+                <button type="button" className="ed-gp-go" onClick={beginPublish}>
+                  <span>{link ? "Share invitation" : needsPay ? `Publish · ${formatPrice(template)}` : "Publish"}</span>
+                  <b aria-hidden="true"><ArrowIcon /></b>
+                </button>
+                <p>Edits stay free</p>
+              </div>
+            </div>
+          ) : null}
           <div className="ed-caption">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7a655c" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
