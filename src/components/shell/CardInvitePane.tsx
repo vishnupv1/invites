@@ -47,10 +47,12 @@ export function CardInvitePane({ templateId, scroll, live }: Props) {
     setLoaded((value) => value + 1);
   }
 
+  const walkStill = templateId === "cabin" || templateId === "giftroom";
+
   return (
     <div ref={root} className="ir-tpl-pane">
       <img src={fallbackCover(templateId)} alt="" />
-      {live && scale > 0 ? (
+      {live && scale > 0 && !walkStill ? (
         <iframe
           ref={frame}
           title=""

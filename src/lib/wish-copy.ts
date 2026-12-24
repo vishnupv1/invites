@@ -14,7 +14,7 @@ export const WISH_EN = {
   santaWish: "Merry Christmas! Go on, open one.",
   cabinFail: "Santa’s cabin",
   roomFail: "The gift room",
-  fail: "This walk could not start. Check that 3D graphics (hardware acceleration) are on in this browser, then reload.",
+  fail: "This walk could not start. Quit Chrome completely, open it again, then reload this page.",
   cabinAria: "A 3D walk through the snow into a cabin, ending at a Christmas tree with Santa and gifts",
   roomAria: "A 3D walk from the street, through a house, to a corner full of gifts",
 };
@@ -31,7 +31,7 @@ export const WISH_ML = {
   santaWish: "ക്രിസ്മസ് ആശംസകൾ! ഒന്ന് തുറന്നോളൂ.",
   cabinFail: "സാന്തായുടെ കുടിൽ",
   roomFail: "സമ്മാന മുറി",
-  fail: "ഈ നടത്തം തുടങ്ങാനായില്ല. ഈ ബ്രൗസറിൽ 3D ഗ്രാഫിക്സ് ഓണാണെന്ന് ഉറപ്പാക്കി വീണ്ടും ലോഡ് ചെയ്യുക.",
+  fail: "ഈ നടത്തം തുടങ്ങാനായില്ല. Chrome പൂർണ്ണമായി അടച്ച് വീണ്ടും തുറന്ന് ഈ പേജ് റീലോഡ് ചെയ്യുക.",
   cabinAria: "മഞ്ഞിലൂടെ സാന്തായുടെ കുടിലിലേക്കുള്ള നടത്തം, ഒടുവിൽ ക്രിസ്മസ് മരവും സാന്തായും സമ്മാനങ്ങളും",
   roomAria: "തെരുവിൽ നിന്ന് വീട്ടിലൂടെ സമ്മാനങ്ങൾ നിറഞ്ഞ മൂലയിലേക്കുള്ള നടത്തം",
 };

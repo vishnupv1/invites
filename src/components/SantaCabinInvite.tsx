@@ -38,6 +38,7 @@ export function SantaCabinInvite({ fields, quiet = false }: { fields: InviteFiel
   return (
     <div className={`${quiet ? "sc is-still" : "sc"}${malayalam ? " is-ml" : ""}`} ref={scroller} lang={lang === "ml" ? "ml" : undefined}>
       <div className="sc-pin">
+        <img className="sc-still" src="/covers/cabin.webp" alt="" />
         <canvas ref={canvas} className="sc-stage" aria-label={copy.cabinAria} />
         <div className="sc-shade" />
         <div className="sc-ui">

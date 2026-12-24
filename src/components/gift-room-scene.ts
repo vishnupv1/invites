@@ -1,5 +1,6 @@
 // @ts-nocheck -- Direct port of the original gift-room Three.js walk.
 import * as THREE from "three";
+import { createWalkRenderer, releaseWalkRenderer, showWalkStill } from "../lib/walk-gl";
 
 export type GiftRoomStop = {
   at: number;
@@ -49,9 +50,8 @@ const PATH = path;
 
 const canvas = els.canvas;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let renderer=null;
-try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'}); }catch(e){}
-if(!renderer){ els.cap.innerHTML='<h1>'+(talk?.failTitle||'The gift room')+'</h1><p>'+(talk?.failBody||'This walk could not start. Check that 3D graphics (hardware acceleration) are on in this browser, then reload.')+'</p>'; els.walk.style.height='100%'; }
+const renderer=createWalkRenderer(canvas);
+if(!renderer){ const end=[...PATH].reverse().find(step=>step.stop)?.stop; showWalkStill(els,end?.[0]||talk?.failTitle||'The gift room',end?.[1]||talk?.failBody||'This walk could not start. Quit Chrome completely, open it again, then reload this page.'); }
 else{
 const T=THREE, scene=new T.Scene(), cam=new T.PerspectiveCamera(50,1,.05,160);
 renderer.outputColorSpace=T.SRGBColorSpace;
@@ -107,7 +107,7 @@ const sky=new T.Mesh(new T.SphereGeometry(120,32,24),new T.MeshBasicMaterial({ma
  const p=new T.PMREMGenerator(renderer);scene.environment=p.fromScene(e,.05).texture}
 scene.add(new T.HemisphereLight('#ffd9c4','#8a5a50',.75));
 const sun=new T.DirectionalLight('#ffab78',3.4);sun.position.set(-20,13,15);sun.target.position.set(0,1,-5);sun.castShadow=true;
-Object.assign(sun.shadow.camera,{left:-20,right:20,top:16,bottom:-16,near:1,far:70});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun,sun.target);
+Object.assign(sun.shadow.camera,{left:-20,right:20,top:16,bottom:-16,near:1,far:70});sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun,sun.target);
 const lamp=(x,y,z,k,dist=9,c='#ffb36b')=>{const l=new T.PointLight(c,k,dist,1.7);l.position.set(x,y,z);scene.add(l);return l};
 const spot=(x,y,z,tx,ty,tz,k,ang=.9)=>{const l=new T.SpotLight('#ffcf9c',k,16,ang,.8,1.5);l.position.set(x,y,z);l.target.position.set(tx,ty,tz);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0008;l.shadow.normalBias=.03;l.shadow.camera.near=.3;scene.add(l,l.target);return l};
 
@@ -326,7 +326,7 @@ canvas.addEventListener('click',e=>{const o=hit(e);if(!o||o.t>=0||o.top&&o.open)
 canvas.addEventListener('pointermove',e=>canvas.classList.toggle('hot',e.pointerType==='mouse'&&!!hit(e)));
 
 /* ---------- Frame loop ---------- */
-let cur=target(),last=0,slow=0,ratio=Math.min(devicePixelRatio||1,1.75),doorWas=-1;
+let cur=target(),last=0,slow=0,ratio=Math.min(devicePixelRatio||1,1.25),doorWas=-1;
 const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight,a=w/h;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);cam.aspect=a;cam.fov=a>=1.25?50:Math.min(74,50+(1.25-a)*31);cam.updateProjectionMatrix()};
 const onResize=()=>size();addEventListener('resize',onResize);const ro=new ResizeObserver(onResize);ro.observe(els.scroller);size();
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
@@ -359,7 +359,7 @@ return ()=>{
   cancelAnimationFrame(raf);
   removeEventListener('resize',onResize);
   ro.disconnect();
-  renderer.dispose();
+  releaseWalkRenderer(renderer);
 };
 }
 return () => {};

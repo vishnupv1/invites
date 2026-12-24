@@ -38,6 +38,7 @@ export function GiftRoomInvite({ fields, quiet = false }: { fields: InviteFields
   return (
     <div className={`${quiet ? "gr is-still" : "gr"}${malayalam ? " is-ml" : ""}`} ref={scroller} lang={lang === "ml" ? "ml" : undefined}>
       <div className="gr-pin">
+        <img className="gr-still" src="/covers/giftroom.webp" alt="" />
         <canvas ref={canvas} className="gr-stage" aria-label={copy.roomAria} />
         <div className="gr-shade" />
         <div className="gr-ui">

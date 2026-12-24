@@ -18,6 +18,7 @@ import pageCopy from "../data/page-copy.json" with { type: "json" };
 import { publishedTopics } from "../data/topics";
 import { SiteFooter } from "../components/SiteFooter";
 import { TEMPLATES, compareTemplatesNewestFirst, getTemplate, sampleFor, withCatalogMeta } from "../data/templates";
+import { fallbackCover } from "../lib/cover";
 import { PRICE_LINE, PRICE_RANGE } from "../lib/price-copy";
 import { trackNamesEntered } from "../lib/analytics";
 import { saveCoupleNames } from "../lib/couple-names";
@@ -54,13 +55,17 @@ function HeroHeading({ text }: { text: string }) {
   );
 }
 
-function HeroPhone({ template, className = "" }: { template: Template; className?: string }) {
+function isWalkTemplate(template: Template) {
+  return template.style === "cabin" || template.style === "giftroom";
+}
+
+function HeroPhone({ template, className = "", still = false }: { template: Template; className?: string; still?: boolean }) {
   const frame = useRef<HTMLDivElement>(null);
   const [take, setTake] = useState(0);
 
   useEffect(() => {
     const root = frame.current;
-    if (!root) return;
+    if (!root || still) return;
     let play = 0;
     let again = 0;
     let tries = 0;
@@ -90,14 +95,14 @@ function HeroPhone({ template, className = "" }: { template: Template; className
       window.clearTimeout(play);
       window.clearTimeout(again);
     };
-  }, [take, template.id]);
+  }, [take, template.id, still]);
 
   return (
     <div ref={frame} className={`ir-hero-phone${className ? ` ${className}` : ""}`}>
       <PhoneFrame label={`${template.name} preview`}>
         <div aria-hidden="true">
           <TemplatePreview label={`${template.name} preview`} radius={34} interactive>
-            <InviteView key={take} template={template} fields={sampleFor(template, template.events[0])} live />
+            {still ? <img className="ir-hero-poster" src={fallbackCover(template.id)} alt="" /> : <InviteView key={take} template={template} fields={sampleFor(template, template.events[0])} live />}
           </TemplatePreview>
         </div>
       </PhoneFrame>
@@ -246,7 +251,7 @@ export function Home({ focus }: { focus?: string }) {
 
             <div className="ir-hero-stage" ref={heroStage}>
               {lead ? <HeroPhone template={lead} /> : null}
-              {second ? <HeroPhone template={second} className="ir-hero-phone-back" /> : null}
+              {second ? <HeroPhone template={second} className="ir-hero-phone-back" still={isWalkTemplate(second)} /> : null}
             </div>
           </div>
         </header>

@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
+import { createWalkRenderer, releaseWalkRenderer, showWalkStill } from "../lib/walk-gl";
 
 export type CabinStop = {
   at: number;
@@ -51,9 +52,8 @@ const PATH = path;
 
 const canvas = els.canvas;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let renderer=null;
-try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'}); }catch(e){}
-if(!renderer){ els.cap.innerHTML='<h1>'+(talk?.failTitle||'Santa’s cabin')+'</h1><p>'+(talk?.failBody||'This walk could not start. Check that 3D graphics (hardware acceleration) are on in this browser, then reload.')+'</p>'; els.walk.style.height='100%'; }
+const renderer=createWalkRenderer(canvas);
+if(!renderer){ const end=[...PATH].reverse().find(step=>step.stop)?.stop; showWalkStill(els,end?.[0]||talk?.failTitle||'Santa’s cabin',end?.[1]||talk?.failBody||'This walk could not start. Quit Chrome completely, open it again, then reload this page.'); }
 else{
 const T=THREE, scene=new T.Scene(), cam=new T.PerspectiveCamera(50,1,.05,300);
 renderer.outputColorSpace=T.SRGBColorSpace;
@@ -111,7 +111,7 @@ const aurora=[];{const t=paint(1024,256,(c,w,h)=>{for(let x=0;x<w;x+=2){const k=
  for(const [r,y,ht,a0,a1,o] of [[112,46,34,2.35,4.1,.42],[106,60,30,2.7,3.75,.26],[118,42,26,-.6,.9,.3]]){const g=new T.CylinderGeometry(r,r*.98,ht,90,1,true,a0,a1-a0),q=g.attributes.position;for(let i=0;i<q.count;i++){const a=Math.atan2(q.getX(i),q.getZ(i)),w=Math.sin(a*9)*5+Math.sin(a*21)*2;q.setY(i,q.getY(i)+w);const s=1+Math.sin(a*14)*.03;q.setX(i,q.getX(i)*s);q.setZ(i,q.getZ(i)*s)}
   const m=new T.Mesh(g,new T.MeshBasicMaterial({map:t,transparent:true,opacity:o,blending:T.AdditiveBlending,side:T.DoubleSide,depthWrite:false,fog:false,toneMapped:false}));m.position.y=y;m.userData=o;scene.add(m);aurora.push(m)}}
 scene.add(new T.HemisphereLight('#b9d6ff','#8a7a86',.62));
-const sun=new T.DirectionalLight('#c4dcff',1.9);sun.position.set(-17,19,20);sun.target.position.set(0,0,2);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-24,right:24,top:20,bottom:-20,near:1,far:80});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;scene.add(sun,sun.target);
+const sun=new T.DirectionalLight('#c4dcff',1.9);sun.position.set(-17,19,20);sun.target.position.set(0,0,2);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-24,right:24,top:20,bottom:-20,near:1,far:80});sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;scene.add(sun,sun.target);
 const lamp=(x,y,z,k,dist=9,c='#ffb36b')=>{const l=new T.PointLight(c,k,dist,1.7);l.position.set(x,y,z);scene.add(l);return l};
 const spot=(x,y,z,tx,ty,tz,k,ang=.9)=>{const l=new T.SpotLight('#ffcf9c',k,18,ang,.8,1.5);l.position.set(x,y,z);l.target.position.set(tx,ty,tz);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0008;l.shadow.normalBias=.03;l.shadow.camera.near=.3;scene.add(l,l.target);return l};
 
@@ -363,7 +363,7 @@ canvas.addEventListener('click',e=>{const o=hit(e);if(o==='santa'){if(!ho){ho=2.
 canvas.addEventListener('pointermove',e=>canvas.classList.toggle('hot',e.pointerType==='mouse'&&!!hit(e)));
 
 /* ---------- Frame loop ---------- */
-let cur=target(),last=0,slow=0,ratio=Math.min(devicePixelRatio||1,1.75),doorWas=-1;
+let cur=target(),last=0,slow=0,ratio=Math.min(devicePixelRatio||1,1.25),doorWas=-1;
 const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight,a=w/h;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);cam.aspect=a;cam.fov=a>=1.25?50:Math.min(74,50+(1.25-a)*31);cam.updateProjectionMatrix()};
 const onResize=()=>size();addEventListener('resize',onResize);const ro=new ResizeObserver(onResize);ro.observe(els.scroller);size();
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
@@ -402,7 +402,7 @@ return ()=>{
   cancelAnimationFrame(raf);
   removeEventListener('resize',onResize);
   ro.disconnect();
-  renderer.dispose();
+  releaseWalkRenderer(renderer);
 };
 }
 return () => {};
