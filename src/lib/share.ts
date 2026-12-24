@@ -36,6 +36,19 @@ export function viewInviteUrl(code: string) {
   return `${window.location.origin}/i/${code}`;
 }
 
+export function inviteShareImageUrl(code: string) {
+  return `/og/i/${encodeURIComponent(code)}.jpg`;
+}
+
+export function inviteCodeFromLink(link: string) {
+  try {
+    const path = new URL(link, window.location.origin).pathname;
+    return path.match(/^\/i\/([^/]+)$/)?.[1] ?? "";
+  } catch {
+    return "";
+  }
+}
+
 export function whatsAppShareHref(url: string) {
   return `https://wa.me/?text=${encodeURIComponent(`You're invited: ${url}`)}`;
 }

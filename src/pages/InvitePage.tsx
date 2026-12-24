@@ -40,7 +40,12 @@ export function InvitePage() {
     set("name", "description", description);
     set("property", "og:title", `${loaded.fields.names} | InvitesReady`);
     set("property", "og:description", description);
-  }, [loaded]);
+    if (code) {
+      const image = `${window.location.origin}/og/i/${encodeURIComponent(code)}.jpg`;
+      set("property", "og:image", image);
+      set("name", "twitter:image", image);
+    }
+  }, [loaded, code]);
 
   useEffect(() => {
     if (legacy || code.length < 4) return;

@@ -39,6 +39,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/og/i/:code.jpg", "destination": "/api/og?code=:code" },
     { "source": "/login", "destination": "/app.html" },
     { "source": "/admin", "destination": "/app.html" },
     { "source": "/unauthorized", "destination": "/app.html" },

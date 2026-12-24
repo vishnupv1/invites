@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { inviteCodeFromLink, inviteShareImageUrl } from "../lib/share";
 import { ArrowIcon, BackIcon, CheckIcon, CopyIcon, PeopleIcon, ShareIcon, StoryIcon } from "./shell/marks";
 import "./live-share.css";
 
@@ -48,6 +49,8 @@ export function LiveShare({ names, amountPaid, coupon, link, when, venue, photo,
       ? `Published free with coupon ${coupon}. Nothing was charged.`
       : `${names}'s invitation is ready for the family group.`;
   const previewLine = [when, venue].filter(Boolean).join(" · ");
+  const shareCode = inviteCodeFromLink(link);
+  const shareImage = shareCode ? inviteShareImageUrl(shareCode) : photo;
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -74,7 +77,7 @@ export function LiveShare({ names, amountPaid, coupon, link, when, venue, photo,
 
   const preview = (
     <div className="lv-og">
-      <span className="lv-og-img" style={photo ? { backgroundImage: `url(${photo})` } : undefined} />
+      {shareImage ? <img className="lv-og-img" src={shareImage} alt="" /> : <span className="lv-og-img" />}
       <div>
         <b>{names}</b>
         {previewLine ? <small>{previewLine}</small> : null}
