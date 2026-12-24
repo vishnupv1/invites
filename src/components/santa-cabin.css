@@ -95,7 +95,7 @@
 .sc h1,
 .ir-app .sc h1,
 .ir-app .ir-preview .sc h1 {
-  font: 400 clamp(28px, 5.4vw, 52px)/1.05 Caprasimo, Georgia, serif;
+  font: 400 clamp(28px, 5.4vw, 52px)/1.05 Gloock, Georgia, serif;
   margin: 0 0 10px;
   letter-spacing: 0;
   text-wrap: balance;
@@ -199,7 +199,7 @@ html.ir-embed .sc {
 .sc.is-ml h1,
 .ir-app .sc.is-ml h1,
 .ir-app .ir-preview .sc.is-ml h1 {
-  font-family: "Noto Sans Malayalam", Caprasimo, Georgia, serif;
+  font-family: "Noto Sans Malayalam", Gloock, Georgia, serif;
   font-weight: 600;
   line-height: 1.25;
 }

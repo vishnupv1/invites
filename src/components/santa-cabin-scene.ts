@@ -1,5 +1,7 @@
 // @ts-nocheck -- Direct port of the original Santa's cabin Three.js walk.
 import * as THREE from "three";
+import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
+import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 
 export type CabinStop = {
   at: number;
@@ -285,6 +287,23 @@ let santa,waveArm,santaHead;
  // sack
  const s=group(1.5,0,-15.05,-.4);s.position.set(1.42,0,-14.95);const sk=add(new T.LatheGeometry([[0,0],[.36,.02],[.47,.2],[.46,.45],[.33,.68],[.17,.8],[.15,.86],[.25,.98],[.22,1.0],[.1,.9]].map(q=>new T.Vector2(...q)),36),mat('#a7703f',1,{side:T.DoubleSide}),0,0,0,s);add(new T.TorusGeometry(.165,.03,10,28),M.gold,0,.83,0,s).rotation.x=Math.PI/2;box(.2,.2,.2,M.green,.02,1.0,0,s).rotation.set(.3,.4,.2);ball(.09,M.red,-.12,1.04,.06,s);tube([[.12,.9,.05],[.14,1.2,.05],[.22,1.28,.05],[.28,1.2,.05]],.022,M.white,s,16);ground(1.42,-14.95,1.4,1.3)}
 
+/* ---------- 3D greeting above Santa ---------- */
+const greet3d=((PATH.find(k=>k.stop&&k.stop[1])||{}).stop||[])[0]||'Merry Christmas';
+let merry=null, merryGone=false;
+if([...greet3d].every(ch=>ch.trim()===''||ch.charCodeAt(0)<256||'’‘“”–—…•'.includes(ch))){
+ new FontLoader().load('/fonts/comforter.typeface.json',font=>{
+  if(merryGone)return;
+  const text=[...greet3d].every(ch=>font.data.glyphs[ch])?greet3d:'Merry Christmas';
+  const geo=new TextGeometry(text,{font,size:.4,height:.07,curveSegments:4,bevelEnabled:true,bevelThickness:.01,bevelSize:.006,bevelOffset:0,bevelSegments:1});
+  geo.computeBoundingBox();
+  const bb=geo.boundingBox,cx=(bb.min.x+bb.max.x)/2,cy=(bb.min.y+bb.max.y)/2,w=bb.max.x-bb.min.x;
+  geo.translate(-cx,-cy,0);
+  merry=new T.Mesh(geo,new T.MeshStandardMaterial({color:'#ffd768',metalness:.55,roughness:.28,emissive:'#ffb62e',emissiveIntensity:.42}));
+  merry.castShadow=true;merry.position.set(.55,2.62,-15.02);if(w>2.7)merry.scale.setScalar(2.7/w);
+  scene.add(merry);halo(2.1,.55,2.62,-14.9,scene,.38);
+ });
+}
+
 /* ---------- The gifts ---------- */
 const gifts=[];
 const paper=(kind,a,b)=>paint(256,256,(c)=>{c.fillStyle=a;c.fillRect(0,0,256,256);c.fillStyle=b;if(kind=='dot')for(let y=0;y<4;y++)for(let x=0;x<4;x++){c.beginPath();c.arc(x*64+(y%2)*32+16,y*64+32,11,0,7);c.fill()}
@@ -295,11 +314,11 @@ const PAPERS=[['dot','#c4202f','#fff1dc'],['stripe','#fff6e8','#c4202f'],['star'
 const RIB=['#ffd98a','#c4202f','#1f6b4a','#fff6e8','#e8b04a','#5f93ab'].map(c=>mat(c,.3,{side:T.DoubleSide,envMapIntensity:.9}));
 const FUR=mat('#c48a4a',1), BELLY=mat('#efd2a4',1), STARMAT=mat('#ffd56a',.28,{metalness:.55,emissive:'#ffbf55',emissiveIntensity:.4});
 const STARGEO=(()=>{const s=new T.Shape();for(let i=0;i<10;i++){const r=i%2?.38:1,a=i*Math.PI/5-Math.PI/2;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r)}s.closePath();return new T.ExtrudeGeometry(s,{depth:.16,bevelEnabled:false})})();
-const teddy=(k,to)=>{const t=group(0,0,0,0,to);t.scale.setScalar(k);const b=ball(.22,FUR,0,.24,0,t);b.scale.y=1.1;ball(.15,BELLY,0,.24,.1,t).scale.y=1.15;ball(.175,FUR,0,.58,.02,t);ball(.075,BELLY,0,.54,.16,t);ball(.022,M.black,0,.57,.23,t);for(const s of [-1,1]){ball(.065,FUR,s*.13,.73,0,t);ball(.04,BELLY,s*.13,.73,.04,t);ball(.018,M.black,s*.065,.62,.175,t);const a=ball(.085,FUR,s*.23,.32,.07,t);a.scale.set(.8,1.6,.8);a.rotation.z=s*.6;const l=ball(.1,FUR,s*.15,.09,.2,t);l.scale.z=1.6;ball(.06,BELLY,s*.15,.09,.33,t).scale.z=.5;const w=ball(.06,M.red,s*.07,.42,.17,t);w.scale.set(1.2,.75,.5)}ball(.03,M.red,0,.42,.2,t);return t};
+const teddy=(k,to,fur=FUR,belly=BELLY,bow=M.red)=>{const t=group(0,0,0,0,to);t.scale.setScalar(k);const b=ball(.22,fur,0,.24,0,t);b.scale.y=1.1;ball(.15,belly,0,.24,.1,t).scale.y=1.15;ball(.175,fur,0,.58,.02,t);ball(.075,belly,0,.54,.16,t);ball(.022,M.black,0,.57,.23,t);for(const s of [-1,1]){ball(.065,fur,s*.13,.73,0,t);ball(.04,belly,s*.13,.73,.04,t);ball(.018,M.black,s*.065,.62,.175,t);const a=ball(.085,fur,s*.23,.32,.07,t);a.scale.set(.8,1.6,.8);a.rotation.z=s*.6;const l=ball(.1,fur,s*.15,.09,.2,t);l.scale.z=1.6;ball(.06,belly,s*.15,.09,.33,t).scale.z=.5;const w=ball(.06,bow,s*.07,.42,.17,t);w.scale.set(1.2,.75,.5)}ball(.03,bow,0,.42,.2,t);return t};
 const bow=(k,m,to,y)=>{const g=group(0,y,0,.6,to);g.scale.setScalar(k);for(let i=0;i<6;i++){const p=group(0,0,0,i*Math.PI/3,g),l=add(new T.TorusGeometry(.13,.045,8,22),m,.13,.07,0,p);l.scale.set(1,.62,1);l.rotation.z=.45;l.scale.z=1.5}ball(.07,m,0,.1,0,g);for(const s of [-1,1]){const t=box(.32,.012,.09,m,s*.28,.012,.12*s,g);t.rotation.y=s*.5}};
 const gift=(x,y,z,w,h,d,ry,pi,ri,top)=>{const g=group(x,y,z,ry),[m]=PAPERS[pi],r=RIB[ri],b=Math.min(w,d)*.13,lh=Math.max(.09,h*.2),bh=h-lh;
  box(w,bh,d,m,0,bh/2,0,g);box(w+.008,bh,b,r,0,bh/2,0,g);box(b,bh,d+.008,r,0,bh/2,0,g);
- let inside=null,bear=null,pal=null,stars=[];if(top){inside=group(0,bh,0,0,g);box(w*.9,.006,d*.9,M.dark,0,.004,0,inside);bear=teddy(Math.min(w,d)*1.18,inside);bear.position.set(-w*.08,-h*1.05,0);pal=teddy(Math.min(w,d)*.78,inside);pal.position.set(w*.2,-h*1.18,d*.06);for(let i=0;i<7;i++){const a=i*Math.PI*2/7,q=add(STARGEO,STARMAT,Math.cos(a)*w*.28,.08,Math.sin(a)*d*.28,inside);q.scale.setScalar(Math.min(w,d)*.22);q.userData={x:q.position.x,z:q.position.z,o:i};stars.push(q)}inside.visible=false}
+ let inside=null,bear=null,pal=null,stars=[];if(top){inside=group(0,bh,0,0,g);box(w*.9,.006,d*.9,M.dark,0,.004,0,inside);const s=Math.min(w,d),tone=s<.48?0:s<.7?1:2,fur=mat(['#f3d7b0','#c48a4a','#8a5530'][tone],1),belly=mat(['#fff4e4','#efd2a4','#e4c39a'][tone],1),bow=mat(['#e8b04a','#c4202f','#1f6b4a'][tone],.75),starMat=mat(['#ffe9a8','#ffd56a','#f0a24a'][tone],.28,{metalness:.55,emissive:['#ffe9a8','#ffbf55','#e08930'][tone],emissiveIntensity:.4}),drop=-(y+bh);bear=teddy(s*(tone===0?.9:tone===1?1.12:1.32),inside,fur,belly,bow);bear.position.set(-w*.08,-h*1.05,0);bear.userData={x0:-w*.08,z0:0,x1:-s*.72,z1:d*.55,y0:-h*1.05,yp:.1,y1:drop};pal=teddy(s*(tone===0?.62:tone===1?.78:.92),inside,belly,fur,bow);pal.position.set(w*.2,-h*1.18,d*.06);pal.userData={x0:w*.2,z0:d*.06,x1:s*.64,z1:d*.72,y0:-h*1.18,yp:.06,y1:drop};for(let i=0,n=tone===0?4:tone===1?6:8;i<n;i++){const a=i*Math.PI*2/n,sc=s*(tone===0?.14:tone===1?.2:.26),q=add(STARGEO,starMat,Math.cos(a)*w*.28,.08,Math.sin(a)*d*.28,inside);q.scale.setScalar(sc);q.userData={x0:q.position.x,z0:q.position.z,x1:Math.cos(a)*s*1.15,z1:Math.sin(a)*s*1.15,y0:.08,yp:.22+i*.035,y1:drop+sc,o:i};stars.push(q)}inside.visible=false}
  const l=group(0,bh,0,0,g);box(w+.05,lh,d+.05,m,0,lh/2,0,l);box(w+.06,lh+.008,b,r,0,lh/2,0,l);box(b,lh+.008,d+.06,r,0,lh/2,0,l);if(top)bow(Math.min(1.25,Math.max(.5,w*1.1)),r,l,lh);
  const o={g,l,inside,bear,pal,stars,bh,h,w,d,top,t:-1,open:false};g.traverse(c=>c.userData.gift=o);gifts.push(o);if(y<.1)ground(x,z,w*1.5,d*1.5,ry);return o};
 
@@ -340,7 +359,7 @@ const say=i=>{if(i===shown)return;shown=i;words(i)};
 const ray=new T.Raycaster(),mouse=new T.Vector2();
 const hit=e=>{if(cur<.9)return null;const box=canvas.getBoundingClientRect();mouse.set((e.clientX-box.left)/box.width*2-1,1-(e.clientY-box.top)/box.height*2);ray.setFromCamera(mouse,cam);const h=ray.intersectObjects([santa,...gifts.map(g=>g.g)],true)[0];return h&&(h.object.userData.gift||'santa')};
 let ho=0;
-canvas.addEventListener('click',e=>{const o=hit(e);if(o==='santa'){if(!ho){ho=2.4;words(shown,[talk?.santaHo||'Ho ho ho!',talk?.santaWish||'Merry Christmas! Go on, open one.','']);burst(new T.Vector3(.55,2.2,-15.4))}return}if(!o||o.t>=0)return;o.t=0;if(o.top&&!o.open)burst(o.g.localToWorld(new T.Vector3(0,o.h,0)))});
+canvas.addEventListener('click',e=>{const o=hit(e);if(o==='santa'){if(!ho){ho=2.4;words(shown,[talk?.santaHo||'Ho ho ho!',talk?.santaWish||'Merry Christmas! Go on, open one.','']);burst(new T.Vector3(.55,2.2,-15.4))}return}if(!o||o.t>=0||o.top&&o.open)return;o.t=0;if(o.top)burst(o.g.localToWorld(new T.Vector3(0,o.h,0)))});
 canvas.addEventListener('pointermove',e=>canvas.classList.toggle('hot',e.pointerType==='mouse'&&!!hit(e)));
 
 /* ---------- Frame loop ---------- */
@@ -361,9 +380,10 @@ const frame=ms=>{
     puff(t);fall(t);runTrain(t);aurora.forEach((m,i)=>{m.rotation.y=Math.sin(t*.05+i*2)*.06;m.material.opacity=m.userData*(.8+.2*Math.sin(t*.4+i*2))});
     cat.scale.y=1+.025*Math.sin(t*1.7);bulbs.forEach((b,i)=>b.material.opacity=.45+.25*Math.sin(t*1.6+i*1.7));
     waveArm.rotation.z=.62+.24*Math.sin(t*(ho>0?11:4.2));santaHead.rotation.set(.03*Math.sin(t*1.3),.1*Math.sin(t*.7),.05*Math.sin(t*2.1))}
+  if(merry){merry.position.y=2.62+(calm?0:Math.sin(t*1.4)*.025);merry.lookAt(cam.position)}
   if(ho>0){ho=Math.max(0,ho-dt);santa.position.y=calm?0:Math.abs(Math.sin((2.4-ho)*5.2))*.09*Math.min(1,ho);if(!ho){santa.position.y=0;if(shown===stops.length-1)words(shown)}}
-  for(const o of gifts)if(o.t>=0){o.t+=dt*(calm?9:1.5);const k=Math.min(1,o.t);if(o.top){const a=o.open?1-ease(k):1-(1-k)**3;o.l.position.set(o.w*.42*a,o.bh+Math.sin(Math.min(1,a)*Math.PI*.62)*o.h*.62*(o.open?a:1),0);o.l.rotation.z=-.75*a;o.inside.visible=a>.02;if(o.bear){o.bear.position.y=-o.h*1.05+a*(o.h*1.05+.05);o.bear.rotation.y=a*.45}if(o.pal){o.pal.position.y=-o.h*1.18+a*(o.h*1.18+.02);o.pal.rotation.y=-a*.35}o.stars.forEach(s=>{s.position.set(s.userData.x*(.7+a*1.35),.12+a*(.52+s.userData.o*.055),s.userData.z*(.7+a*1.35));s.rotation.set(-.35+a*.5,s.userData.o+a*1.4,a*(s.userData.o%2?1:-1))})}else o.g.rotation.z=Math.sin(k*Math.PI*5)*.025*(1-k);
-    if(k>=1){o.t=-1;if(o.top)o.open=!o.open;renderer.shadowMap.needsUpdate=true}}
+  for(const o of gifts)if(o.t>=0){o.t+=dt*(calm?9:1.15);const k=Math.min(1,o.t);if(o.top){const pop=Math.min(1,k/.42),a=1-(1-pop)**3,f=Math.max(0,(k-.42)/.58),e=f*f;o.l.position.set(o.w*.42*a,o.bh+Math.sin(Math.min(1,a)*Math.PI*.62)*o.h*.62,0);o.l.rotation.z=-.75*a;o.inside.visible=a>.02;if(o.bear){const u=o.bear.userData,y=u.y0+(u.yp-u.y0)*a;o.bear.position.set(u.x0+(u.x1-u.x0)*e,y+(u.y1-y)*e,u.z0+(u.z1-u.z0)*e);o.bear.rotation.y=a*.45+e*.4}if(o.pal){const u=o.pal.userData,y=u.y0+(u.yp-u.y0)*a;o.pal.position.set(u.x0+(u.x1-u.x0)*e,y+(u.y1-y)*e,u.z0+(u.z1-u.z0)*e);o.pal.rotation.y=-a*.35-e*.3}o.stars.forEach(s=>{const u=s.userData,y=u.y0+(u.yp-u.y0)*a;s.position.set(u.x0+(u.x1-u.x0)*e,y+(u.y1-y)*e,u.z0+(u.z1-u.z0)*e);s.rotation.set(-.35+a*.5,u.o+a*1.4+e,e*(u.o%2?1:-1))})}else o.g.rotation.z=Math.sin(k*Math.PI*5)*.025*(1-k);
+    if(k>=1){o.t=-1;if(o.top)o.open=true;renderer.shadowMap.needsUpdate=true}}
   let live=false;bits.forEach((b,i)=>{if(b.life<=0)return;live=true;b.life-=dt;b.v.y-=5.2*dt;b.v.multiplyScalar(1-1.3*dt);b.p.addScaledVector(b.v,dt);if(b.p.y<.05){b.p.y=.05;b.v.set(0,0,0)}dummy.position.copy(b.p);dummy.rotation.set(b.r+t*5,b.r*2+t*3,0);dummy.scale.setScalar(Math.min(1,Math.max(0,b.life*2))*.07);dummy.updateMatrix();conf.setMatrixAt(i,dummy.matrix)});if(live)conf.instanceMatrix.needsUpdate=true;
   say(nearest(cur));els.bar.style.transform=`scaleX(${cur})`;
   renderer.render(scene,cam);
@@ -377,6 +397,8 @@ else{
   raf=requestAnimationFrame(loop);
 }
 return ()=>{
+  merryGone=true;
+  if(merry){merry.geometry.dispose();merry.material.dispose()}
   cancelAnimationFrame(raf);
   removeEventListener('resize',onResize);
   ro.disconnect();

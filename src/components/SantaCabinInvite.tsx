@@ -8,7 +8,7 @@ import "./santa-cabin.css";
 export function SantaCabinInvite({ fields, quiet = false }: { fields: InviteFields; quiet?: boolean }) {
   const lang = wishLangOf(fields);
   const copy = wishCopy(lang);
-  useFonts("Caprasimo", "Nunito Sans", "Noto Sans Malayalam");
+  useFonts("Gloock", "Nunito Sans", "Noto Sans Malayalam");
   const scroller = useRef<HTMLDivElement>(null);
   const walk = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
