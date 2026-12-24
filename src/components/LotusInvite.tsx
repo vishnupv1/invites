@@ -5,10 +5,11 @@ import { useFonts } from "../lib/fonts";
 import { formatTime } from "../lib/dates";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./lotus.css";
 
 type Phase = "closed" | "opening" | "open";
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = {
   corner: "/lotus/corner.webp",
@@ -175,7 +176,7 @@ export function LotusInvite({
 }: {
   fields: InviteFields;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
   quiet?: boolean;
   /** The public template keeps the example couple. A real invite shows this photo only after it is uploaded. */
   demo?: boolean;
@@ -198,7 +199,7 @@ export function LotusInvite({
   const [off, setOff] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const [nameError, setNameError] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
   const [done, setDone] = useState(false);
   const [light, setLight] = useState<number | null>(null);
 
@@ -383,20 +384,9 @@ export function LotusInvite({
       setNameError(true);
       return;
     }
-    const joining = shown.filter((item) => !off.includes(item.n)).map((item) => item.n);
-    setSending(true);
-    try {
-      await onReply?.({
-        name: name.trim(),
-        attending: attend === "yes",
-        note: attend === "yes"
-          ? `${guests} ${guests === 1 ? "guest" : "guests"}${joining.length ? ` · ${joining.join(", ")}` : ""}${note.trim() ? ` · ${note.trim()}` : ""}`
-          : note.trim(),
-      });
-      setDone(true);
-    } finally {
-      setSending(false);
-    }
+    const functions = shown.filter((item) => !off.includes(item.n)).map((item) => item.n);
+    if (!(await deliver({ name, note, attending: attend === "yes", guests, functions }))) return;
+    setDone(true);
   }
 
   return (
@@ -620,6 +610,7 @@ export function LotusInvite({
                 <label className="ll-lab" htmlFor={noteId}>A NOTE FOR THE COUPLE</label>
                 <textarea id={noteId} className="ll-field" value={note} onChange={(event) => setNote(event.target.value)} />
               </div>
+              <ReplyError text={failure} />
               <button type="submit" className="ll-btn" style={{ minHeight: 52 }} disabled={sending}>{sending ? "SENDING…" : "SEND MY REPLY"}</button>
             </>
           )}

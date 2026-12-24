@@ -4,11 +4,12 @@ import { assetUrl } from "../api";
 import { eventName, packOf } from "../data/custom";
 import { useFonts } from "../lib/fonts";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./grandenvelope.css";
 
 type Phase = "closed" | "break" | "open" | "suite";
-type Step = "intro" | "form" | "yes" | "no";
-type Reply = { name: string; note: string; attending: boolean };
+type Step = "intro" | "form" | "regret" | "yes" | "no";
 
 const ART = {
   flap: "/grandenvelope/flap.webp",
@@ -117,7 +118,7 @@ export function GrandEnvelopeInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string; attending?: boolean }[];
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
   demo?: boolean;
   autoPlay?: boolean;
 }) {
@@ -137,7 +138,7 @@ export function GrandEnvelopeInvite({
   const [msg, setMsg] = useState("");
   const [nameErr, setNameErr] = useState(false);
   const [toast, setToast] = useState("");
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
   const [fanAt, setFanAt] = useState(0);
 
   const couple = coupleOf(fields.names);
@@ -227,21 +228,13 @@ export function GrandEnvelopeInvite({
     return () => window.clearInterval(id);
   }, []);
 
-  async function submit() {
+  async function submit(attending: boolean) {
     if (!name.trim()) {
       setNameErr(true);
       return;
     }
-    const note = [msg.trim(), guests > 1 ? `${guests} guests` : ""].filter(Boolean).join(" · ");
-    setSending(true);
-    try {
-      await onReply?.({ name: name.trim(), note, attending: true });
-      setStep("yes");
-    } catch {
-      setToast("We couldn’t send your reply. Please try again.");
-    } finally {
-      setSending(false);
-    }
+    if (!(await deliver({ name, note: msg, attending, guests }))) return;
+    setStep(attending ? "yes" : "no");
   }
 
   function directions() {
@@ -465,7 +458,7 @@ export function GrandEnvelopeInvite({
                   <span className="ge-kick">{fields.rsvpBy ? `KINDLY REPLY BY ${replyDate(fields.rsvpBy)}` : "KINDLY REPLY"}</span>
                   <span className="ge-big">Will you join us?</span>
                   <button type="button" className="ge-btn wine" onClick={() => setStep("form")}>Joyfully accept</button>
-                  <button type="button" className="ge-btn line" onClick={() => setStep("no")}>Regretfully decline</button>
+                  <button type="button" className="ge-btn line" onClick={() => setStep("regret")}>Regretfully decline</button>
                 </>
               ) : null}
               {step === "form" ? (
@@ -482,7 +475,19 @@ export function GrandEnvelopeInvite({
                     </div>
                   </div>
                   <input className="ge-field" aria-label="Message" value={msg} placeholder="A wish for the couple (optional)" onChange={(input) => setMsg(input.target.value)} />
-                  <button type="button" className="ge-btn wine" disabled={sending} onClick={() => void submit()}>{sending ? "Sealing…" : "Seal my reply"}</button>
+                  <ReplyError text={failure} />
+                  <button type="button" className="ge-btn wine" disabled={sending} onClick={() => void submit(true)}>{sending ? "Sealing…" : "Seal my reply"}</button>
+                </>
+              ) : null}
+              {step === "regret" ? (
+                <>
+                  <span className="ge-kick">LET THEM KNOW</span>
+                  <input className="ge-field" aria-label="Your name" value={name} placeholder="Your name" onChange={(input) => { setName(input.target.value); setNameErr(false); }} />
+                  {nameErr ? <span className="ge-err">Please enter your name.</span> : null}
+                  <input className="ge-field" aria-label="Message" value={msg} placeholder="A wish for the couple (optional)" onChange={(input) => setMsg(input.target.value)} />
+                  <ReplyError text={failure} />
+                  <button type="button" className="ge-btn wine" disabled={sending} onClick={() => void submit(false)}>{sending ? "Sending…" : "Send my regrets"}</button>
+                  <button type="button" className="ge-link" onClick={() => setStep("intro")}>Back</button>
                 </>
               ) : null}
               {step === "yes" ? (

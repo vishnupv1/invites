@@ -6,12 +6,13 @@ import { formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./estate.css";
 
 const ART = "/estate";
 const DEMOS = [`${ART}/photo-1.webp`, `${ART}/photo-2.webp`, `${ART}/photo-3.webp`];
 
-type Reply = { name: string; note: string; attending: boolean };
 type Phase = "closed" | "go" | "open";
 
 function coupleOf(names: string) {
@@ -67,7 +68,7 @@ function downloadCalendar(fields: InviteFields, names: string) {
 export function EstateInvite({ fields, quiet = false, onReply }: {
   fields: InviteFields;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   useFonts("Cormorant Garamond", "DM Sans");
   const pack = packOf("estate", fields.lines);
@@ -103,6 +104,7 @@ export function EstateInvite({ fields, quiet = false, onReply }: {
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [broken, setBroken] = useState<Record<number, boolean>>({});
   const open = phase === "open";
   const yes = attend === "yes";
@@ -176,23 +178,12 @@ export function EstateInvite({ fields, quiet = false, onReply }: {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const guest = name.trim();
-    if (guest.length < 2) {
+    if (name.trim().length < 2 || (yes && !picked.length)) {
       setError("Please enter your name and select at least one event if attending.");
-      return;
-    }
-    if (yes && !picked.length) {
-      setError("Please enter your name and select at least one event if attending.");
-      return;
-    }
-    const message = [note.trim(), yes ? `${guests} guest${guests === 1 ? "" : "s"}` : "", yes ? picked.join(", ") : ""].filter(Boolean).join(" · ");
-    try {
-      await onReply?.({ name: guest, note: message, attending: yes });
-    } catch {
-      setError("Unable to send. Please try again.");
       return;
     }
     setError("");
+    if (!(await deliver({ name, note, attending: yes, guests, functions: picked }))) return;
     setSent(true);
     window.setTimeout(() => editRef.current?.focus(), 0);
   }
@@ -361,7 +352,8 @@ export function EstateInvite({ fields, quiet = false, onReply }: {
                     <textarea maxLength={1000} rows={3} value={note} placeholder="A wish for the couple" onChange={(event) => setNote(event.target.value)} />
                   </label>
                   <p className="pe-error" role="alert">{error}</p>
-                  <button className="pe-send" type="submit">Send reply</button>
+                  <ReplyError text={failure} />
+                  <button disabled={delivering} className="pe-send" type="submit">Send reply</button>
                 </form>
               )}
             </section>

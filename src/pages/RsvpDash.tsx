@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { getInviteRecord, listGreetings, signOut, updateHostName } from "../api";
+import { approveGreeting, getInviteRecord, listGreetings, signOut, updateHostName, type Greeting } from "../api";
 import { LiveShare } from "../components/LiveShare";
 import { Spinner } from "../components/Loader";
 import { packOf } from "../data/custom";
 import { getTemplate } from "../data/templates";
 import { formatShortDate } from "../lib/dates";
+import { guestsOf, headcount, isJoining } from "../lib/replies";
 import { guestInviteUrl } from "../lib/share";
 import { useSession } from "../session";
 import { useLibrary } from "../state";
@@ -15,7 +16,6 @@ import { LibraryPane } from "./LibraryPane";
 import { AccountTemplates } from "./Templates";
 import "./rsvp-dash.css";
 
-type Greeting = { id: string; name: string; note: string; attending: boolean; at: string };
 type Pane = "overview" | "guests" | "wishes" | "settings" | "events" | "drafts" | "favorites" | "purchases" | "templates";
 const LIBRARY_TITLE: Partial<Record<Pane, string>> = {
   events: "My events",
@@ -167,17 +167,27 @@ function SettingsForm() {
   );
 }
 
-function Reply({ row, index }: { row: Greeting; index: number }) {
+function Reply({ row, index, busy = false, onApprove }: { row: Greeting; index: number; busy?: boolean; onApprove?: (approved: boolean) => void }) {
   const tone = TONES[index % TONES.length];
+  const guests = guestsOf(row);
+  const plans = [guests ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "", row.functions.join(", "), row.details].filter(Boolean).join(" · ");
   const detail = [row.note.trim(), whenLabel(row.at)].filter(Boolean).join(" · ");
   return (
     <div className="rsvp-who">
       <span className="rsvp-av" style={tone}>{initialsOf(row.name)}</span>
       <div>
         <b>{row.name}</b>
+        {plans ? <small>{plans}</small> : null}
         {detail ? <small>{detail}</small> : null}
+        {onApprove ? (
+          <button type="button" className="rsvp-show" disabled={busy} aria-pressed={row.approved} onClick={() => onApprove(!row.approved)}>
+            {row.approved ? "Hide" : "Show on invitation"}
+          </button>
+        ) : null}
       </div>
-      <span className={row.attending ? "rsvp-pill yes" : "rsvp-pill no"}>{row.attending ? "Coming" : "Can’t come"}</span>
+      {row.kind === "wish" ? <span className="rsvp-pill no">Wish</span> : (
+        <span className={row.attending ? "rsvp-pill yes" : "rsvp-pill no"}>{row.attending ? "Coming" : "Can’t come"}</span>
+      )}
     </div>
   );
 }
@@ -189,6 +199,8 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
   const [picked, setPicked] = useState("");
   const [rows, setRows] = useState<Greeting[]>([]);
   const [rowsReady, setRowsReady] = useState(false);
+  const [approving, setApproving] = useState("");
+  const [approveError, setApproveError] = useState("");
   const [functions, setFunctions] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [shareOpen, setShareOpen] = useState(false);
@@ -207,17 +219,32 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
   const selected = ordered.find((invite) => invite.id === picked) ?? ordered[0];
   const first = host?.name?.trim().split(/\s+/)[0] || "";
   const template = selected ? getTemplate(selected.templateId) : undefined;
-  const attending = rows.filter((row) => row.attending).length;
-  const declined = rows.length - attending;
-  const counts = functions.map((name) => rows.filter((row) => row.attending && row.note.toLowerCase().includes(name.toLowerCase())).length);
-  const showFunctions = functions.length > 0 && (attending === 0 || counts.some((count) => count > 0));
+  const replies = rows.filter((row) => row.kind !== "wish");
+  const declined = replies.filter((row) => !row.attending).length;
+  const coming = headcount(replies);
+  const counts = functions.map((name) => headcount(replies.filter((row) => isJoining(row, name))));
+  const showFunctions = functions.length > 0 && (coming === 0 || counts.some((count) => count > 0));
   const wishes = rows.filter((row) => row.note.trim());
-  const filtered = rows.filter((row) => {
+  const filtered = replies.filter((row) => {
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return row.name.toLowerCase().includes(q) || row.note.toLowerCase().includes(q);
   });
-  const latest = rows.slice(0, 4);
+  const latest = replies.slice(0, 4);
+
+  async function approve(row: Greeting, approved: boolean) {
+    if (!selected?.code || approving) return;
+    setApproving(row.id);
+    setApproveError("");
+    try {
+      await approveGreeting(selected.code, row.id, approved);
+      setRows((current) => current.map((item) => (item.id === row.id ? { ...item, approved } : item)));
+    } catch (error) {
+      setApproveError(error instanceof Error ? error.message : "Could not change that. Try again.");
+    } finally {
+      setApproving("");
+    }
+  }
 
   useEffect(() => {
     if (showsReplies || mode === "events" || mode === "drafts") loadInvites();
@@ -250,8 +277,8 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
   }, [showsReplies, selected?.id, selected?.code, selected?.templateId]);
 
   function exportReplies() {
-    const lines = ["name,status,note,when", ...rows.map((row) => {
-      const cells = [row.name, row.attending ? "Coming" : "Can't come", row.note, row.at];
+    const lines = ["name,status,guests,functions,details,note,when", ...rows.map((row) => {
+      const cells = [row.name, row.kind === "wish" ? "Wish" : row.attending ? "Coming" : "Can't come", String(guestsOf(row)), row.functions.join(", "), row.details, row.note, row.at];
       return cells.map((cell) => `"${cell.replaceAll("\"", "\"\"")}"`).join(",");
     })];
     const file = new Blob([lines.join("\n")], { type: "text/csv" });
@@ -395,8 +422,8 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
                   <Link to={`/i/${selected.code}`}>View</Link>
                 </div>
                 <div className="rsvp-stats">
-                  <div><b>{rows.length}</b>replied</div>
-                  <div><b>{attending}</b>attending</div>
+                  <div><b>{replies.length}</b>replied</div>
+                  <div><b>{coming}</b>guests coming</div>
                   <div><b>{declined}</b>can’t come</div>
                 </div>
                 <div className={showFunctions ? "rsvp-cols" : "rsvp-cols is-single"}>
@@ -406,8 +433,8 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
                       {functions.map((name, index) => (
                         <div className="rsvp-fn" key={`${name}-${index}`}>
                           <span>{name}</span>
-                          <span className="tr"><i style={{ width: `${rows.length ? (counts[index] / Math.max(1, rows.length)) * 100 : 0}%` }} /></span>
-                          <em>{counts[index]} of {rows.length}</em>
+                          <span className="tr"><i style={{ width: `${(counts[index] / Math.max(1, coming)) * 100}%` }} /></span>
+                          <em>{counts[index]} of {coming}</em>
                         </div>
                       ))}
                     </div>
@@ -422,7 +449,7 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
                       {rowsReady && latest.length === 0 ? <p className="rsvp-none">No replies yet.</p> : null}
                       {latest.map((row, index) => <Reply key={row.id} row={row} index={index} />)}
                     </div>
-                    {rows.length > latest.length ? <Link className="rsvp-more" to="/guests">See all replies</Link> : null}
+                    {replies.length > latest.length ? <Link className="rsvp-more" to="/guests">See all replies</Link> : null}
                   </div>
                 </div>
               </>
@@ -442,9 +469,11 @@ export function RsvpDash({ mode = "overview" }: { mode?: Pane }) {
             ) : null}
             {pane === "wishes" && selected ? (
               <div className="rsvp-rep">
+                <p className="rsvp-note">Only you can see these. Choose the ones guests may read on the invitation.</p>
+                {approveError ? <p className="rsvp-note" role="alert">{approveError}</p> : null}
                 {!rowsReady ? <p className="rsvp-wait"><Spinner size="md" /> Loading wishes…</p> : null}
                 {rowsReady && wishes.length === 0 ? <p className="rsvp-none">No wishes yet.</p> : null}
-                {wishes.map((row, index) => <Reply key={row.id} row={row} index={index} />)}
+                {wishes.map((row, index) => <Reply key={row.id} row={row} index={index} busy={approving === row.id} onApprove={(approved) => void approve(row, approved)} />)}
               </div>
             ) : null}
             {pane === "templates" ? <AccountTemplates /> : null}

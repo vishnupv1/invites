@@ -4,10 +4,11 @@ import { madeWithHref } from "../lib/share";
 import { packOf } from "../data/custom";
 import { useFonts } from "../lib/fonts";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./hansa.css";
 
 type Phase = "closed" | "opening" | "open";
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = {
   moon: "/hansa/moon.webp",
@@ -74,7 +75,7 @@ export function HansaInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Pinyon Script", "Cinzel", "Cormorant Garamond", "Jost");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -85,13 +86,15 @@ export function HansaInvite({
   const [name, setName] = useState("");
   const [attend, setAttend] = useState<"yes" | "no">("yes");
   const [guests, setGuests] = useState(2);
-  const [picked, setPicked] = useState(() => EVENTS.map(() => true));
+  const [picked, setPicked] = useState<Record<number, boolean>>({});
   const [note, setNote] = useState("");
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
   const [wish, setWish] = useState("");
+  const [wishName, setWishName] = useState("");
+  const wishPost = useRsvp(onReply);
   const [extraWishes, setExtraWishes] = useState<{ text: string; by: string }[]>([]);
 
   useEffect(() => {
@@ -181,22 +184,26 @@ export function HansaInvite({
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
+  async function sendWish() {
+    const text = wish.trim();
+    if (!text || !wishName.trim()) {
+      setToast(text ? "Add your name so they know who wrote it." : "Write a few words first.");
+      return;
+    }
+    if (!(await wishPost.deliver({ name: wishName, note: text, attending: false, kind: "wish" }))) return;
+    if (!onReply) setExtraWishes((current) => [{ text, by: wishName.trim() }, ...current]);
+    setWish("");
+    setToast("Your wish has been sent. Thank you!");
+  }
+
   async function submit() {
     if (!name.trim()) {
       setNameError(true);
       return;
     }
-    setSending(true);
-    try {
-      await onReply?.({
-        name: name.trim(),
-        note: attend === "yes" ? `${guests} ${guests === 1 ? "guest" : "guests"}${note.trim() ? ` · ${note.trim()}` : ""}` : note.trim(),
-        attending: attend === "yes",
-      });
-      setDone(true);
-    } finally {
-      setSending(false);
-    }
+    const joining = programme.filter((_, index) => picked[index] !== false).map((item) => item.title);
+    if (!(await deliver({ name, note, attending: attend === "yes", guests, functions: joining }))) return;
+    setDone(true);
   }
 
   return (
@@ -393,15 +400,12 @@ export function HansaInvite({
             </article>
           ))}
         </div>
-        <form className="hs-wish-form" onSubmit={(event) => {
-          event.preventDefault();
-          if (!wish.trim()) { setToast("Write a few words first."); return; }
-          setExtraWishes((items) => [{ text: wish.trim(), by: "You" }, ...items]);
-          setWish("");
-          setToast("Your wish has been added. Thank you!");
-        }}>
-          <input className="hs-field" aria-label={`Your wish for ${couple.first} and ${couple.second}`} value={wish} onChange={(event) => setWish(event.target.value)} placeholder={`Leave a wish for ${couple.first} & ${couple.second}…`} />
-          <button type="submit" className="hs-btn ink">Send</button>
+        <form className="hs-wish-form" onSubmit={(event) => { event.preventDefault(); void sendWish(); }} style={{ flexWrap: "wrap" }}>
+          <input className="hs-field" style={{ flex: "1 1 100%" }} aria-label="Your name" autoComplete="name" value={wishName} maxLength={120} placeholder="Your name" onChange={(event) => setWishName(event.target.value)} />
+          <input style={{ flex: "1 1 180px", width: "auto", minWidth: 0 }} className="hs-field" aria-label={`Your wish for ${couple.first} and ${couple.second}`} value={wish} onChange={(event) => setWish(event.target.value)} placeholder={`Leave a wish for ${couple.first} & ${couple.second}…`} />
+          <button disabled={wishPost.delivering} type="submit" className="hs-btn ink">Send</button>
+          <ReplyError text={wishPost.failure} />
+          <small style={{ flex: "1 1 100%", opacity: 0.8 }}>The couple will read this, and may show it here.</small>
         </form>
       </section>
 
@@ -440,8 +444,8 @@ export function HansaInvite({
                   <div>
                     <span className="hs-lab">Joining us for</span>
                     <div className="hs-chips">
-                      {EVENTS.map(([, label], index) => (
-                        <button key={label} type="button" className={picked[index] ? "hs-pill on" : "hs-pill"} aria-pressed={picked[index]} onClick={() => setPicked((value) => value.map((on, item) => item === index ? !on : on))}>{label.replace(" under the Moon", "")}</button>
+                      {programme.map(({ title }, index) => (
+                        <button key={title} type="button" className={picked[index] !== false ? "hs-pill on" : "hs-pill"} aria-pressed={picked[index] !== false} onClick={() => setPicked((current) => ({ ...current, [index]: current[index] === false }))}>{title.replace(" under the Moon", "")}</button>
                       ))}
                     </div>
                   </div>
@@ -451,6 +455,7 @@ export function HansaInvite({
                 <label htmlFor={noteId}>Message for the couple (optional)</label>
                 <textarea id={noteId} className="hs-area" rows={3} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Write us a few words…" />
               </div>
+              <ReplyError text={failure} />
               <button type="button" className="hs-btn ink" style={{ width: "100%", minHeight: 54 }} disabled={sending} onClick={submit}>{sending ? "Sealing…" : "Seal my reply"}</button>
             </>
           )}

@@ -60,8 +60,8 @@ import { InstagramLink } from "./InstagramLink";
 import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
-
-type Reply = { name: string; note: string; attending: boolean };
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 
 function useCountdown(date: string, time: string) {
   const [now, setNow] = useState(() => Date.now());
@@ -106,22 +106,24 @@ function AudioBlock({ src }: { src: string }) {
   return <audio controls src={src} />;
 }
 
-function WishForm({ names, onReply }: { names: string; onReply?: (reply: Reply) => void }) {
+function WishForm({ names, onReply }: { names: string; onReply?: OnReply }) {
   const [wishName, setWishName] = useState("");
   const [wish, setWish] = useState("");
   const [sent, setSent] = useState(false);
-  function send(event: FormEvent) {
+  const { deliver, delivering, failure } = useRsvp(onReply);
+  async function send(event: FormEvent) {
     event.preventDefault();
-    if (!wishName.trim()) return;
-    onReply?.({ name: wishName.trim(), note: wish.trim(), attending: true });
+    if (!wishName.trim() || !wish.trim()) return;
+    if (!(await deliver({ name: wishName, note: wish, attending: false, kind: "wish" }))) return;
     setSent(true);
   }
   if (sent) return <p>Your wish is with {names}.</p>;
   return (
     <form className="wish-form" onSubmit={send}>
       <input value={wishName} placeholder="Your name" onChange={(event) => setWishName(event.target.value)} required />
-      <textarea value={wish} rows={2} placeholder="A wish" onChange={(event) => setWish(event.target.value)} />
-      <button type="submit">Send wish</button>
+      <textarea value={wish} rows={2} placeholder="A wish" onChange={(event) => setWish(event.target.value)} required />
+      <ReplyError text={failure} />
+      <button type="submit" disabled={delivering}>Send wish</button>
     </form>
   );
 }
@@ -359,8 +361,8 @@ export function InviteSite({
 }: {
   template: Template;
   fields: InviteFields;
-  onReply?: (reply: Reply) => void;
-  wishes?: (GazalWish & { attending?: boolean })[];
+  onReply?: OnReply;
+  wishes?: GazalWish[];
   swatch?: string;
   demo?: boolean;
 }) {

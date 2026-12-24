@@ -4,13 +4,14 @@ import { packOf, type ProgrammeItem, type StoryBeat } from "../data/custom";
 import { calendarUrl, formatLongDate, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./pull.css";
 
 export type PullTheme = "burgundy" | "navy" | "emerald" | "plum";
 
-type Reply = { name: string; note: string; attending: boolean };
-type Wish = { name: string; note: string; attending?: boolean };
-type Row = { key: string; name: string; msg: string; when: string; attending: boolean; guests: number; fresh?: boolean };
+type Wish = { name: string; note: string };
+type Row = { key: string; name: string; msg: string; when: string; attending?: boolean; guests: number; fresh?: boolean };
 
 const SAMPLES = ["/heavenly/sample-1.jpg", "/heavenly/sample-2.jpg", "/heavenly/sample-3.jpg", "/heavenly/sample-4.jpg", "/heavenly/portal.jpg", "/heavenly/world.webp"];
 const PETAL = ["#F3D9A0", "#E8C987", "#F7A8B8", "#FFF1CC"];
@@ -166,7 +167,7 @@ export function PullInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: Wish[];
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
   demo?: boolean;
   theme?: PullTheme;
 }) {
@@ -198,6 +199,7 @@ export function PullInvite({
   const [picked, setPicked] = useState<Record<number, boolean>>({});
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [sent, setSent] = useState<Row | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -285,8 +287,7 @@ export function PullInvite({
     name: wish.name,
     msg: wish.note,
     when: "",
-    attending: wish.attending !== false,
-    guests: wish.attending === false ? 0 : 1,
+    guests: 0,
   }));
   const attending = rows.filter((row) => row.attending);
   const tag = pack.caption || `#${couple.first}Weds${couple.second}`.replace(/\s/g, "");
@@ -298,14 +299,11 @@ export function PullInvite({
       return;
     }
     const yes = attend === "yes";
-    const note = msg.trim() || (yes ? "Can’t wait to celebrate with you!" : "Sending love and blessings.");
-    try {
-      await onReply?.({ name: name.trim(), note, attending: yes });
-      setSent({ key: "new", name: name.trim(), msg: note, when: "Just now", attending: yes, guests: yes ? guests : 0, fresh: true });
-      setDone(true);
-    } catch (reason) {
-      setToast(reason instanceof Error ? reason.message : "Could not send your reply.");
-    }
+    const functions = events.filter((_, index) => picked[index] !== false).map((item) => item.title);
+    const dinner = MEALS.find(([id]) => id === meal)?.[1];
+    if (!(await deliver({ name, note: msg, attending: yes, guests, functions, details: dinner ? `Dinner: ${dinner}` : "" }))) return;
+    setSent({ key: "new", name: name.trim(), msg: msg.trim(), when: "Just now", attending: yes, guests: yes ? guests : 0, fresh: true });
+    setDone(true);
   }
 
   const page = screen === "page";
@@ -524,7 +522,8 @@ export function PullInvite({
                     <span className="pl-lab">A message for the couple</span>
                     <textarea rows={3} value={msg} placeholder="Your wishes (optional)" onChange={(event) => setMsg(event.target.value)} />
                   </label>
-                  <button type="button" className="pl-send" onClick={() => void submit()}><span className="pl-shine" /><span style={{ position: "relative" }}>SEND MY REPLY</span></button>
+                  <ReplyError text={failure} />
+                  <button disabled={delivering} type="button" className="pl-send" onClick={() => void submit()}><span className="pl-shine" /><span style={{ position: "relative" }}>SEND MY REPLY</span></button>
                 </>
               )}
             </div>
@@ -532,20 +531,20 @@ export function PullInvite({
 
           <section className="pl-sec" id="wishes">
             <h2 className="pl-h2">Replies & wishes</h2>
-            <div className="pl-stats">
+            {demo || !live ? <div className="pl-stats">
               <div className="pl-stat"><b>{attending.reduce((sum, row) => sum + Math.max(row.guests, row.attending ? 1 : 0), 0)}</b><span>GUESTS ATTENDING</span></div>
               <div className="pl-stat"><b>{rows.length}</b><span>REPLIES</span></div>
               <div className="pl-stat"><b>{rows.filter((row) => !row.attending).length}</b><span>SENT REGRETS</span></div>
-            </div>
+            </div> : null}
             <div className="pl-replies">
               {rows.map((row, index) => (
                 <article className={row.fresh ? "pl-reply fresh" : "pl-reply"} key={row.key}>
                   <div className="pl-who">
                     <span className="pl-av" style={{ background: AVATARS[index % AVATARS.length] }}>{row.name.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase()}</span>
                     <strong>{row.name}</strong>
-                    <span className={row.attending ? "pl-pill yes" : "pl-pill no"}>{row.attending ? `Attending${row.guests > 1 ? ` · ${row.guests}` : ""}` : "Sends regrets"}</span>
+                    {row.attending === undefined ? null : <span className={row.attending ? "pl-pill yes" : "pl-pill no"}>{row.attending ? `Attending${row.guests > 1 ? ` · ${row.guests}` : ""}` : "Sends regrets"}</span>}
                   </div>
-                  <p style={{ margin: 0, fontSize: 18, lineHeight: 1.5 }}>{row.msg}</p>
+                  {row.msg ? <p style={{ margin: 0, fontSize: 18, lineHeight: 1.5 }}>{row.msg}</p> : null}
                   {row.when ? <small style={{ color: "#d9c29a" }}>{row.when}</small> : null}
                 </article>
               ))}

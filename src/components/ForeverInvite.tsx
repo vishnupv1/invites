@@ -6,11 +6,12 @@ import { calendarUrl, formatLongDate, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./forever.css";
 
 const ART = "/forever";
 
-type Reply = { name: string; note: string; attending: boolean };
 type Phase = "closed" | "open";
 
 /** Lavender blossoms seated on the tips of the opening stem. */
@@ -76,7 +77,7 @@ function prefersReducedMotion() {
 export function ForeverInvite({ fields, quiet = false, onReply }: {
   fields: InviteFields;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   useFonts("Cormorant Garamond", "DM Sans");
   const pack = packOf("forever", fields.lines);
@@ -93,6 +94,7 @@ export function ForeverInvite({ fields, quiet = false, onReply }: {
   const [guests, setGuests] = useState(1);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [photo, setPhoto] = useState(0);
   const [bouquet, setBouquet] = useState<ReturnType<typeof stem>[]>([]);
   const [falls, setFalls] = useState<{ id: number; src: string; x: number }[]>([]);
@@ -224,18 +226,8 @@ export function ForeverInvite({ fields, quiet = false, onReply }: {
       setError("Please choose at least one celebration.");
       return;
     }
-    const message = [
-      note.trim(),
-      yes ? `${guests} guest${guests === 1 ? "" : "s"}` : "",
-      yes ? picked.join(", ") : "",
-    ].filter(Boolean).join(" · ");
-    try {
-      await onReply?.({ name: name.trim(), note: message, attending: yes });
-    } catch {
-      setError("Could not send that reply. Try again.");
-      return;
-    }
     setError("");
+    if (!(await deliver({ name, note, attending: yes, guests, functions: picked }))) return;
     setSent(true);
   }
 
@@ -433,7 +425,8 @@ export function ForeverInvite({ fields, quiet = false, onReply }: {
                     <textarea id="gf-note" rows={4} maxLength={500} placeholder="Your blessings and wishes..." value={note} onChange={(event) => setNote(event.target.value)} />
                   </label>
                   <p className="gf-error" role="alert">{error}</p>
-                  <button className="gf-send" type="submit">Send my response</button>
+                  <ReplyError text={failure} />
+                  <button disabled={delivering} className="gf-send" type="submit">Send my response</button>
                 </form>
               )}
             </div>

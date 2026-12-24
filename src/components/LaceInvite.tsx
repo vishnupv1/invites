@@ -5,10 +5,11 @@ import { formatLongDate } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./lace.css";
 
 type Phase = "closed" | "fading" | "scratch" | "open";
-type Reply = { name: string; note: string; attending: boolean };
 
 const COPY = {
   en: {
@@ -110,7 +111,7 @@ export function LaceInvite({
 }: {
   fields: InviteFields;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Pinyon Script", "Cormorant Garamond", "Great Vibes", "Jost");
   const fitRef = useRef<HTMLDivElement>(null);
@@ -136,7 +137,7 @@ export function LaceInvite({
   const [note, setNote] = useState("");
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
 
   const copy = COPY[lang];
   const photo = fields.photos[0] ? assetUrl(fields.photos[0]) : "/lace/couple.webp";
@@ -401,17 +402,9 @@ export function LaceInvite({
       setNameError(true);
       return;
     }
-    setSending(true);
-    try {
-      const chosen = events.filter((_, index) => picked[index] !== false).map((item) => item.name);
-      const extra = attend === "yes"
-        ? `${guests} ${guests === 1 ? "guest" : "guests"}${chosen.length ? ` · ${chosen.join(", ")}` : ""}${note.trim() ? ` · ${note.trim()}` : ""}`
-        : note.trim();
-      await onReply?.({ name: name.trim(), note: extra, attending: attend === "yes" });
-      setDone(true);
-    } finally {
-      setSending(false);
-    }
+    const functions = events.filter((_, index) => picked[index] !== false).map((item) => item.name);
+    if (!(await deliver({ name, note, attending: attend === "yes", guests, functions }))) return;
+    setDone(true);
   }
 
   function replay() {
@@ -660,6 +653,7 @@ export function LaceInvite({
                   <label className="lab" htmlFor={noteId}>{copy.msg}</label>
                   <textarea id={noteId} className="fld" value={note} onChange={(event) => setNote(event.target.value)} />
                 </div>
+                <ReplyError text={failure} />
                 <button type="button" className="pillBtn solid" style={{ minHeight: 52 }} disabled={sending} onClick={submit}>{copy.send}</button>
               </>
             )}

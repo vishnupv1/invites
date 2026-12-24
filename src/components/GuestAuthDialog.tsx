@@ -11,6 +11,7 @@ type Tab = "login" | "signup";
 
 type Props = {
   heading?: string;
+  goal?: string;
   names?: string;
   cover?: string;
   templateName?: string;
@@ -18,7 +19,7 @@ type Props = {
   onDone: () => void;
 };
 
-export function GuestAuthDialog({ heading = "Sign in to save your invitation", names = "Your invitation", cover, templateName, onClose, onDone }: Props) {
+export function GuestAuthDialog({ heading = "Sign in to save your invitation", goal = "publish", names = "Your invitation", cover, templateName, onClose, onDone }: Props) {
   const [tab, setTab] = useState<Tab>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -87,7 +88,7 @@ export function GuestAuthDialog({ heading = "Sign in to save your invitation", n
       <form className="ed-auth-page" onSubmit={submit}>
         <header className="ed-auth-bar">
           <button type="button" className="ed-auth-back" aria-label="Back" onClick={onClose}><BackIcon /></button>
-          <b>Sign in to publish</b>
+          <b>Sign in to {goal}</b>
         </header>
         <div className="ed-auth-chip">
           {cover ? <img src={cover} alt="" /> : <span className="ed-auth-mark" aria-hidden="true" />}
@@ -103,7 +104,7 @@ export function GuestAuthDialog({ heading = "Sign in to save your invitation", n
             <small><CheckIcon /> Your invitation is saved</small>
           </div>
         </div>
-        <h2>One step<br />to <i>publish.</i></h2>
+        <h2>One step<br />to <i>{goal}.</i></h2>
         <p>Sign in so RSVPs reach you and your invitation stays safe. Takes 20 seconds.</p>
         <button type="button" className="ed-auth-swap" onClick={() => { setTab(tab === "login" ? "signup" : "login"); setError(""); }}>
           {tab === "login" ? "New here? Create account" : "Already have an account? Log in"}

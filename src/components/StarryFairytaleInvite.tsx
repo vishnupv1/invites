@@ -5,9 +5,10 @@ import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./starryfairytale.css";
 
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = "/starryfairytale";
 const EVENT_ART = [`${ART}/church.webp`, `${ART}/glasses.webp`, `${ART}/cake.webp`];
@@ -191,7 +192,7 @@ export function StarryFairytaleInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Parisienne", "IM Fell English", "Cinzel Decorative", "Jost");
   const rootRef = useRef<HTMLElement>(null);
@@ -210,6 +211,7 @@ export function StarryFairytaleInvite({
   const [guests, setGuests] = useState(2);
   const [wish, setWish] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [music, setMusic] = useState(false);
   const [toast, setToast] = useState("");
 
@@ -236,12 +238,8 @@ export function StarryFairytaleInvite({
       setNameError(true);
       return;
     }
-    const note = [
-      wish.trim(),
-      attend === "yes" && picked.length ? `I'll be at the ${picked.join(", ")}` : "",
-      attend === "yes" ? `${guests} guest${guests === 1 ? "" : "s"}` : "",
-    ].filter(Boolean).join(". ");
-    await onReply?.({ name: name.trim(), note, attending: attend === "yes" });
+    const functions = events.filter((_, index) => going[index] !== false).map((item) => item.title);
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions }))) return;
     setDone(true);
   }
 
@@ -440,7 +438,8 @@ export function StarryFairytaleInvite({
               A blessing for the couple <span style={{ fontWeight: 400, color: "#8a8270" }}>(optional)</span>
               <input id={wishId} value={wish} placeholder="Write a short wish" onChange={(event) => setWish(event.target.value)} />
             </label>
-            <button className="sf-send" type="submit"><i /><span>Send RSVP</span></button>
+            <ReplyError text={failure} />
+            <button disabled={delivering} className="sf-send" type="submit"><i /><span>Send RSVP</span></button>
           </form>
         )}
       </section>

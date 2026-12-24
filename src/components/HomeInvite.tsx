@@ -7,11 +7,12 @@ import { formatLongDate, formatTime } from "../lib/dates";
 import type { InviteFields } from "../types";
 import { InstagramLink } from "./InstagramLink";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./home.css";
 
 export type HomeTheme = "day" | "sunset" | "night";
 
-type Reply = { name: string; note: string; attending: boolean };
 
 const FLAGS = ["#C8553D", "#F2B544", "#4F7A4B", "#8FB7C9", "#F28BA8"];
 const NOTE_COLORS = ["#FFF3A6", "#FDD5C8", "#D4ECD0", "#D6E6F5", "#F9E0F0", "#FFE4B3"];
@@ -201,7 +202,7 @@ export function HomeInvite({
   quiet?: boolean;
   motion?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void;
+  onReply?: OnReply;
   demo?: boolean;
 }) {
   useFonts("Caveat", "Fredoka", "Nunito");
@@ -219,6 +220,7 @@ export function HomeInvite({
   const [wish, setWish] = useState("");
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [added, setAdded] = useState<{ name: string; text: string }[]>([]);
 
   useEffect(() => {
@@ -269,16 +271,14 @@ export function HomeInvite({
     void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
 
-  function submit() {
+  async function submit() {
     if (!name.trim()) {
       setNameError(true);
       return;
     }
-    const attending = attend === "yes";
-    const note = [attending ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "", attending ? picked.join(", ") : "", wish.trim()].filter(Boolean).join(" · ");
-    onReply?.({ name: name.trim(), attending, note });
-    if (wish.trim()) setAdded((currentNotes) => [{ name: name.trim(), text: wish.trim() }, ...currentNotes]);
-    setWish("");
+    const functions = programme.map((item) => item.title).filter((title) => !skipped.includes(title));
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions }))) return;
+    setAdded(wish.trim() ? [{ name: name.trim(), text: wish.trim() }] : []);
     setDone(true);
   }
 
@@ -527,7 +527,7 @@ export function HomeInvite({
                 <button type="button" className="hw-change" onClick={() => setDone(false)}>Change my reply</button>
               </div>
             ) : (
-              <form className="hw-form" onSubmit={(event) => { event.preventDefault(); submit(); }}>
+              <form className="hw-form" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
                 <label htmlFor={nameId}>Your name</label>
                 <input id={nameId} className={nameError ? "bad" : undefined} value={name} placeholder="Guest or family name" onChange={(event) => { setName(event.target.value); setNameError(false); }} />
                 {nameError ? <span className="err">Please enter your name.</span> : null}
@@ -555,7 +555,8 @@ export function HomeInvite({
                 ) : null}
                 <label htmlFor={wishId}>Leave a note for our fridge</label>
                 <input id={wishId} value={wish} placeholder="Optional" onChange={(event) => setWish(event.target.value)} />
-                <button type="submit" className="hw-send">Send RSVP</button>
+                <ReplyError text={failure} />
+                <button disabled={delivering} type="submit" className="hw-send">Send RSVP</button>
               </form>
             )}
           </section>

@@ -7,10 +7,11 @@ import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields, TemplateShot } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./satinbow.css";
 
 type Phase = "closed" | "untie" | "open" | "done" | "page";
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = "/satinbow";
 const SHOTS: TemplateShot[] = [
@@ -272,7 +273,7 @@ export function SatinBowInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Monsieur La Doulaise", "Cormorant Garamond", "Cinzel Decorative", "Jost");
   const pack = packOf("satinbow", fields.lines);
@@ -288,6 +289,7 @@ export function SatinBowInvite({
   const [guests, setGuests] = useState(2);
   const [wish, setWish] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
   const [music, setMusic] = useState(false);
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
@@ -321,12 +323,8 @@ export function SatinBowInvite({
       setNameError(true);
       return;
     }
-    try {
-      await onReply?.({ name: name.trim(), note: wish.trim(), attending: attend === "yes" });
-      setDone(true);
-    } catch (error) {
-      notify(error instanceof Error ? error.message : "Could not send that reply.");
-    }
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions: chips.filter((label) => picked[label] !== false) }))) return;
+    setDone(true);
   }
 
   const events = pack.programme ?? [];
@@ -569,7 +567,8 @@ export function SatinBowInvite({
                   <label htmlFor={wishId}>A wish for us <span>(optional)</span></label>
                   <input id={wishId} value={wish} placeholder="Write a short wish" onChange={(event) => setWish(event.target.value)} />
                 </div>
-                <button type="submit" className="sb-send"><i aria-hidden="true" /><span>Send RSVP</span></button>
+                <ReplyError text={failure} />
+                <button disabled={delivering} type="submit" className="sb-send"><i aria-hidden="true" /><span>Send RSVP</span></button>
               </form>
             )}
           </section>

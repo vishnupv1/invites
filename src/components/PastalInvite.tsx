@@ -6,12 +6,13 @@ import { packOf, type ProgrammeItem } from "../data/custom";
 import { calendarUrl, formatLongDate, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import { CornerMark, LotusBloom, Palace, PaperFilters, PaperScene } from "./pastal-art";
 import "./pastal.css";
 
 export type PastalTheme = "ivory" | "blush" | "sage";
 
-type Reply = { name: string; note: string; attending: boolean };
 
 const ICONS: Record<string, string> = {
   haldi: "M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
@@ -92,7 +93,7 @@ export function PastalInvite({
   fields: InviteFields;
   theme?: PastalTheme;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   useFonts("Pinyon Script", "Cinzel", "Cormorant Garamond", "Jost");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -114,6 +115,7 @@ export function PastalInvite({
   const [picked, setPicked] = useState<Record<number, boolean>>({});
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
 
   const pack = packOf("pastal", fields.lines);
@@ -186,21 +188,9 @@ export function PastalInvite({
       setNameErr(true);
       return;
     }
-    const yes = attend === "yes";
-    const chosen = events.filter((_, index) => picked[index] !== false).map((item) => item.title);
-    const note = [
-      msg.trim(),
-      yes ? `${guests} guest${guests === 1 ? "" : "s"}` : "",
-      yes && chosen.length ? `Joining: ${chosen.join(", ")}.` : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
-    try {
-      await onReply?.({ name: name.trim(), note, attending: yes });
-      setDone(true);
-    } catch (reason) {
-      setToast(reason instanceof Error ? reason.message : "Could not send your reply.");
-    }
+    const functions = events.filter((_, index) => picked[index] !== false).map((item) => item.title);
+    if (!(await deliver({ name, note: msg, attending: attend === "yes", guests, functions }))) return;
+    setDone(true);
   }
 
   const target = new Date(`${fields.date || "2027-01-23"}T${fields.time || "18:00"}:00+05:30`).getTime();
@@ -478,7 +468,8 @@ export function PastalInvite({
                 <span className="pt-lab">A note for the couple</span>
                 <textarea id={noteId} rows={3} value={msg} placeholder="Your wishes (optional)" onChange={(event) => setMsg(event.target.value)} />
               </label>
-              <button type="button" className="pt-btn ink pt-send" onClick={() => void submit()}>
+              <ReplyError text={failure} />
+              <button disabled={delivering} type="button" className="pt-btn ink pt-send" onClick={() => void submit()}>
                 Seal my reply
               </button>
             </>

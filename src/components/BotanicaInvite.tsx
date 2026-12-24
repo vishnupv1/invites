@@ -7,11 +7,12 @@ import type { InviteFields } from "../types";
 import { InstagramLink } from "./InstagramLink";
 import { Spinner } from "./Loader";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./botanica.css";
 
 export type BotanicaTheme = "blush" | "sage" | "midnight";
 
-type Reply = { name: string; note: string; attending: boolean };
 
 const PETAL = ["#EDB8B3", "#F6EEE4", "#E9B892", "#F3D1CB", "#E8C987"];
 const WINGS = [
@@ -179,7 +180,7 @@ export function BotanicaInvite({
   theme?: BotanicaTheme;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Alex Brush", "Cormorant Garamond", "Karla");
   const nameId = useId();
@@ -194,7 +195,7 @@ export function BotanicaInvite({
   const [guests, setGuests] = useState(2);
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
 
   const names = coupleOf(fields.names);
   const pack = packOf("botanica", fields.lines);
@@ -273,17 +274,8 @@ export function BotanicaInvite({
       setNameError(true);
       return;
     }
-    setSending(true);
-    try {
-      await onReply?.({
-        name: name.trim(),
-        note: attend === "yes" ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "",
-        attending: attend === "yes",
-      });
-      setDone(true);
-    } finally {
-      setSending(false);
-    }
+    if (!(await deliver({ name, note: "", attending: attend === "yes", guests }))) return;
+    setDone(true);
   }
 
   const burst = Array.from({ length: 14 }, (_, index) => {
@@ -537,6 +529,7 @@ export function BotanicaInvite({
                         </div>
                       </div>
                     ) : null}
+                    <ReplyError text={failure} />
                     <button type="submit" className="bf-send" disabled={sending} aria-busy={sending || undefined}>
                       <span className="bf-shimmer" aria-hidden="true" />
                       <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>

@@ -10,6 +10,8 @@ import { calendarUrl, formatLongDate } from "../lib/dates";
 import { InstagramLink } from "./InstagramLink";
 import { Spinner } from "./Loader";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./peace.css";
 
 function ScriptFit({ className, children }: { className: string; children: string }) {
@@ -186,7 +188,7 @@ export function PeaceInvite({
   motion?: boolean;
   allowMusic?: boolean;
   wishes?: Wish[];
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void | Promise<void>;
+  onReply?: OnReply;
   demo?: boolean;
 }) {
   useFonts("Bodoni Moda", "Jost", "Monsieur La Doulaise");
@@ -207,7 +209,7 @@ export function PeaceInvite({
   const [wish, setWish] = useState("");
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const { deliver, delivering: busy, failure } = useRsvp(onReply);
 
   const pack = packOf("peace", fields.lines);
   const [first, second] = peopleOf(fields.names);
@@ -246,22 +248,9 @@ export function PeaceInvite({
       setNameError(true);
       return;
     }
-    const chosen = events.filter((item) => picked[item.title] !== false).map((item) => item.title);
-    const extra = [
-      wish.trim(),
-      attend === "yes" && chosen.length ? `I'll be at ${chosen.join(", ")}.` : "",
-      attend === "yes" ? `Dinner: ${meal}.` : "",
-      attend === "yes" ? `${guests} ${guests === 1 ? "guest" : "guests"}.` : "",
-    ].filter(Boolean).join(" ");
-    setBusy(true);
-    try {
-      await onReply?.({ name: name.trim(), note: extra, attending: attend === "yes" });
-      setDone(true);
-    } catch (reason) {
-      setToast(reason instanceof Error ? reason.message : "Could not send that reply.");
-    } finally {
-      setBusy(false);
-    }
+    const functions = events.filter((item) => picked[item.title] !== false).map((item) => item.title);
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions, details: `Dinner: ${meal}` }))) return;
+    setDone(true);
   }
 
   function addToCalendar(item: ProgrammeItem) {
@@ -604,6 +593,7 @@ export function PeaceInvite({
                     <label htmlFor="pc-wish">A note for the couple</label>
                     <input id="pc-wish" value={wish} placeholder="Optional" onChange={(event) => setWish(event.target.value)} />
                   </div>
+                  <ReplyError text={failure} />
                   <button type="submit" className="pc-send" disabled={busy}>
                     <span className="pc-shimmer" aria-hidden="true" />
                     <span style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8 }}>{busy ? <Spinner tone="paper" /> : null}{busy ? "Sending…" : "Send RSVP"}</span>

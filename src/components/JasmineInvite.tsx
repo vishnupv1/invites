@@ -5,9 +5,10 @@ import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./jasmine.css";
 
-type Reply = { name: string; note: string; attending: boolean };
 type Screen = "opening" | "invite" | "events" | "rsvp";
 
 const ART = "/jasmine";
@@ -34,7 +35,7 @@ function mapsQuery(venue: string, address: string) {
 export function JasmineInvite({ fields, quiet = false, onReply }: {
   fields: InviteFields;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   useFonts("Cormorant Garamond", "DM Sans");
   const pack = packOf("jasmine", fields.lines);
@@ -47,6 +48,7 @@ export function JasmineInvite({ fields, quiet = false, onReply }: {
   const [guests, setGuests] = useState(1);
   const [attend, setAttend] = useState<"yes" | "no">("yes");
   const [sent, setSent] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [error, setError] = useState("");
   const [now, setNow] = useState(() => Date.now());
 
@@ -79,15 +81,8 @@ export function JasmineInvite({ fields, quiet = false, onReply }: {
       setError("Add your name.");
       return;
     }
-    const yes = attend === "yes";
-    const message = [note.trim(), yes ? `${guests} guest${guests === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ");
-    try {
-      await onReply?.({ name: name.trim(), note: message, attending: yes });
-    } catch {
-      setError("Could not send that reply. Try again.");
-      return;
-    }
     setError("");
+    if (!(await deliver({ name, note, attending: attend === "yes", guests }))) return;
     setSent(true);
   }
 
@@ -206,7 +201,8 @@ export function JasmineInvite({ fields, quiet = false, onReply }: {
                 ) : null}
                 <label>A note for the couple<textarea rows={3} maxLength={500} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Your wishes" /></label>
                 {error ? <p className="jm-error">{error}</p> : null}
-                <button className="jm-next" type="submit">Send RSVP <span>→</span></button>
+                <ReplyError text={failure} />
+                <button disabled={delivering} className="jm-next" type="submit">Send RSVP <span>→</span></button>
               </form>
             )}
             <p className="jm-love">With love, {couple.first} & {couple.second}</p>

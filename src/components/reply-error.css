@@ -1,0 +1,15 @@
+/* Sits inside every design, light or dark, so it carries its own ground. */
+p.reply-error {
+  flex-basis: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 4px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff4f2;
+  color: #8f1d1d;
+  font: 600 14px/1.45 Inter, system-ui, sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}

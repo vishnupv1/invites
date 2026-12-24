@@ -8,11 +8,12 @@ import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
 import { InstagramLink } from "./InstagramLink";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./beach2.css";
 
 export type BeachTheme = "sunset" | "tropical" | "dusk";
 
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = {
   cloudA: "/beach2/cloud-a.webp",
@@ -191,7 +192,7 @@ export function BeachInvite({
   quiet?: boolean;
   motion?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void;
+  onReply?: OnReply;
 }) {
   useFonts("Allura", "DM Sans", "Playfair Display");
   const nameId = useId();
@@ -208,6 +209,7 @@ export function BeachInvite({
   const [wish, setWish] = useState("");
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [added, setAdded] = useState<{ name: string; text: string }[]>([]);
 
   useEffect(() => {
@@ -286,16 +288,13 @@ export function BeachInvite({
     void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
 
-  function submit() {
+  async function submit() {
     if (!name.trim()) {
       setNameError(true);
       return;
     }
-    const attending = attend === "yes";
-    const note = [attending ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "", attending ? picked.join(", ") : "", wish.trim()].filter(Boolean).join(" · ");
-    onReply?.({ name: name.trim(), attending, note });
-    if (wish.trim()) setAdded((current) => [{ name: name.trim(), text: wish.trim() }, ...current]);
-    setWish("");
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions: picked }))) return;
+    setAdded(wish.trim() ? [{ name: name.trim(), text: wish.trim() }] : []);
     setDone(true);
   }
 
@@ -534,7 +533,7 @@ export function BeachInvite({
                   <button type="button" className="b2-change" onClick={() => setDone(false)}>Change my reply</button>
                 </div>
               ) : (
-                <form className="b2-form" onSubmit={(event) => { event.preventDefault(); submit(); }}>
+                <form className="b2-form" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
                   <label htmlFor={nameId}>Your name</label>
                   <input id={nameId} className={nameError ? "bad" : undefined} value={name} placeholder="Guest or family name" onChange={(event) => { setName(event.target.value); setNameError(false); }} />
                   {nameError ? <span className="b2-err">Please enter your name.</span> : null}
@@ -562,7 +561,8 @@ export function BeachInvite({
                   ) : null}
                   <label htmlFor={wishId}>A wish for the couple</label>
                   <input id={wishId} value={wish} placeholder="Optional" onChange={(event) => setWish(event.target.value)} />
-                  <button type="submit" className="b2-send">Send my RSVP</button>
+                  <ReplyError text={failure} />
+                  <button disabled={delivering} type="submit" className="b2-send">Send my RSVP</button>
                 </form>
               )}
             </div>

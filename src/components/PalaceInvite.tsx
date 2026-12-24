@@ -6,11 +6,12 @@ import { packOf, type ProgrammeItem } from "../data/custom";
 import { calendarUrl, formatLongDate } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./palace.css";
 
 export type PalaceTheme = "blush";
 
-type Reply = { name: string; note: string; attending: boolean };
 
 const ICONS = {
   rings: "/palace/icon-rings.webp",
@@ -89,7 +90,7 @@ export function PalaceInvite({
   fields: InviteFields;
   theme?: PalaceTheme;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   useFonts("Pinyon Script", "Cinzel", "Cormorant Garamond", "Jost");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -107,8 +108,11 @@ export function PalaceInvite({
   const [picked, setPicked] = useState<Record<number, boolean>>({});
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
   const [wish, setWish] = useState("");
+  const [wishName, setWishName] = useState("");
+  const wishPost = useRsvp(onReply);
   const [extraWishes, setExtraWishes] = useState<{ text: string; by: string }[]>([]);
 
   const pack = packOf("palace", fields.lines);
@@ -191,30 +195,21 @@ export function PalaceInvite({
       setNameErr(true);
       return;
     }
-    const yes = attend === "yes";
-    const chosen = events.filter((_, index) => picked[index] !== false).map((item) => item.title);
-    const note = [
-      msg.trim(),
-      yes ? `${guests} guest${guests === 1 ? "" : "s"}` : "",
-      yes && chosen.length ? `Joining: ${chosen.join(", ")}.` : "",
-    ].filter(Boolean).join(" · ");
-    try {
-      await onReply?.({ name: name.trim(), note, attending: yes });
-      setDone(true);
-    } catch (reason) {
-      setToast(reason instanceof Error ? reason.message : "Could not send your reply.");
-    }
+    const functions = events.filter((_, index) => picked[index] !== false).map((item) => item.title);
+    if (!(await deliver({ name, note: msg, attending: attend === "yes", guests, functions }))) return;
+    setDone(true);
   }
 
-  function sendWish() {
+  async function sendWish() {
     const text = wish.trim();
-    if (!text) {
-      setToast("Write a few words first.");
+    if (!text || !wishName.trim()) {
+      setToast(text ? "Add your name so they know who wrote it." : "Write a few words first.");
       return;
     }
-    setExtraWishes((current) => [{ text, by: "You" }, ...current]);
+    if (!(await wishPost.deliver({ name: wishName, note: text, attending: false, kind: "wish" }))) return;
+    if (!onReply) setExtraWishes((current) => [{ text, by: wishName.trim() }, ...current]);
     setWish("");
-    setToast("Your wish has been added. Thank you!");
+    setToast("Your wish has been sent. Thank you!");
   }
 
   const target = new Date(`${fields.date || "2027-01-23"}T${fields.time || "18:00"}:00+05:30`).getTime();
@@ -423,9 +418,12 @@ export function PalaceInvite({
             </div>
           ))}
         </div>
-        <form className="pq-wish-form" onSubmit={(event) => { event.preventDefault(); sendWish(); }}>
-          <input aria-label="Your wish for the couple" value={wish} onChange={(event) => setWish(event.target.value)} placeholder={`Leave a wish for ${fields.names || "the couple"}…`} />
-          <button type="submit" className="pq-btn ink">Send</button>
+        <form className="pq-wish-form" onSubmit={(event) => { event.preventDefault(); void sendWish(); }} style={{ flexWrap: "wrap" }}>
+          <input style={{ flex: "1 1 100%" }} aria-label="Your name" autoComplete="name" value={wishName} maxLength={120} placeholder="Your name" onChange={(event) => setWishName(event.target.value)} />
+          <input style={{ flex: "1 1 180px", width: "auto", minWidth: 0 }} aria-label="Your wish for the couple" value={wish} onChange={(event) => setWish(event.target.value)} placeholder={`Leave a wish for ${fields.names || "the couple"}…`} />
+          <button disabled={wishPost.delivering} type="submit" className="pq-btn ink">Send</button>
+          <ReplyError text={wishPost.failure} />
+          <small style={{ flex: "1 1 100%", opacity: 0.8 }}>The couple will read this, and may show it here.</small>
         </form>
       </section>
 
@@ -498,7 +496,8 @@ export function PalaceInvite({
                 <span className="pq-lab">A note for the couple</span>
                 <textarea id={noteId} rows={3} value={msg} placeholder="Your wishes (optional)" onChange={(event) => setMsg(event.target.value)} />
               </label>
-              <button type="button" className="pq-btn ink pq-send" onClick={submit}>Seal my reply</button>
+              <ReplyError text={failure} />
+              <button disabled={delivering} type="button" className="pq-btn ink pq-send" onClick={submit}>Seal my reply</button>
             </>
           )}
         </div>

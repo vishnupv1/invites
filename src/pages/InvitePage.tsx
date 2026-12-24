@@ -17,7 +17,7 @@ import "./legal.css";
 export function InvitePage() {
   const { code = "" } = useParams();
   const legacy = useMemo(() => decodeInvite(code), [code]);
-  const [loaded, setLoaded] = useState<{ template: Template; fields: InviteFields; swatch: string; greetings: { name: string; note: string; attending?: boolean }[] } | null>(
+  const [loaded, setLoaded] = useState<{ template: Template; fields: InviteFields; swatch: string; greetings: { name: string; note: string }[] } | null>(
     legacy && getTemplate(legacy.t) ? { template: getTemplate(legacy.t)!, fields: legacy.f, swatch: "", greetings: [] } : null,
   );
   const [missing, setMissing] = useState<"incomplete" | "missing" | "failed" | null>(code.length < 4 ? "incomplete" : null);
@@ -93,9 +93,10 @@ export function InvitePage() {
         fields={loaded.fields}
         swatch={loaded.swatch}
         wishes={loaded.greetings}
-        onReply={legacy ? undefined : async (reply) => {
+        onReply={async (reply) => {
+          if (legacy) throw new Error("This older link cannot take replies. Please reply to the host directly.");
           await sendGreeting(code, reply);
-          trackRsvpSubmit(reply.attending ? "yes" : "no", loaded.template);
+          if (reply.kind !== "wish") trackRsvpSubmit(reply.attending ? "yes" : "no", loaded.template);
         }}
       />
       <GuestCta templateName={loaded.template.name} templateId={loaded.template.id} />

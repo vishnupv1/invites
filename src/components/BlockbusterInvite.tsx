@@ -6,6 +6,8 @@ import { calendarUrl, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./blockbuster.css";
 
 const ART = "/blockbuster";
@@ -43,7 +45,6 @@ const STARS: [number, number, number, number, number][] = [
   [44, 60.2, 2, 2.5, 0.6], [97, 63.4, 3, 3.3, 1.3],
 ];
 
-type Reply = { name: string; note: string; attending: boolean };
 
 function pairOf(names: string) {
   const parts = names.split("&").map((part) => part.trim()).filter(Boolean);
@@ -124,7 +125,7 @@ export function BlockbusterInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Rozha One", "Yesteryear", "Jost", "EB Garamond");
   const pack = packOf("blockbuster", fields.lines);
@@ -163,6 +164,7 @@ export function BlockbusterInvite({
   const [guests, setGuests] = useState(1);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -263,11 +265,7 @@ export function BlockbusterInvite({
       return;
     }
     setError("");
-    await onReply?.({
-      name: name.trim(),
-      attending,
-      note: attending ? `${guests} guest${guests === 1 ? "" : "s"}` : "",
-    });
+    if (!(await deliver({ name, note: "", attending, guests }))) return;
     setDone(true);
   }
 
@@ -579,7 +577,8 @@ export function BlockbusterInvite({
                             </div>
                           </div>
                         ) : null}
-                        <button type="submit" className="bb-send">
+                        <ReplyError text={failure} />
+                        <button disabled={delivering} type="submit" className="bb-send">
                           <i />
                           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10zm0-1.5 1.2-4.3a1 1 0 0 1 1.2-.7L20 7.3 19.5 9H3z" fill="#F6D27E" /></svg>
                           <span>Confirm RSVP</span>

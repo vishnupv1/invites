@@ -70,7 +70,7 @@ import { isMultiFunction } from "../lib/multi-function";
 import { missingChecks, publishChecks } from "../lib/publish-check";
 import { readCoupleNames } from "../lib/couple-names";
 import { defaultsForWishLang, wishLangOf, type WishLang } from "../lib/wish-copy";
-import { assetUrl, ensureSession, getInviteRecord, getToken, listPurchases, publishSaved, saveDraft, updateInvite, uploadMedia, type EditorState } from "../api";
+import { assetUrl, getInviteRecord, getToken, listPurchases, publishSaved, saveDraft, updateInvite, uploadMedia, type EditorState } from "../api";
 import { searchPlaces, type PlaceHit } from "../lib/media";
 import { annaThemeOf, baptism2ThemeOf, beachThemeOf, botanicaThemeOf, homeThemeOf, moonlitThemeOf, palaceThemeOf, pastalThemeOf, peaceThemeOf, pullThemeOf, shaadiThemeOf, thiruThemeOf, villaThemeOf, vivahThemeOf, weddingRideThemeOf } from "../lib/themes";
 import { useLibrary } from "../state";
@@ -332,7 +332,7 @@ export function Editor({
   const [toastTone, setToastTone] = useState<NoticeTone>("ok");
   const [showQr, setShowQr] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const [authIntent, setAuthIntent] = useState<"save" | "publish">("publish");
+  const [authIntent, setAuthIntent] = useState<"save" | "publish" | "upload">("publish");
   const [playing, setPlaying] = useState(false);
   const [preview, setPreview] = useState("");
   const [songLength, setSongLength] = useState(0);
@@ -355,6 +355,7 @@ export function Editor({
   const persistRef = useRef<() => Promise<void>>(async () => undefined);
   const beginPublishRef = useRef<() => void>(() => undefined);
   const resumePublish = useRef(false);
+  const resumeUpload = useRef<(() => Promise<void>) | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -799,18 +800,19 @@ export function Editor({
     });
   }
 
-  async function ensureHost() {
-    const current = modelRef.current?.draft;
-    if (!current || getToken()) return;
-    const email = current.hostEmail.includes("@") ? current.hostEmail : `host-${crypto.randomUUID()}@invitesready.local`;
-    await ensureSession(email, current.hosts || current.names || "Host");
+  /** Files belong to an account. A signed-out host signs in first, then the same file carries on. */
+  function signInToUpload(upload: () => Promise<void>) {
+    if (getToken()) return false;
+    resumeUpload.current = upload;
+    askToSignIn("upload");
+    return true;
   }
 
   async function setPhoto(index: number, file: File) {
     if (!modelRef.current || !template || uploading != null) return;
+    if (signInToUpload(() => setPhoto(index, file))) return;
     setUploading(index);
     try {
-      await ensureHost();
       const url = await uploadMedia(file);
       const current = modelRef.current;
       if (!current) return;
@@ -856,9 +858,9 @@ export function Editor({
 
   async function addAudio(file: File) {
     if (audioBusy) return;
+    if (signInToUpload(() => addAudio(file))) return;
     setAudioBusy(true);
     try {
-      await ensureHost();
       const audio = await uploadMedia(file);
       patchDraft({ audio });
       setPreview("");
@@ -1006,7 +1008,7 @@ export function Editor({
     return false;
   }
 
-  function askToSignIn(intent: "save" | "publish") {
+  function askToSignIn(intent: "save" | "publish" | "upload") {
     setAuthIntent(intent);
     setAuthOpen(true);
   }
@@ -1014,7 +1016,14 @@ export function Editor({
   async function onSignedIn() {
     setAuthOpen(false);
     dirtyRef.current = true;
-    void persistRef.current();
+    const saving = persistRef.current();
+    const upload = resumeUpload.current;
+    resumeUpload.current = null;
+    if (upload) {
+      await saving;
+      await upload();
+      return;
+    }
     if (authIntent === "publish") {
       if (await ownsNow(true)) void showLive();
       else setPayOpen(true);
@@ -2042,11 +2051,12 @@ export function Editor({
       {toast ? <Notice message={toast} tone={toastTone} onClose={() => setToast("")} /> : null}
       {authOpen ? (
         <GuestAuthDialog
-          heading="Sign in to save your invitation"
+          heading={authIntent === "upload" ? "Sign in to add your file" : "Sign in to save your invitation"}
+          goal={authIntent === "publish" ? "publish" : authIntent === "save" ? "save" : "add your file"}
           names={draft.names.trim() || template.name}
           templateName={template.name}
           cover={`/covers/${template.id}.webp`}
-          onClose={() => setAuthOpen(false)}
+          onClose={() => { resumeUpload.current = null; setAuthOpen(false); }}
           onDone={onSignedIn}
         />
       ) : null}

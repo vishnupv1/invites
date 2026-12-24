@@ -6,11 +6,12 @@ import { calendarUrl, formatLongDate, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./raas.css";
 
 const ART = "/raas";
 
-type Reply = { name: string; note: string; attending: boolean };
 type Phase = "closed" | "painting" | "open";
 
 function coupleOf(names: string) {
@@ -35,7 +36,7 @@ function prefersReducedMotion() {
 export function RaasInvite({ fields, quiet = false, onReply }: {
   fields: InviteFields;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   useFonts("Cormorant Garamond", "DM Sans");
   const pack = packOf("raas", fields.lines);
@@ -54,6 +55,7 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
   const [guests, setGuests] = useState(1);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [photo, setPhoto] = useState<number | null>(null);
   const [status, setStatus] = useState("A divine love story awaits");
 
@@ -161,18 +163,8 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
       setError("Please select at least one celebration.");
       return;
     }
-    const message = [
-      note.trim(),
-      yes ? `${guests} guest${guests === 1 ? "" : "s"}` : "",
-      yes ? picked.join(", ") : "",
-    ].filter(Boolean).join(" · ");
-    try {
-      await onReply?.({ name: name.trim(), note: message, attending: yes });
-    } catch {
-      setError("Could not send that reply. Try again.");
-      return;
-    }
     setError("");
+    if (!(await deliver({ name, note, attending: yes, guests, functions: picked }))) return;
     setSent(true);
   }
 
@@ -366,7 +358,8 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
                     <textarea id="er-note" rows={3} maxLength={1000} placeholder="Share a wish..." value={note} onChange={(event) => setNote(event.target.value)} />
                   </label>
                   <p className="er-error" role="alert">{error}</p>
-                  <button className="er-send" type="submit">Confirm response</button>
+                  <ReplyError text={failure} />
+                  <button disabled={delivering} className="er-send" type="submit">Confirm response</button>
                 </form>
               )}
             </div>

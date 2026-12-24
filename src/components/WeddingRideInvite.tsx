@@ -6,12 +6,13 @@ import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./weddingride.css";
 
 export type WeddingRideTheme = "sunlit" | "rose" | "dusk";
 
 type Phase = "play" | "snip" | "cut" | "open";
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = "/weddingride";
 const MOMENTS = [
@@ -151,7 +152,7 @@ export function WeddingRideInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
   theme?: WeddingRideTheme;
 }) {
   useFonts("Great Vibes", "Cormorant Garamond", "Cinzel", "Jost");
@@ -169,6 +170,7 @@ export function WeddingRideInvite({
   const [guests, setGuests] = useState(2);
   const [wish, setWish] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [music, setMusic] = useState(false);
   const [toast, setToast] = useState("");
 
@@ -205,13 +207,8 @@ export function WeddingRideInvite({
       setNameError(true);
       return;
     }
-    const picked = events.filter((_, index) => going[index]).map((item) => item.title);
-    const note = [
-      wish.trim(),
-      attend === "yes" && picked.length ? `I'll be at ${picked.join(", ")}` : "",
-      attend === "yes" ? `${guests} guest${guests === 1 ? "" : "s"}` : "",
-    ].filter(Boolean).join(". ");
-    await onReply?.({ name: name.trim(), note, attending: attend === "yes" });
+    const functions = events.filter((_, index) => going[index]).map((item) => item.title);
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions }))) return;
     setDone(true);
   }
 
@@ -377,7 +374,8 @@ export function WeddingRideInvite({
               <label htmlFor={wishId}>A wish for the couple
                 <textarea id={wishId} value={wish} onChange={(event) => setWish(event.target.value)} placeholder="(optional)" />
               </label>
-              <button className="wr-send" type="submit">Send RSVP</button>
+              <ReplyError text={failure} />
+              <button disabled={delivering} className="wr-send" type="submit">Send RSVP</button>
             </form>
           )}
         </section>

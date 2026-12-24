@@ -5,9 +5,10 @@ import { calendarUrl } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./goa.css";
 
-type Reply = { name: string; note: string; attending: boolean };
 
 const SCENES = ["/goa/mehendi.webp", "/goa/sangeet.webp", "/goa/after.webp", "/goa/wedding.webp"];
 const BACKGROUNDS = ["#FBE7DC", "#1E2A47", "#2A1D45", "#F8DCCF"];
@@ -151,7 +152,7 @@ export function GoaInvite({
 }: {
   fields: InviteFields;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   useFonts("Pinyon Script", "Cinzel", "Cormorant Garamond");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -173,6 +174,7 @@ export function GoaInvite({
   const [picked, setPicked] = useState<Record<number, boolean>>({});
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
 
   const pack = packOf("goa", fields.lines);
@@ -297,19 +299,8 @@ export function GoaInvite({
       setNameErr(true);
       return;
     }
-    const yes = attend === "yes";
-    const chosen = events.filter((_, index) => picked[index] !== false).map((item) => item.title);
-    const note = [
-      msg.trim(),
-      yes ? `${guests} guest${guests === 1 ? "" : "s"}` : "",
-      yes && chosen.length ? `Joining: ${chosen.join(", ")}.` : "",
-    ].filter(Boolean).join(" · ");
-    try {
-      await onReply?.({ name: name.trim(), note, attending: yes });
-    } catch {
-      setToast("Could not send that reply. Try again.");
-      return;
-    }
+    const functions = events.filter((_, index) => picked[index] !== false).map((item) => item.title);
+    if (!(await deliver({ name, note: msg, attending: attend === "yes", guests, functions }))) return;
     setDone(true);
   }
 
@@ -529,7 +520,8 @@ export function GoaInvite({
                 <label className="lab" htmlFor={noteId}>A NOTE FOR THE COUPLE</label>
                 <textarea id={noteId} className="fld" value={msg} onChange={(event) => setMsg(event.target.value)} />
               </div>
-              <button type="button" className="btn" style={{ minHeight: 52 }} onClick={() => { void submit(); }}>SEND MY REPLY</button>
+              <ReplyError text={failure} />
+              <button disabled={delivering} type="button" className="btn" style={{ minHeight: 52 }} onClick={() => { void submit(); }}>SEND MY REPLY</button>
             </>
           )}
         </div>

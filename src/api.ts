@@ -1,4 +1,5 @@
 import { TEMPLATES, compareTemplatesNewestFirst } from "./data/templates";
+import type { Reply } from "./lib/rsvp";
 import type { EventId, InviteFields, SavedInvite, Template } from "./types";
 
 const TOKEN = "invitesready.token.v1";
@@ -247,10 +248,28 @@ export function listInvites() {
   return request<SavedInvite[]>("/api/invites");
 }
 
+export type Greeting = {
+  id: string;
+  name: string;
+  note: string;
+  attending: boolean;
+  guests: number | null;
+  functions: string[];
+  details: string;
+  kind: "reply" | "wish";
+  approved: boolean;
+  at: string;
+};
+
 export function listGreetings(slug: string) {
-  return request<{ id: string; name: string; note: string; attending: boolean; at: string }[]>(
-    `/api/invites/${slug}/greetings`,
-  );
+  return request<Greeting[]>(`/api/invites/${slug}/greetings`);
+}
+
+export function approveGreeting(slug: string, id: string, approved: boolean) {
+  return request<{ id: string; approved: boolean }>(`/api/invites/${slug}/greetings/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify({ approved }),
+  });
 }
 
 export function createInvite(templateId: string, fields: InviteFields) {
@@ -295,7 +314,7 @@ export function deleteInvite(id: string) {
 }
 
 export function getPublicInvite(slug: string) {
-  return request<{ slug: string; templateId: string; fields: InviteFields; swatch?: string; greetings?: { name: string; note: string; attending?: boolean }[] }>(`/api/invites/${slug}`);
+  return request<{ slug: string; templateId: string; fields: InviteFields; swatch?: string; greetings?: { name: string; note: string }[] }>(`/api/invites/${slug}`);
 }
 
 const REPLIES = "invitesready.replies.v1";
@@ -309,15 +328,20 @@ function readReplies() {
   }
 }
 
-export async function sendGreeting(slug: string, body: { name: string; note: string; attending: boolean }) {
+export async function sendGreeting(slug: string, body: Reply) {
+  const wish = body.kind === "wish";
   const replies = readReplies();
   const saved = await request<{ replyToken?: string }>(`/api/invites/${slug}/greetings`, {
     method: "POST",
-    body: JSON.stringify({ ...body, replyToken: replies[slug] }),
+    body: JSON.stringify({ ...body, replyToken: wish ? undefined : replies[slug] }),
   });
-  if (saved.replyToken) {
+  if (saved.replyToken && !wish) {
     replies[slug] = saved.replyToken;
-    localStorage.setItem(REPLIES, JSON.stringify(replies));
+    try {
+      localStorage.setItem(REPLIES, JSON.stringify(replies));
+    } catch {
+      /* The reply is saved. This device just cannot change it later. */
+    }
   }
   return saved;
 }

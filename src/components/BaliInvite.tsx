@@ -4,11 +4,12 @@ import { assetUrl } from "../api";
 import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./bali.css";
 
 const ART = "/bali";
 
-type Reply = { name: string; note: string; attending: boolean };
 type Phase = "closed" | "go" | "open";
 
 function coupleOf(names: string) {
@@ -65,7 +66,7 @@ function downloadCalendar(when: Date, names: string, place: string) {
 export function BaliInvite({ fields, quiet = false, onReply }: {
   fields: InviteFields;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   useFonts("Allura");
   const couple = coupleOf(fields.names || "Kelly & Daniel");
@@ -98,7 +99,7 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
   const [guests, setGuests] = useState(1);
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { deliver, delivering: busy, failure } = useRsvp(onReply);
   const [sent, setSent] = useState(false);
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -253,8 +254,7 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const guest = name.trim();
-    if (guest.length < 2) {
+    if (name.trim().length < 2) {
       setError("Please enter your name.");
       return;
     }
@@ -262,18 +262,8 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
       setError("Please choose whether you will join us.");
       return;
     }
-    const count = attend === "yes" ? Math.min(10, Math.max(1, guests)) : 0;
-    const message = [count ? `Guests: ${count}` : "", note.trim()].filter(Boolean).join("\n");
-    setBusy(true);
     setError("");
-    try {
-      await onReply?.({ name: guest, note: message, attending: attend === "yes" });
-    } catch {
-      setError("Unable to send. Please try again.");
-      setBusy(false);
-      return;
-    }
-    setBusy(false);
+    if (!(await deliver({ name, note, attending: attend === "yes", guests: Math.min(10, Math.max(1, guests)) }))) return;
     setMenu(false);
     setSent(true);
   }
@@ -428,6 +418,7 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
                     <textarea name="message" value={note} onChange={(event) => setNote(event.target.value)} />
                   </label>
                   {error ? <p className="br-status" role="status">{error}</p> : null}
+                  <ReplyError text={failure} />
                   <button className="br-tool" type="submit" disabled={busy}>{busy ? "Sending…" : "Send RSVP"}</button>
                 </form>
               )}

@@ -5,13 +5,14 @@ import { packOf, type ProgrammeItem } from "../data/custom";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import { InstagramLink } from "./InstagramLink";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./red-thread.css";
 
 const ART = "/red-thread";
 const SAMPLES = [`${ART}/photo-1.webp`, `${ART}/photo-2.webp`, `${ART}/photo-3.webp`];
 
 type DayEvent = { title: string; time: string; detail: string; place: string };
-type Reply = { name: string; note: string; attending: boolean };
 
 function coupleOf(names: string) {
   const [left, right] = names.split(/\s*&\s*/);
@@ -201,7 +202,7 @@ export function RedThreadInvite({
   quiet = false,
 }: {
   fields: InviteFields;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
   quiet?: boolean;
 }) {
   useFonts("Cormorant Garamond", "Qwigley", "Babylonica", "Comforter Brush", "Devonshire", "Gwendolyn");
@@ -246,7 +247,7 @@ export function RedThreadInvite({
   );
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { deliver, delivering: busy, failure } = useRsvp(onReply);
   const [sent, setSent] = useState(false);
   const [opened, setOpened] = useState(quiet);
 
@@ -329,12 +330,11 @@ export function RedThreadInvite({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const guest = name.trim();
     if (!answer) {
       setError("Please choose whether you will attend.");
       return;
     }
-    if (!guest) {
+    if (!name.trim()) {
       setError("Please enter your name.");
       return;
     }
@@ -343,20 +343,10 @@ export function RedThreadInvite({
       setError("Please choose at least one event.");
       return;
     }
-    setBusy(true);
     setError("");
-    const extra = answer === "accept"
-      ? coming.map((item) => `${item.title}: ${menu[item.title] ?? guests}`).join(", ")
-      : "";
-    const noteText = [message.trim(), extra].filter(Boolean).join("\n");
-    try {
-      await onReply?.({ name: guest, note: noteText, attending: answer === "accept" });
-    } catch {
-      setError("Could not send your reply. Please try again.");
-      setBusy(false);
-      return;
-    }
-    setBusy(false);
+    const counts = coming.map((item) => menu[item.title] ?? guests);
+    const details = coming.map((item, index) => `${item.title}: ${counts[index]}`).join(", ");
+    if (!(await deliver({ name, note: message, attending: answer === "accept", guests: counts.length ? Math.max(...counts) : guests, functions: coming.map((item) => item.title), details }))) return;
     setSent(true);
   }
 
@@ -588,6 +578,7 @@ export function RedThreadInvite({
                         <textarea id="rt-note" rows={3} maxLength={1000} value={message} onChange={(event) => setMessage(event.target.value)} />
                       </div>
                       <p className="rt-error" role="alert">{error}</p>
+                      <ReplyError text={failure} />
                       <button className="rt-button is-primary" type="submit" disabled={busy}>{busy ? "Sending…" : "Send"}</button>
                       <p className="rt-hint">Your reply goes straight to {names}.</p>
                     </form>

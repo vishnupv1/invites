@@ -4,10 +4,11 @@ import { assetUrl } from "../api";
 import { packOf } from "../data/custom";
 import { useFonts } from "../lib/fonts";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./bloom.css";
 
 type Phase = "closed" | "opening" | "open";
-type Reply = { name: string; note: string; attending: boolean };
 
 const FLOWER = Array.from({ length: 18 }, (_, index) => `/bloom/f${index}.webp`);
 const PETAL = Array.from({ length: 6 }, (_, index) => `/bloom/p${index}.webp`);
@@ -71,7 +72,7 @@ export function BloomInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Great Vibes", "Cormorant Garamond", "Jost");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -86,9 +87,11 @@ export function BloomInvite({
   const [note, setNote] = useState("");
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
   const [wish, setWish] = useState("");
+  const [wishName, setWishName] = useState("");
+  const wishPost = useRsvp(onReply);
   const [extraWishes, setExtraWishes] = useState<{ text: string; by: string }[]>([]);
   const [picked, setPicked] = useState<Record<number, boolean>>({});
 
@@ -158,22 +161,26 @@ export function BloomInvite({
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
+  async function sendWish() {
+    const text = wish.trim();
+    if (!text || !wishName.trim()) {
+      setToast(text ? "Add your name so they know who wrote it." : "Write a few words first.");
+      return;
+    }
+    if (!(await wishPost.deliver({ name: wishName, note: text, attending: false, kind: "wish" }))) return;
+    if (!onReply) setExtraWishes((current) => [{ text, by: wishName.trim() }, ...current]);
+    setWish("");
+    setToast("Your wish has been sent. Thank you!");
+  }
+
   async function submit() {
     if (!name.trim()) {
       setNameError(true);
       return;
     }
-    setSending(true);
-    try {
-      await onReply?.({
-        name: name.trim(),
-        note: attend === "yes" ? `${guests} ${guests === 1 ? "guest" : "guests"}${note.trim() ? ` · ${note.trim()}` : ""}` : note.trim(),
-        attending: attend === "yes",
-      });
-      setDone(true);
-    } finally {
-      setSending(false);
-    }
+    const joining = programme.filter((_, index) => picked[index] !== false).map((item) => item.title);
+    if (!(await deliver({ name, note, attending: attend === "yes", guests, functions: joining }))) return;
+    setDone(true);
   }
 
   return (
@@ -364,18 +371,12 @@ export function BloomInvite({
             </article>
           ))}
         </div>
-        <form className="bl-wish-form" onSubmit={(event) => {
-          event.preventDefault();
-          if (!wish.trim()) {
-            setToast("Write a few words first.");
-            return;
-          }
-          setExtraWishes((current) => [{ text: wish.trim(), by: "You" }, ...current]);
-          setWish("");
-          setToast("Your wish has been added. Thank you!");
-        }}>
-          <input className="bl-field" aria-label="Your wish for the couple" value={wish} onChange={(event) => setWish(event.target.value)} placeholder={`Leave a wish for ${couple.first} & ${couple.second}…`} />
-          <button type="submit" className="bl-btn solid">Send</button>
+        <form className="bl-wish-form" onSubmit={(event) => { event.preventDefault(); void sendWish(); }} style={{ flexWrap: "wrap" }}>
+          <input className="bl-field" style={{ flex: "1 1 100%" }} aria-label="Your name" autoComplete="name" value={wishName} maxLength={120} placeholder="Your name" onChange={(event) => setWishName(event.target.value)} />
+          <input style={{ flex: "1 1 180px", width: "auto", minWidth: 0 }} className="bl-field" aria-label="Your wish for the couple" value={wish} onChange={(event) => setWish(event.target.value)} placeholder={`Leave a wish for ${couple.first} & ${couple.second}…`} />
+          <button disabled={wishPost.delivering} type="submit" className="bl-btn solid">Send</button>
+          <ReplyError text={wishPost.failure} />
+          <small style={{ flex: "1 1 100%", opacity: 0.8 }}>The couple will read this, and may show it here.</small>
         </form>
       </section>
 
@@ -448,6 +449,7 @@ export function BloomInvite({
                 <label htmlFor={noteId}>Message for the couple (optional)</label>
                 <textarea id={noteId} className="bl-area" rows={3} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Write us a few words…" />
               </div>
+              <ReplyError text={failure} />
               <button type="button" className="bl-btn solid bl-wide" onClick={submit} disabled={sending}>{sending ? "Sending…" : "Send my reply"}</button>
             </>
           )}

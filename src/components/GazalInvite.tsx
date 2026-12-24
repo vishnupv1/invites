@@ -9,6 +9,8 @@ import catalogMeta from "../data/template-meta.json";
 import { formatLongDate, formatTime } from "../lib/dates";
 import { InstagramLink } from "./InstagramLink";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./gazal.css";
 
 export type GazalWish = { name: string; note: string };
@@ -75,7 +77,7 @@ export function GazalInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: GazalWish[];
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Amiri", "Cormorant Garamond");
   const { first, second } = coupleOf(fields.names);
@@ -89,6 +91,7 @@ export function GazalInvite({
   const [note, setNote] = useState("");
   const [error, setError] = useState(false);
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [localWishes, setLocalWishes] = useState<GazalWish[]>([]);
   const photos = (fields.photos ?? []).map(assetUrl);
   const captions = photoNotes(fields.notes, catalogMeta.gazal.shots);
@@ -159,8 +162,8 @@ export function GazalInvite({
       setError(true);
       return;
     }
-    await onReply?.({ name: name.trim(), note: note.trim(), attending });
-    if (note.trim()) setLocalWishes((current) => [{ name: name.trim(), note: note.trim() }, ...current]);
+    if (!(await deliver({ name, note, attending }))) return;
+    setLocalWishes(note.trim() ? [{ name: name.trim(), note: note.trim() }] : []);
     setDone(true);
   }
 
@@ -298,7 +301,8 @@ export function GazalInvite({
               Duas & wishes <span>(optional)</span>
               <textarea rows={3} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Write a message for the couple" />
             </label>
-            <button type="submit">Send my reply</button>
+            <ReplyError text={failure} />
+            <button disabled={delivering} type="submit">Send my reply</button>
           </form>
         )}
       </Reveal>

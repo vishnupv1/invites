@@ -7,6 +7,8 @@ import catalogMeta from "../data/template-meta.json";
 import { calendarUrl, formatLongDate, formatTime } from "../lib/dates";
 import { InstagramLink } from "./InstagramLink";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./thiruvizha.css";
 
 export type ThiruvizhaTheme = "rani" | "ivory" | "emerald";
@@ -269,7 +271,7 @@ export function ThiruvizhaInvite({
   onLang?: (lang: ThiruvizhaLang) => void;
   allowMusic?: boolean;
   wishes?: Wish[];
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Cinzel", "Noto Sans Tamil", "Noto Serif Tamil", "Playfair Display");
   const pack = packOf("thiruvizha", fields.lines);
@@ -292,6 +294,7 @@ export function ThiruvizhaInvite({
   const [note, setNote] = useState("");
   const [guests, setGuests] = useState(2);
   const [sent, setSent] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [nameError, setNameError] = useState(false);
   const lang = langProp ?? langState;
   const builtin = !fields.audio;
@@ -378,8 +381,7 @@ export function ThiruvizhaInvite({
       setNameError(true);
       return;
     }
-    const extra = [note.trim(), attending ? `${guests} ${guests === 1 ? "guest" : "guests"}` : ""].filter(Boolean).join(" · ");
-    await onReply?.({ name: name.trim(), note: extra, attending });
+    if (!(await deliver({ name, note, attending, guests }))) return;
     setSent(true);
   }
 
@@ -534,7 +536,8 @@ export function ThiruvizhaInvite({
                 <Line en="A blessing" ta="ஒரு ஆசி" lang={lang} />
                 <textarea rows={3} value={note} onChange={(event) => setNote(event.target.value)} />
               </label>
-              <button type="submit" className="tv-send"><Line en="Send your blessing" ta="ஆசி அனுப்புங்கள்" lang={lang} /></button>
+              <ReplyError text={failure} />
+              <button disabled={delivering} type="submit" className="tv-send"><Line en="Send your blessing" ta="ஆசி அனுப்புங்கள்" lang={lang} /></button>
             </form>
           )}
         </section>

@@ -9,6 +9,8 @@ import catalogMeta from "../data/template-meta.json";
 import { calendarUrl, formatLongDate, formatTime } from "../lib/dates";
 import { InstagramLink } from "./InstagramLink";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./anna.css";
 
 export type AnnaTheme = "terracotta" | "sage" | "dusk";
@@ -103,7 +105,7 @@ export function AnnaInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void | Promise<void>;
+  onReply?: OnReply;
   theme?: Theme;
   onTheme?: (theme: Theme) => void;
 }) {
@@ -137,6 +139,7 @@ export function AnnaInvite({
   const [song, setSong] = useState("");
   const [error, setError] = useState(false);
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const ink = THEMES[theme];
   const venues = [
     { label: ceremony, name: fields.venue, address: fields.address, time: `${formatLongDate(fields.date)} · ${formatTime(fields.time)}` },
@@ -175,8 +178,8 @@ export function AnnaInvite({
       setError(true);
       return;
     }
-    const note = attending ? [`Dinner: ${meal}`, song.trim() ? `Song: ${song.trim()}` : ""].filter(Boolean).join(". ") : "";
-    await onReply?.({ name: name.trim(), note, attending });
+    const details = [`Dinner: ${meal}`, song.trim() ? `Song: ${song.trim()}` : ""].filter(Boolean).join(". ");
+    if (!(await deliver({ name, note: "", attending, details }))) return;
     setDone(true);
   }
 
@@ -439,7 +442,8 @@ export function AnnaInvite({
                   {attending ? (
                     <label>A song that'll get you dancing<input value={song} onChange={(event) => setSong(event.target.value)} placeholder="Song request (optional)" /></label>
                   ) : null}
-                  <button type="submit">Send RSVP</button>
+                  <ReplyError text={failure} />
+                  <button disabled={delivering} type="submit">Send RSVP</button>
                 </form>
               )}
             </div>

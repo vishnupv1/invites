@@ -9,6 +9,8 @@ import { calendarUrl, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import { InstagramLink } from "./InstagramLink";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./baptism2.css";
 
 export type Baptism2Theme = "sky" | "blush" | "sage";
@@ -129,7 +131,7 @@ export function Baptism2Invite({
   quiet?: boolean;
   motion?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void | Promise<void>;
+  onReply?: OnReply;
   demo?: boolean;
 }) {
   useFonts("Great Vibes", "Lora", "Nunito Sans");
@@ -145,6 +147,7 @@ export function Baptism2Invite({
   const [wish, setWish] = useState("");
   const [error, setError] = useState(false);
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [sent, setSent] = useState<{ name: string; text: string }[]>([]);
 
   const child = firstName(fields.names);
@@ -190,10 +193,8 @@ export function Baptism2Invite({
       setError(true);
       return;
     }
-    const note = [attending ? `Guests: ${guests}` : "", wish.trim()].filter(Boolean).join(". ");
-    await onReply?.({ name: name.trim(), note, attending });
-    if (wish.trim()) setSent((current) => [{ name: name.trim(), text: wish.trim() }, ...current]);
-    setWish("");
+    if (!(await deliver({ name, note: wish, attending, guests }))) return;
+    setSent(wish.trim() ? [{ name: name.trim(), text: wish.trim() }] : []);
     setDone(true);
   }
 
@@ -403,7 +404,8 @@ export function Baptism2Invite({
                   <label htmlFor={wishId}>A blessing for {child} <span>(optional)</span></label>
                   <input id={wishId} value={wish} placeholder="Write a short wish" onChange={(event) => setWish(event.target.value)} />
                 </div>
-                <button type="submit" className="bap2-send"><i aria-hidden="true" /><span>Send RSVP</span></button>
+                <ReplyError text={failure} />
+                <button disabled={delivering} type="submit" className="bap2-send"><i aria-hidden="true" /><span>Send RSVP</span></button>
               </form>
             )}
           </section>

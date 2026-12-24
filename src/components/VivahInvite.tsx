@@ -9,6 +9,8 @@ import catalogMeta from "../data/template-meta.json";
 import { formatTime } from "../lib/dates";
 import { InstagramLink } from "./InstagramLink";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./vivah.css";
 
 export type VivahTheme = "midnight" | "royal" | "emerald";
@@ -325,7 +327,7 @@ export function VivahInvite({
   quiet?: boolean;
   guest?: string;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void;
+  onReply?: OnReply;
   motion?: boolean;
   demo?: boolean;
 }) {
@@ -345,6 +347,7 @@ export function VivahInvite({
   const [wish, setWish] = useState("");
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [added, setAdded] = useState<Wish[]>([]);
 
   useEffect(() => {
@@ -416,19 +419,14 @@ export function VivahInvite({
     void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
 
-  function submit() {
+  async function submit() {
     if (!name.trim()) {
       setNameError(true);
       return;
     }
-    if (wish.trim()) setAdded((current) => [{ name: name.trim(), text: wish.trim() }, ...current]);
+    if (!(await deliver({ name, note: wish, attending: yes, guests, functions: picked }))) return;
+    setAdded(wish.trim() ? [{ name: name.trim(), text: wish.trim() }] : []);
     setDone(true);
-    setWish("");
-    onReply?.({
-      name: name.trim(),
-      attending: yes,
-      note: [wish.trim(), yes ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "", yes && picked.length ? picked.join(", ") : ""].filter(Boolean).join(" · "),
-    });
   }
 
   const doneTitle = yes ? "See you there!" : "We’ll miss you";
@@ -687,7 +685,8 @@ export function VivahInvite({
                       <label htmlFor={wishId}>A blessing for the couple</label>
                       <input id={wishId} value={wish} placeholder="Optional" onChange={(event) => setWish(event.target.value)} />
                     </div>
-                    <button className="wd-send" type="submit">Send my RSVP</button>
+                    <ReplyError text={failure} />
+                    <button disabled={delivering} className="wd-send" type="submit">Send my RSVP</button>
                   </form>
                 </div>
               )}

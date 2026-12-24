@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, type ReactNode } from "react";
+import { lazy, Suspense, useLayoutEffect, useState, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { Admin } from "./pages/Admin";
 import { Auth } from "./pages/Auth";
@@ -58,7 +58,11 @@ function RequireAccount({ children }: { children: ReactNode }) {
 function SessionGate({ children }: { children: ReactNode }) {
   const { ready, host } = useSession();
   const { pathname } = useLocation();
-  if (!ready) return <div className="acct-wait" aria-busy="true" aria-label="Loading"><Spinner size="md" /></div>;
+  const [opened, setOpened] = useState(ready);
+  if (ready && !opened) setOpened(true);
+  // Signing in from the editor must not close it, or the file being added is lost.
+  const editing = opened && (pathname === "/create" || pathname.startsWith("/create/"));
+  if (!ready && !editing) return <div className="acct-wait" aria-busy="true" aria-label="Loading"><Spinner size="md" /></div>;
   if (host?.admin && !adminMayOpen(pathname)) return <Navigate to="/admin" replace />;
   return children;
 }

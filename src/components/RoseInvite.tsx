@@ -6,10 +6,11 @@ import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./rose.css";
 
 type Phase = "closed" | "opening" | "open";
-type Reply = { name: string; note: string; attending: boolean };
 
 const ICONS = ["/rose/icon-arrival.webp", "/rose/icon-pheras.webp", "/rose/icon-cocktail.webp", "/rose/icon-dance.webp"];
 
@@ -175,7 +176,7 @@ export function RoseInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Pinyon Script", "Cinzel", "Cormorant Garamond");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -194,7 +195,7 @@ export function RoseInvite({
   const [note, setNote] = useState("");
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
 
   useEffect(() => {
@@ -245,17 +246,9 @@ export function RoseInvite({
       setNameError(true);
       return;
     }
-    const chosen = programme.filter((_, index) => picked[index] !== false).map((item) => item.title);
-    const wish = [note.trim(), chosen.length ? `Joining: ${chosen.join(", ")}` : "", attend === "yes" ? `${guests} ${guests === 1 ? "guest" : "guests"}` : ""].filter(Boolean).join(" · ");
-    setSending(true);
-    try {
-      await onReply?.({ name: name.trim(), note: wish, attending: attend === "yes" });
-      setDone(true);
-    } catch {
-      setToast("We couldn’t send that reply. Please try again.");
-    } finally {
-      setSending(false);
-    }
+    const functions = programme.filter((_, index) => picked[index] !== false).map((item) => item.title);
+    if (!(await deliver({ name, note, attending: attend === "yes", guests, functions }))) return;
+    setDone(true);
   }
 
   function maps() {
@@ -462,6 +455,7 @@ export function RoseInvite({
                 <label className="rg-lab" htmlFor={noteId}>A wish or memory for the couple</label>
                 <textarea id={noteId} className="rg-fld" value={note} onChange={(event) => setNote(event.target.value)} />
               </div>
+              <ReplyError text={failure} />
               <button type="button" className="rg-btn wide" disabled={sending} onClick={() => void submit()}>{sending ? "Sending…" : "Send RSVP"}</button>
             </>
           )}

@@ -5,6 +5,8 @@ import { calendarUrl, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import { InstagramLink } from "./InstagramLink";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./deepam.css";
 
 /** Wick cups on each dish, top tier first, as a percent of the lamp. */
@@ -65,7 +67,7 @@ export function DeepamInvite({
   quiet = false,
 }: {
   fields: InviteFields;
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void;
+  onReply?: OnReply;
   quiet?: boolean;
 }) {
   useFonts("Great Vibes", "Cormorant Garamond", "Caveat");
@@ -75,6 +77,7 @@ export function DeepamInvite({
   );
   const [phase, setPhase] = useState<"dusk" | "lighting" | "lit" | "open">(quiet || reduced ? "open" : "dusk");
   const [rsvp, setRsvp] = useState({ name: "", note: "", attending: true, sent: false });
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [photo, setPhoto] = useState<string | null>(null);
   const settled = quiet || reduced;
   const [pull, setPull] = useState(settled ? 1 : 0);
@@ -150,10 +153,10 @@ export function DeepamInvite({
     setPhase("lighting");
   }
 
-  function send(event: FormEvent) {
+  async function send(event: FormEvent) {
     event.preventDefault();
     if (!rsvp.name.trim()) return;
-    onReply?.({ name: rsvp.name.trim(), note: rsvp.note.trim(), attending: rsvp.attending });
+    if (!(await deliver({ name: rsvp.name, note: rsvp.note, attending: rsvp.attending }))) return;
     setRsvp((current) => ({ ...current, sent: true }));
   }
 
@@ -371,7 +374,8 @@ export function DeepamInvite({
                     onChange={(event) => setRsvp({ ...rsvp, note: event.target.value })}
                   />
                 </label>
-                <button className="dp-send" type="submit">
+                <ReplyError text={failure} />
+                <button disabled={delivering} className="dp-send" type="submit">
                   Send your reply
                 </button>
               </form>

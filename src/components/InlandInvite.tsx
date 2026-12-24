@@ -5,10 +5,11 @@ import { packOf, type ProgrammeItem } from "../data/custom";
 import { calendarUrl, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./inland.css";
 
-type Reply = { name: string; note: string; attending: boolean };
-type Wish = { name: string; note: string; attending?: boolean };
+type Wish = { name: string; note: string };
 
 const INK = ["#C8342B", "#F2B33D", "#4E9AD6", "#6FBF73", "#E87AA0"];
 const PLAN_ICONS = [
@@ -62,7 +63,7 @@ export function InlandInvite({ fields, quiet = false, wishes, onReply, demo = fa
   fields: InviteFields;
   quiet?: boolean;
   wishes?: Wish[];
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
   demo?: boolean;
   autoOpen?: boolean;
 }) {
@@ -80,6 +81,7 @@ export function InlandInvite({ fields, quiet = false, wishes, onReply, demo = fa
   const [adults, setAdults] = useState(2);
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [sent, setSent] = useState<Wish | null>(null);
   const [toast, setToast] = useState("");
 
@@ -141,10 +143,9 @@ export function InlandInvite({ fields, quiet = false, wishes, onReply, demo = fa
       setNameError(true);
       return;
     }
-    const yes = attend === "yes";
-    const note = msg.trim() || (yes ? "Can’t wait to celebrate!" : "Happy birthday from afar!");
-    if (onReply) await onReply({ name: name.trim(), note, attending: yes });
-    setSent({ name: name.trim(), note });
+    const details = `${kids} ${kids === 1 ? "kid" : "kids"}, ${adults} ${adults === 1 ? "adult" : "adults"}`;
+    if (!(await deliver({ name, note: msg, attending: attend === "yes", guests: kids + adults, details }))) return;
+    setSent(msg.trim() ? { name: name.trim(), note: msg.trim() } : null);
     setDone(true);
   }
 
@@ -383,7 +384,8 @@ export function InlandInvite({ fields, quiet = false, wishes, onReply, demo = fa
                 ) : null}
                 <label className="il-lab" htmlFor={`${uid}-wish`}>A birthday wish for {child}</label>
                 <textarea id={`${uid}-wish`} className="il-field il-area" rows={3} value={msg} placeholder="Happy birthday, superstar!" onChange={(event) => setMsg(event.target.value)} />
-                <button type="submit" className="il-red il-send">Post my reply</button>
+                <ReplyError text={failure} />
+                <button disabled={delivering} type="submit" className="il-red il-send">Post my reply</button>
               </form>
             )}
           </section>

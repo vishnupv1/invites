@@ -9,6 +9,8 @@ import catalogMeta from "../data/template-meta.json";
 import { formatLongDate, formatTime } from "../lib/dates";
 import { InstagramLink } from "./InstagramLink";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./aurelia.css";
 
 export type AureliaWish = { name: string; note: string };
@@ -53,7 +55,7 @@ export function AureliaInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: AureliaWish[];
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Cormorant Garamond", "Pinyon Script");
   const { first, second } = coupleOf(fields.names);
@@ -65,8 +67,10 @@ export function AureliaInvite({
   const [entered, setEntered] = useState(quiet);
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
+  const [attending, setAttending] = useState(true);
   const [error, setError] = useState(false);
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [copied, setCopied] = useState(false);
   const [localWishes, setLocalWishes] = useState<AureliaWish[]>([]);
   const shown = [...localWishes, ...wishes.filter((wish) => wish.note.trim())];
@@ -80,12 +84,12 @@ export function AureliaInvite({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!name.trim() || !note.trim()) {
+    if (!name.trim()) {
       setError(true);
       return;
     }
-    await onReply?.({ name: name.trim(), note: note.trim(), attending: true });
-    setLocalWishes((current) => [{ name: name.trim(), note: note.trim() }, ...current]);
+    if (!(await deliver({ name, note, attending }))) return;
+    setLocalWishes(note.trim() ? [{ name: name.trim(), note: note.trim() }] : []);
     setDone(true);
   }
 
@@ -219,19 +223,29 @@ export function AureliaInvite({
       </section>
 
       <section className="au-wishes">
-        <h2>Send your wishes</h2>
-        {done ? <p className="au-done">Thank you. Your wish is with {first}{second ? ` & ${second}` : ""}.</p> : (
+        <h2>Will you be there?</h2>
+        {done ? (
+          <>
+            <p className="au-done">{attending ? "Thank you. See you there!" : "Thank you for letting us know. We’ll miss you."}</p>
+            <button type="button" className="au-change" onClick={() => setDone(false)}>Change my reply</button>
+          </>
+        ) : (
           <form onSubmit={submit}>
+            <div className="au-choice" role="group" aria-label="Will you attend?">
+              <button type="button" aria-pressed={attending} onClick={() => setAttending(true)}>I’ll be there</button>
+              <button type="button" aria-pressed={!attending} onClick={() => setAttending(false)}>I can’t make it</button>
+            </div>
             <label>
-              Your message
+              Your message (optional)
               <textarea rows={3} value={note} onChange={(event) => { setNote(event.target.value); setError(false); }} placeholder="A wish for the couple" />
             </label>
             <label>
               Your name
               <input value={name} onChange={(event) => { setName(event.target.value); setError(false); }} placeholder="Full name" />
             </label>
-            {error ? <span>Please add your name and a message.</span> : null}
-            <button type="submit">Send wishes</button>
+            {error ? <span>Please add your name.</span> : null}
+            <ReplyError text={failure} />
+            <button disabled={delivering} type="submit">Send my reply</button>
           </form>
         )}
         {shown.map((wish) => (

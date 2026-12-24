@@ -6,6 +6,8 @@ import { calendarUrl, formatTime } from "../lib/dates";
 import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./backwater.css";
 
 const ART = "/backwater";
@@ -50,7 +52,6 @@ const FLIES = Array.from({ length: 10 }, (_, index) => ({
   duration: `${6 + (index % 5)}s`,
 }));
 
-type Reply = { name: string; note: string; attending: boolean };
 
 function pairOf(names: string) {
   const parts = names.split("&").map((part) => part.trim()).filter(Boolean);
@@ -168,7 +169,7 @@ export function BackwaterInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Cormorant Garamond", "Great Vibes", "Jost");
   const pack = packOf("backwater", fields.lines);
@@ -202,6 +203,7 @@ export function BackwaterInvite({
   const [guests, setGuests] = useState(2);
   const [nameError, setNameError] = useState(false);
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
   const [light, setLight] = useState(-1);
 
@@ -298,17 +300,8 @@ export function BackwaterInvite({
       setNameError(true);
       return;
     }
-    const yes = attend === "yes";
-    try {
-      await onReply?.({
-        name: name.trim(),
-        note: yes ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "",
-        attending: yes,
-      });
-      setDone(true);
-    } catch (error) {
-      setToast(error instanceof Error ? error.message : "Could not send that reply.");
-    }
+    if (!(await deliver({ name, note: "", attending: attend === "yes", guests }))) return;
+    setDone(true);
   }
 
   const night = page === CHAPTERS.length - 1;
@@ -585,7 +578,8 @@ export function BackwaterInvite({
                             </div>
                           </div>
                         ) : null}
-                        <button type="submit" className="bw-send"><i /><span>Send my RSVP</span></button>
+                        <ReplyError text={failure} />
+                        <button disabled={delivering} type="submit" className="bw-send"><i /><span>Send my RSVP</span></button>
                       </form>
                     )}
                   </div>

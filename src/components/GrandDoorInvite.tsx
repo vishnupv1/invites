@@ -5,11 +5,12 @@ import { assetUrl } from "../api";
 import { packOf, type ProgrammeItem, type StoryBeat } from "../data/custom";
 import { useFonts } from "../lib/fonts";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./grandoor.css";
 
 type Phase = "pre" | "door" | "open" | "hero";
-type Step = "intro" | "form" | "yes" | "no" | "wish" | "wished";
-type Reply = { name: string; note: string; attending: boolean };
+type Step = "intro" | "form" | "regret" | "yes" | "no" | "wish" | "wished";
 
 const ART = {
   closed: "/grandoor/closed.webp",
@@ -190,7 +191,7 @@ export function GrandDoorInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string; attending?: boolean }[];
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
   demo?: boolean;
 }) {
   useFonts("Pinyon Script", "Cinzel", "Cormorant Garamond", "Jost");
@@ -212,7 +213,7 @@ export function GrandDoorInvite({
   const [wish, setWish] = useState("");
   const [nameErr, setNameErr] = useState(false);
   const [toast, setToast] = useState("");
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
 
   const couple = coupleOf(fields.names);
   const pack = packOf("grandoor", fields.lines);
@@ -278,28 +279,29 @@ export function GrandDoorInvite({
       setNameErr(true);
       return;
     }
-    const mealLabel = MEALS.find(([id]) => id === meal)?.[1] ?? "";
-    const note = [msg.trim(), plus && guest.trim() ? `Guest: ${guest.trim()}` : plus ? "Bringing a guest" : "", mealLabel].filter(Boolean).join(" · ");
-    setSending(true);
-    try {
-      await onReply?.({ name: name.trim(), note, attending: true });
-      setStep("yes");
-    } catch {
-      setToast("We couldn’t send your reply. Please try again.");
-    } finally {
-      setSending(false);
-    }
+    const plusOne = plus ? (guest.trim() ? `Guest: ${guest.trim()}` : "Bringing a guest") : "";
+    const dinner = MEALS.find(([id]) => id === meal)?.[1];
+    const details = [plusOne, dinner ? `Dinner: ${dinner}` : ""].filter(Boolean).join(" · ");
+    if (!(await deliver({ name, note: msg, attending: true, guests: plus ? 2 : 1, details }))) return;
+    setStep("yes");
   }
 
   async function decline() {
-    if (name.trim()) {
-      try {
-        await onReply?.({ name: name.trim(), note: msg.trim(), attending: false });
-      } catch {
-        /* the regret screen still shows; they can try a wish */
-      }
+    if (!name.trim()) {
+      setNameErr(true);
+      return;
     }
+    if (!(await deliver({ name, note: msg, attending: false }))) return;
     setStep("no");
+  }
+
+  async function sendWish() {
+    if (!wish.trim()) {
+      setToast("Write a few words first.");
+      return;
+    }
+    if (!(await deliver({ name, note: wish, attending: false, kind: "wish" }))) return;
+    setStep("wished");
   }
 
   function directions() {
@@ -559,7 +561,7 @@ export function GrandDoorInvite({
               <span className="gd-rule" />
               <span className="gd-big">Will you be joining us?</span>
               <button type="button" className="gd-btn yes" onClick={() => setStep("form")}><span className="gd-shine" aria-hidden="true" /><span style={{ position: "relative" }}>✓ Yes, I’ll be there</span></button>
-              <button type="button" className="gd-btn no" onClick={() => void decline()}>× Sorry, I can’t make it</button>
+              <button type="button" className="gd-btn no" onClick={() => setStep("regret")}>× Sorry, I can’t make it</button>
             </div>
           ) : null}
           {step === "form" ? (
@@ -582,7 +584,19 @@ export function GrandDoorInvite({
                 ))}
               </div>
               <input className="gd-field" aria-label="A message for the couple" value={msg} placeholder="A message for the couple (optional)" onChange={(input) => setMsg(input.target.value)} />
+              <ReplyError text={failure} />
               <button type="button" className="gd-btn yes" disabled={sending} onClick={() => void submit()}>{sending ? "Sending…" : "Send my RSVP"}</button>
+              <button type="button" className="gd-link" onClick={() => setStep("intro")}>Back</button>
+            </div>
+          ) : null}
+          {step === "regret" ? (
+            <div className="gd-col" style={{ gap: 10, animation: "gd-up .5s ease both" }}>
+              <span className="gd-small">Let them know</span>
+              <input className="gd-field" aria-label="Your name" value={name} placeholder="Full name" onChange={(input) => { setName(input.target.value); setNameErr(false); }} />
+              {nameErr ? <span className="gd-err">Please enter your name.</span> : null}
+              <input className="gd-field" aria-label="A message for the couple" value={msg} placeholder="A message for the couple (optional)" onChange={(input) => setMsg(input.target.value)} />
+              <ReplyError text={failure} />
+              <button type="button" className="gd-btn yes" disabled={sending} onClick={() => void decline()}>{sending ? "Sending…" : "Send my regrets"}</button>
               <button type="button" className="gd-link" onClick={() => setStep("intro")}>Back</button>
             </div>
           ) : null}
@@ -616,7 +630,8 @@ export function GrandDoorInvite({
             <div className="gd-col" style={{ animation: "gd-up .5s ease both" }}>
               <span className="gd-small">Send a wish</span>
               <textarea className="gd-area" rows={4} aria-label="Your wish" value={wish} placeholder="Write something lovely…" onChange={(input) => setWish(input.target.value)} />
-              <button type="button" className="gd-btn yes" onClick={() => setStep("wished")}>Send wish</button>
+              <ReplyError text={failure} />
+              <button type="button" className="gd-btn yes" disabled={sending} onClick={() => void sendWish()}>{sending ? "Sending…" : "Send wish"}</button>
             </div>
           ) : null}
           {step === "wished" ? (

@@ -270,6 +270,23 @@
 .rsvp-pill.yes { background: #e6efe9; color: #5C1A22; }
 .rsvp-pill.no { background: #eadfce; color: #5A4B51; }
 
+.rsvp-show {
+  margin-top: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #5C1A22;
+  border-radius: 8px;
+  background: none;
+  color: #5C1A22;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rsvp-show[aria-pressed="true"] { background: #5C1A22; color: #fff; }
+.rsvp-show:disabled { opacity: 0.6; }
+
 .rsvp-nav {
   position: fixed;
   left: 0;

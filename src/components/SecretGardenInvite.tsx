@@ -4,12 +4,13 @@ import { assetUrl } from "../api";
 import { packOf } from "../data/custom";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./secret-garden.css";
 
 const ART = "/secret-garden";
 const SAMPLES = [`${ART}/photo-1.webp`, `${ART}/photo-2.webp`, `${ART}/photo-3.webp`];
 
-type Reply = { name: string; note: string; attending: boolean };
 
 function coupleOf(names: string) {
   const [left, right] = names.split(/\s*[&]\s*/);
@@ -71,7 +72,7 @@ function downloadCalendar(when: Date, names: string, place: string) {
 export function SecretGardenInvite({ fields, quiet = false, onReply }: {
   fields: InviteFields;
   quiet?: boolean;
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
 }) {
   const couple = coupleOf(fields.names || "Amelia & Oliver");
   const names = [couple.left, couple.right].filter(Boolean).join(" & ");
@@ -92,7 +93,7 @@ export function SecretGardenInvite({ fields, quiet = false, onReply }: {
   const [attend, setAttend] = useState<"yes" | "no">("yes");
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { deliver, delivering: busy, failure } = useRsvp(onReply);
   const [sent, setSent] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -226,21 +227,12 @@ export function SecretGardenInvite({ fields, quiet = false, onReply }: {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const guest = name.trim();
-    if (guest.length < 2) {
+    if (name.trim().length < 2) {
       setError("Please enter your name.");
       return;
     }
-    setBusy(true);
     setError("");
-    try {
-      await onReply?.({ name: guest, note: note.trim(), attending: attend === "yes" });
-    } catch {
-      setError("Unable to save your reply. Please try again.");
-      setBusy(false);
-      return;
-    }
-    setBusy(false);
+    if (!(await deliver({ name, note, attending: attend === "yes" }))) return;
     setSent(true);
   }
 
@@ -407,6 +399,7 @@ export function SecretGardenInvite({ fields, quiet = false, onReply }: {
                   <textarea name="message" rows={4} value={note} onChange={(event) => setNote(event.target.value)} />
                 </label>
                 {error ? <p className="sg-status" role="alert">{error}</p> : null}
+                <ReplyError text={failure} />
                 <button className="sg-action is-primary" type="submit" disabled={busy}>{busy ? "Saving…" : "Save my reply"}</button>
               </form>
             )}

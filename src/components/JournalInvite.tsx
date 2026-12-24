@@ -7,9 +7,10 @@ import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields, TemplateShot } from "../types";
 import { InstagramLink } from "./InstagramLink";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./journal.css";
 
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = "/journal";
 const SHOTS: TemplateShot[] = [
@@ -104,7 +105,7 @@ export function JournalInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Sacramento", "Lora", "Jost");
   const pack = packOf("journal", fields.lines);
@@ -125,6 +126,7 @@ export function JournalInvite({
   const [guests, setGuests] = useState(2);
   const [wish, setWish] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
   const audioRef = useRef<HTMLAudioElement>(null);
   const nameId = useId();
@@ -165,12 +167,8 @@ export function JournalInvite({
       setNameError(true);
       return;
     }
-    try {
-      await onReply?.({ name: name.trim(), note: wish.trim(), attending: attend === "yes" });
-      setDone(true);
-    } catch (error) {
-      setToast(error instanceof Error ? error.message : "Could not send that reply.");
-    }
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions: saved }))) return;
+    setDone(true);
   }
 
   const saved = events.filter((item) => picked[item.title] !== false).map((item) => item.title);
@@ -360,7 +358,8 @@ export function JournalInvite({
                   <label htmlFor={wishId}>A line for our journal</label>
                   <input id={wishId} value={wish} onChange={(event) => setWish(event.target.value)} />
                 </div>
-                <button type="submit" className="wj-send">Send my reply</button>
+                <ReplyError text={failure} />
+                <button disabled={delivering} type="submit" className="wj-send">Send my reply</button>
               </form>
             )}
           </section>

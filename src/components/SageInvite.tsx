@@ -4,10 +4,11 @@ import { assetUrl } from "../api";
 import { InstagramLink } from "./InstagramLink";
 import { useFonts } from "../lib/fonts";
 import { madeWithHref } from "../lib/share";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./sage.css";
 
 type Phase = "closed" | "opening" | "open" | "print";
-type Reply = { name: string; note: string; attending: boolean };
 
 function mapsHref(value: string) {
   const raw = value.trim();
@@ -150,7 +151,7 @@ function ScratchCard({ image }: { image: string }) {
   );
 }
 
-export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteFields; quiet?: boolean; onReply?: (reply: Reply) => void | Promise<void> }) {
+export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteFields; quiet?: boolean; onReply?: OnReply }) {
   useFonts("Allura", "Square Peg", "Cormorant Garamond", "Jost");
   const [phase, setPhase] = useState<Phase>(quiet ? "print" : "closed");
   const shots = (fields.photos ?? []).map((item) => (item ? assetUrl(item) : ""));
@@ -165,7 +166,7 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
   const [guest, setGuest] = useState("");
   const [note, setNote] = useState("");
   const [nameError, setNameError] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
   const [sent, setSent] = useState(false);
   const thanksRef = useRef<HTMLElement>(null);
   const [ink, setInk] = useState(false);
@@ -197,13 +198,8 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
       setNameError(true);
       return;
     }
-    setSending(true);
-    try {
-      await onReply?.({ name: guest.trim(), note: note.trim(), attending: attend === "yes" });
-      setSent(true);
-    } finally {
-      setSending(false);
-    }
+    if (!(await deliver({ name: guest, note, attending: attend === "yes" }))) return;
+    setSent(true);
   }
 
   const lifting = phase === "opening" || phase === "open" || phase === "print";
@@ -330,6 +326,7 @@ export function SageInvite({ fields, quiet = false, onReply }: { fields: InviteF
                   A note
                   <textarea value={note} rows={2} placeholder="A few words" onChange={(event) => setNote(event.target.value)} />
                 </label>
+                <ReplyError text={failure} />
                 <button className="sa-send" type="submit" disabled={sending}>{sending ? "Sending" : "Send reply"}</button>
               </form>
             )}

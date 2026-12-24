@@ -7,10 +7,11 @@ import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields, TemplateShot } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./templebells.css";
 
 type Phase = "closed" | "push" | "crest" | "done" | "page";
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = "/templebells";
 const SHOTS: TemplateShot[] = [
@@ -157,7 +158,7 @@ export function TempleBellsInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Rozha One", "Marcellus SC", "Cormorant Garamond");
   const pack = packOf("templebells", fields.lines);
@@ -179,6 +180,7 @@ export function TempleBellsInvite({
   const [guests, setGuests] = useState(2);
   const [wish, setWish] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
 
   useEffect(() => () => {
@@ -224,12 +226,8 @@ export function TempleBellsInvite({
       setNameError(true);
       return;
     }
-    try {
-      await onReply?.({ name: name.trim(), note: wish.trim(), attending: attend === "yes" });
-      setDone(true);
-    } catch (error) {
-      setToast(error instanceof Error ? error.message : "Could not send that reply.");
-    }
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions: chosen }))) return;
+    setDone(true);
   }
 
   function openMap(where: string) {
@@ -481,7 +479,8 @@ export function TempleBellsInvite({
                     <label htmlFor={wishId}>Your blessings <span style={{ letterSpacing: 0, color: "#9A8670" }}>(optional)</span></label>
                     <input id={wishId} value={wish} placeholder="Write a short wish" onChange={(event) => setWish(event.target.value)} />
                   </div>
-                  <button type="submit" className="tb-send"><i aria-hidden="true" /><span>Send my reply</span></button>
+                  <ReplyError text={failure} />
+                  <button disabled={delivering} type="submit" className="tb-send"><i aria-hidden="true" /><span>Send my reply</span></button>
                 </form>
               )}
             </div>

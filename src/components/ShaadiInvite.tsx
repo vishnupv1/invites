@@ -9,6 +9,8 @@ import catalogMeta from "../data/template-meta.json";
 import { Arch, Diyas, Elephant, EventMark, Flourish, Havan, Mandala, Palace, Petals, Rangoli, Stars, Toran } from "./shaadi-art";
 import { InstagramLink } from "./InstagramLink";
 import { useFonts } from "../lib/fonts";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./shaadi.css";
 
 export type { ShaadiTheme };
@@ -115,7 +117,7 @@ export function ShaadiInvite({
   quiet?: boolean;
   motion?: boolean;
   wishes?: Wish[];
-  onReply?: (reply: { name: string; note: string; attending: boolean }) => void | Promise<void>;
+  onReply?: OnReply;
 }) {
   useFonts("Cinzel", "Cormorant Garamond", "Great Vibes", "Jost", "Tiro Devanagari Hindi");
   const people = peopleOf(fields.names);
@@ -138,6 +140,7 @@ export function ShaadiInvite({
   const [count, setCount] = useState(2);
   const [picked, setPicked] = useState<string[]>(() => festivities.map((item) => item.name));
   const [sent, setSent] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [nameError, setNameError] = useState(false);
   const [playing, setPlaying] = useState(false);
   const clock = useCountdown(fields.date, fields.time);
@@ -170,12 +173,7 @@ export function ShaadiInvite({
       setNameError(true);
       return;
     }
-    const extra = [
-      note.trim(),
-      attending && count > 0 ? `${count} ${count === 1 ? "guest" : "guests"}` : "",
-      attending && picked.length ? picked.join(", ") : "",
-    ].filter(Boolean).join(" · ");
-    await onReply?.({ name: name.trim(), note: extra, attending });
+    if (!(await deliver({ name, note, attending, guests: count, functions: picked }))) return;
     setSent(true);
   }
 
@@ -483,7 +481,8 @@ export function ShaadiInvite({
                     Your blessings
                     <input value={note} placeholder="Optional" onChange={(event) => setNote(event.target.value)} />
                   </label>
-                  <button type="submit" className="sh-send">
+                  <ReplyError text={failure} />
+                  <button disabled={delivering} type="submit" className="sh-send">
                     <i aria-hidden="true" />
                     <span>Send RSVP</span>
                   </button>

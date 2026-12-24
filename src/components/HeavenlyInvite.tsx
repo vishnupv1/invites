@@ -7,10 +7,11 @@ import type { InviteFields } from "../types";
 import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { Spinner } from "./Loader";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./heavenly.css";
 
-type Reply = { name: string; note: string; attending: boolean };
-type Wish = { name: string; note: string; attending?: boolean };
+type Wish = { name: string; note: string };
 type Phase = "closed" | "opening" | "world" | "invite";
 
 const ART = {
@@ -45,7 +46,7 @@ const OPENING_MS = 3200;
 const WORLD_MS = 4400;
 const DESK_MIN = 760;
 
-type Row = { key: string; name: string; msg: string; when: string; attending: boolean; guests: number; fresh?: boolean };
+type Row = { key: string; name: string; msg: string; when: string; attending?: boolean; guests: number; fresh?: boolean };
 
 function coupleOf(names: string) {
   const parts = names.split(/\s+&\s+/).map((part) => part.trim()).filter(Boolean);
@@ -114,14 +115,12 @@ function initials(name: string) {
 
 function rowFromWish(wish: Wish, index: number): Row {
   const match = wish.note.match(/^([\s\S]*?)\s·\s(\d+)\sguests?\b/);
-  const attending = wish.attending ?? true;
   return {
     key: `w-${index}-${wish.name}`,
     name: wish.name,
     msg: (match ? match[1] : wish.note).trim(),
     when: "",
-    attending,
-    guests: attending ? Number(match?.[2] ?? 1) : 0,
+    guests: 0,
   };
 }
 
@@ -329,7 +328,7 @@ export function HeavenlyInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: Wish[];
-  onReply?: (reply: Reply) => void | Promise<unknown>;
+  onReply?: OnReply;
   /** Sample replies fill the section on template demos. A real invite lists only replies guests send. */
   demo?: boolean;
 }) {
@@ -355,7 +354,7 @@ export function HeavenlyInvite({
   const [meal, setMeal] = useState<(typeof MEALS)[number][0]>("veg");
   const [msg, setMsg] = useState("");
   const [nameError, setNameError] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { deliver, delivering: sending, failure } = useRsvp(onReply);
   const [mine, setMine] = useState<Row | null>(null);
 
   const couple = coupleOf(fields.names);
@@ -472,25 +471,10 @@ export function HeavenlyInvite({
       setNameError(true);
       return;
     }
-    const picked = events.map((item) => item.title).filter((title) => title && !skipped.includes(title));
-    const message = msg.trim() || (yes ? "Can’t wait to celebrate with you!" : "Sending love and blessings.");
-    const note = [
-      message,
-      yes ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "",
-      yes ? MEALS.find(([id]) => id === meal)?.[1] ?? "" : "",
-      yes && picked.length ? picked.join(", ") : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
-    setSending(true);
-    try {
-      await onReply?.({ name: name.trim(), note, attending: yes });
-      setMine({ key: "mine", name: name.trim(), msg: message, when: "Just now", attending: yes, guests: yes ? guests : 0, fresh: true });
-    } catch {
-      setToast("We couldn’t send your reply. Please try again.");
-    } finally {
-      setSending(false);
-    }
+    const functions = events.map((item) => item.title).filter((title) => title && !skipped.includes(title));
+    const dinner = MEALS.find(([id]) => id === meal)?.[1];
+    if (!(await deliver({ name, note: msg, attending: yes, guests, functions, details: dinner ? `Dinner: ${dinner}` : "" }))) return;
+    setMine({ key: "mine", name: name.trim(), msg: msg.trim(), when: "Just now", attending: yes, guests: yes ? guests : 0, fresh: true });
   }
 
   const left = Math.max(0, Math.floor((targetOf(fields.date, fields.time) - now) / 1000));
@@ -949,6 +933,7 @@ export function HeavenlyInvite({
                     <label className="hv-lab" htmlFor={msgId}>A message for the couple</label>
                     <textarea id={msgId} className="hv-input" rows={3} value={msg} placeholder="Your wishes (optional)" onChange={(event) => setMsg(event.target.value)} />
                   </div>
+                  <ReplyError text={failure} />
                   <button type="submit" className="hv-send" disabled={sending} aria-busy={sending || undefined}>
                     <span className="hv-shine" aria-hidden="true" />
                     <span className="hv-lift">{sending ? <Spinner tone="paper" /> : "SEND MY REPLY"}</span>
@@ -963,14 +948,16 @@ export function HeavenlyInvite({
             <h2 className="hv-h">Replies &amp; wishes</h2>
             {rows.length ? (
               <>
-                <div className="hv-stats">
-                  {stats.map(([value, label]) => (
-                    <div key={label} className="hv-stat">
-                      <strong>{value}</strong>
-                      <span>{label}</span>
-                    </div>
-                  ))}
-                </div>
+                {demo ? (
+                  <div className="hv-stats">
+                    {stats.map(([value, label]) => (
+                      <div key={label} className="hv-stat">
+                        <strong>{value}</strong>
+                        <span>{label}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
                 <div className="hv-rep-grid">
                   {rows.map((row, index) => (
                     <div key={row.key} className={row.fresh ? "hv-rep new" : "hv-rep"}>
@@ -980,9 +967,11 @@ export function HeavenlyInvite({
                           <span className="hv-rep-name">{row.name}</span>
                           {row.when ? <span className="hv-rep-when">{row.when}</span> : null}
                         </div>
-                        <span className={row.attending ? "hv-pill yes" : "hv-pill no"}>
-                          {row.attending ? `Attending${row.guests > 1 ? ` · ${row.guests}` : ""}` : "Sends regrets"}
-                        </span>
+                        {row.attending === undefined ? null : (
+                          <span className={row.attending ? "hv-pill yes" : "hv-pill no"}>
+                            {row.attending ? `Attending${row.guests > 1 ? ` · ${row.guests}` : ""}` : "Sends regrets"}
+                          </span>
+                        )}
                       </div>
                       {row.msg ? <span className="hv-rep-msg">“{row.msg}”</span> : null}
                     </div>

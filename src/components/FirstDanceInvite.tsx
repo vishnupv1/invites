@@ -6,12 +6,13 @@ import { useFonts } from "../lib/fonts";
 import { InstagramLink } from "./InstagramLink";
 import { madeWithHref } from "../lib/share";
 import type { InviteFields } from "../types";
+import { useRsvp, type OnReply } from "../lib/rsvp";
+import { ReplyError } from "./ReplyError";
 import "./firstdance.css";
 
 export type FirstDanceTheme = "ivory" | "rose" | "twilight";
 
 type Phase = "closed" | "entered";
-type Reply = { name: string; note: string; attending: boolean };
 
 const ART = "/firstdance";
 const ICONS = [`${ART}/cocktail.webp`, `${ART}/dance.webp`, `${ART}/dinner.webp`];
@@ -234,7 +235,7 @@ export function FirstDanceInvite({
   fields: InviteFields;
   quiet?: boolean;
   wishes?: { name: string; note: string }[];
-  onReply?: (reply: Reply) => void | Promise<void>;
+  onReply?: OnReply;
   theme?: FirstDanceTheme;
 }) {
   useFonts("Mrs Saint Delafield", "Cormorant Garamond", "Cinzel", "Jost");
@@ -252,6 +253,7 @@ export function FirstDanceInvite({
   const [guests, setGuests] = useState(2);
   const [wish, setWish] = useState("");
   const [done, setDone] = useState(false);
+  const { deliver, delivering, failure } = useRsvp(onReply);
   const [toast, setToast] = useState("");
   const [music, setMusic] = useState(false);
 
@@ -275,12 +277,9 @@ export function FirstDanceInvite({
       setNameError(true);
       return;
     }
-    try {
-      await onReply?.({ name: name.trim(), note: wish.trim(), attending: attend === "yes" });
-      setDone(true);
-    } catch (error) {
-      notify(error instanceof Error ? error.message : "Could not send that reply.");
-    }
+    const functions = Object.entries(picked).filter(([, on]) => on).map(([label]) => label);
+    if (!(await deliver({ name, note: wish, attending: attend === "yes", guests, functions }))) return;
+    setDone(true);
   }
 
   const saved = attend === "yes"
@@ -464,7 +463,8 @@ export function FirstDanceInvite({
               <label htmlFor={wishId}>A wish for the couple <span>(optional)</span></label>
               <input id={wishId} value={wish} placeholder="Write a short wish" onChange={(event) => setWish(event.target.value)} />
             </div>
-            <button type="submit" className="fd-send">Send RSVP</button>
+            <ReplyError text={failure} />
+            <button disabled={delivering} type="submit" className="fd-send">Send RSVP</button>
           </form>
         )}
       </section>
