@@ -336,7 +336,7 @@ export function WeddingRideInvite({
         </section>
 
         <section className="wr-block wr-slide" id="wr-rsvp">
-          <img className="wr-car-deco" src={`${ART}/car.webp`} alt="" />
+          <img className="wr-car-deco" src={`${ART}/car.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 620 / 1131" }} />
           <h2>Kindly respond</h2>
           <p className="wr-sub">Hop in, join the ride?</p>
           {fields.rsvpBy ? <p className="wr-sub">Please reply by {replyBy(fields.rsvpBy)}</p> : null}

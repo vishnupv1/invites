@@ -336,7 +336,7 @@ export function BeachInvite({
         </section>
       ) : (
         <article className="b2-page">
-          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} onEnded={() => setPlaying(false)} /> : null}
+          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} preload="none" onEnded={() => setPlaying(false)} /> : null}
           {fields.audio ? (
             <button type="button" className={playing ? "b2-music on" : "b2-music"} aria-label={playing ? "Pause music" : "Play music"} aria-pressed={playing} onClick={toggleMusic}>
               {[0, 1, 2, 3].map((index) => (

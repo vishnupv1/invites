@@ -228,7 +228,7 @@ export function Baptism2Invite({
         </section>
       ) : (
         <article className="bap2-page">
-          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} onEnded={() => setPlaying(false)} /> : null}
+          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} preload="none" onEnded={() => setPlaying(false)} /> : null}
           {fields.audio ? (
             <button type="button" className={playing ? "bap2-disc on" : "bap2-disc"} aria-pressed={playing} aria-label={playing ? "Pause music" : "Play music"} onClick={toggleMusic}>
               <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#1F2D3D" /><circle cx="15" cy="15" r="10" fill="none" stroke="#3E4C5C" strokeWidth="1" /><circle cx="15" cy="15" r="5" fill="#D9B26A" /><circle cx="15" cy="15" r="1.5" fill="#FFFFFF" /></svg>

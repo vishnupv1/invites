@@ -275,10 +275,10 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
           <div className="br-art">
             <div className="br-world">
               <img className="br-bg" src={`${ART}/road.webp`} alt="" />
-              <img className="br-scooter" src={`${ART}/scooter.png`} alt="" />
+              <img className="br-scooter" src={`${ART}/scooter.webp`} alt="" />
             </div>
-            <img className="br-branch is-left" src={`${ART}/branch-left.png`} alt="" />
-            <img className="br-branch is-right" src={`${ART}/branch-right.png`} alt="" />
+            <img className="br-branch is-left" src={`${ART}/branch-left.webp`} alt="" />
+            <img className="br-branch is-right" src={`${ART}/branch-right.webp`} alt="" />
             <div className="br-copy br-hero">
               <small>{fields.hosts || "We are getting engaged"}</small>
               <h1>{fields.title || "Save the Date"}</h1>
@@ -286,8 +286,8 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
               <p>{place}</p>
             </div>
             <button ref={openRef} className="br-open" type="button" aria-label="Open invitation" onClick={openInvite}>
-              <img className="br-fan is-1" src={`${ART}/fan-left.png`} alt="" />
-              <img className="br-fan is-2" src={`${ART}/fan-left.png`} alt="" />
+              <img className="br-fan is-1" src={`${ART}/fan-left.webp`} alt="" />
+              <img className="br-fan is-2" src={`${ART}/fan-left.webp`} alt="" />
               <span>Tap to open ♡</span>
             </button>
             <button className="br-cue" type="button" onClick={showNext}>
@@ -305,9 +305,9 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
                   <small>The moment</small>
                   <h2>She said yes!</h2>
                 </div>
-                <img className="br-man" src={`${ART}/proposal-man.png`} alt="" />
-                <img className="br-woman" src={`${ART}/proposal-woman.png`} alt="" />
-                <img className="br-leaf" src={`${ART}/foliage.png`} alt="" />
+                <img className="br-man" src={`${ART}/proposal-man.webp`} alt="" />
+                <img className="br-woman" src={`${ART}/proposal-woman.webp`} alt="" />
+                <img className="br-leaf" src={`${ART}/foliage.webp`} alt="" />
               </div>
               <aside className="br-aside">
                 <h2>It started with a yes.</h2>
@@ -323,11 +323,11 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
                   <h2>Cheers to us!</h2>
                 </div>
                 <div className="br-coco is-1">
-                  <img src={`${ART}/coconut-left.png`} alt="" />
+                  <img src={`${ART}/coconut-left.webp`} alt="" />
                   <span>{couple.left}</span>
                 </div>
                 <div className="br-coco is-2">
-                  <img src={`${ART}/coconut-right.png`} alt="" />
+                  <img src={`${ART}/coconut-right.webp`} alt="" />
                   <span>{couple.right}</span>
                 </div>
               </div>
@@ -345,8 +345,8 @@ export function BaliInvite({ fields, quiet = false, onReply }: {
                   <h2>Let&apos;s dance</h2>
                 </div>
                 <div className="br-pair">
-                  <img className="br-dm" src={`${ART}/dance-man.png`} alt="" />
-                  <img className="br-dw" src={`${ART}/dance-woman.png`} alt="" />
+                  <img className="br-dm" src={`${ART}/dance-man.webp`} alt="" />
+                  <img className="br-dw" src={`${ART}/dance-woman.webp`} alt="" />
                 </div>
               </div>
               <aside className="br-aside">

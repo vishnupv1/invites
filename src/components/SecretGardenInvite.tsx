@@ -268,8 +268,8 @@ export function SecretGardenInvite({ fields, quiet = false, onReply }: {
           </g>
         </svg>
         <section className="sg-hero">
-          <img className="sg-canopy" src={`${ART}/jasmine-vine.png`} alt="" />
-          <img className="sg-chandelier" src={`${ART}/chandelier.png`} alt="" />
+          <img className="sg-canopy" src={`${ART}/jasmine-vine.webp`} alt="" />
+          <img className="sg-chandelier" src={`${ART}/chandelier-hung.webp`} alt="" />
           <img className="sg-curtain is-left" src={`${ART}/curtain-left.webp`} alt="" />
           <img className="sg-curtain is-right" src={`${ART}/curtain-right.webp`} alt="" />
           <div className="sg-hero-inner">
@@ -311,7 +311,7 @@ export function SecretGardenInvite({ fields, quiet = false, onReply }: {
             <div className="sg-eyebrow">Where we say I do</div>
             <h2>The venue</h2>
             <div className="sg-venue">
-              <img className="sg-urn" src={`${ART}/urn-floral.webp`} alt="" />
+              <img className="sg-urn" src={`${ART}/urn-floral.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 262 / 391" }} />
               <h3>{fields.venue || "Royal Botanic Gardens, Kew"}</h3>
               <p>{fields.address || "Richmond, London"}</p>
               <a className="sg-action is-primary" href={maps} target="_blank" rel="noopener noreferrer">Get directions</a>
@@ -320,7 +320,7 @@ export function SecretGardenInvite({ fields, quiet = false, onReply }: {
           </div>
         </section>
 
-        <img className="sg-floral" src={`${ART}/floral-divider.webp`} alt="" />
+        <img className="sg-floral" src={`${ART}/floral-divider.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1400 / 240" }} />
 
         <section className="sg-section">
           <div className="sg-wrap">
@@ -346,7 +346,7 @@ export function SecretGardenInvite({ fields, quiet = false, onReply }: {
               <div className="sg-fan">
                 {photos.slice(0, 3).map((src) => (
                   <div className="sg-pol" key={src}>
-                    <img src={src} alt="" />
+                    <img src={src} alt="" loading="lazy" decoding="async" />
                   </div>
                 ))}
               </div>
@@ -374,7 +374,7 @@ export function SecretGardenInvite({ fields, quiet = false, onReply }: {
           <div className="sg-wrap">
             <div className="sg-eyebrow">Kindly reply{fields.rsvpBy ? ` by ${replyDate(fields.rsvpBy)}` : ""}</div>
             <div className="sg-journey" ref={carRef}>
-              <img className="sg-car" src={`${ART}/wedding-car.webp`} alt="" />
+              <img className="sg-car" src={`${ART}/wedding-car.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 603 / 948" }} />
             </div>
             <h2>Will you join us?</h2>
             {sent ? (

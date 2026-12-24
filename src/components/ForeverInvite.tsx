@@ -24,10 +24,11 @@ const BLOOMS = [
 ];
 
 function GardenBg({ name }: { name: string }) {
+  const loading = name === "opening" ? undefined : "lazy";
   return (
     <>
-      <img className="gf-bg is-mobile" src={`${ART}/m-${name}.webp`} alt="" />
-      <img className="gf-bg is-desk" src={`${ART}/d-${name}.webp`} alt="" />
+      <img className="gf-bg is-mobile" src={`${ART}/m-${name}.webp`} alt="" loading={loading} />
+      <img className="gf-bg is-desk" src={`${ART}/d-${name}.webp`} alt="" loading={loading} />
     </>
   );
 }
@@ -286,12 +287,12 @@ export function ForeverInvite({ fields, quiet = false, onReply }: {
             <h2>A love in bloom</h2>
             <div className="gf-wreaths">
               <div className="gf-wreath">
-                <img src={`${ART}/frame-lavender.webp`} alt="" />
+                <img src={`${ART}/frame-lavender.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 640 / 663" }} />
                 <strong>{couple.left}</strong>
               </div>
               {couple.right ? (
                 <div className="gf-wreath">
-                  <img src={`${ART}/frame-lavender.webp`} alt="" />
+                  <img src={`${ART}/frame-lavender.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 640 / 663" }} />
                   <strong>{couple.right}</strong>
                 </div>
               ) : null}
@@ -304,7 +305,7 @@ export function ForeverInvite({ fields, quiet = false, onReply }: {
         <section className="gf-scene" data-flower="rose">
           <GardenBg name="rose" />
           <div className="gf-panel gf-reveal">
-            <img className="gf-sprig is-rose" src={`${ART}/sprig-rose.webp`} alt="" />
+            <img className="gf-sprig is-rose" src={`${ART}/sprig-rose.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 320 / 287" }} />
             <p className="gf-kicker">Rose</p>
             <h2>Days of joy</h2>
             <div className="gf-cards">
@@ -324,7 +325,7 @@ export function ForeverInvite({ fields, quiet = false, onReply }: {
         <section className="gf-scene" data-flower="jasmine">
           <GardenBg name="jasmine" />
           <div className="gf-panel gf-reveal">
-            <img className="gf-sprig" src={`${ART}/sprig-jasmine.webp`} alt="" />
+            <img className="gf-sprig" src={`${ART}/sprig-jasmine.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 624 / 583" }} />
             <p className="gf-kicker">Jasmine</p>
             <h2>Our cherished memories</h2>
             {photos.length ? (
@@ -347,7 +348,7 @@ export function ForeverInvite({ fields, quiet = false, onReply }: {
         <section className="gf-scene" id="gf-join" data-flower="peony">
           <GardenBg name="peony" />
           <div className="gf-panel gf-reveal">
-            <img className="gf-sprig is-peony" src={`${ART}/sprig-peony.webp`} alt="" />
+            <img className="gf-sprig is-peony" src={`${ART}/sprig-peony.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 532 / 530" }} />
             <p className="gf-kicker">Peony</p>
             <h2>Until we say forever</h2>
             <div className="gf-clock" role="timer" aria-label="Countdown to the wedding">

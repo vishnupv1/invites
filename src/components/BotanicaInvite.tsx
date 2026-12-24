@@ -352,7 +352,7 @@ export function BotanicaInvite({
             <span className="bf-eq" />
             <span className="bf-eq" />
           </button>
-          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} loop onEnded={() => setMusic(false)} /> : null}
+          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} preload="none" loop onEnded={() => setMusic(false)} /> : null}
 
           <section className="bf-hero">
             <Atmosphere tall />

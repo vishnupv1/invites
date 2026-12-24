@@ -661,7 +661,7 @@ export function HeavenlyInvite({
               ))}
             </button>
           ) : null}
-          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} loop onEnded={() => setMusic(false)} /> : null}
+          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} preload="none" loop onEnded={() => setMusic(false)} /> : null}
 
           <nav className="hv-nav" aria-label="Invitation">
             <span className="hv-nav-brand">

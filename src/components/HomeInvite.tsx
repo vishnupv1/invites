@@ -312,7 +312,7 @@ export function HomeInvite({
         </section>
       ) : (
         <article className="hw-page">
-          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} onEnded={() => setPlaying(false)} /> : null}
+          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} preload="none" onEnded={() => setPlaying(false)} /> : null}
           <button type="button" className={playing ? "hw-music on" : "hw-music"} aria-label={playing ? "Pause music" : "Play music"} aria-pressed={playing} onClick={toggleMusic}>
             {[0, 1, 2, 3].map((index) => (
               <i key={index} style={playing ? { animationDuration: `${0.6 + index * 0.15}s`, animationDelay: `${index * 0.1}s` } : undefined} />

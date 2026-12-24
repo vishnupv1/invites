@@ -441,7 +441,7 @@ export function VivahInvite({
           {fields.audio ? (
             <>
               <MusicButton className="wd-music" playing={playing} onClick={toggleMusic} />
-              <audio ref={audioRef} src={assetUrl(fields.audio)} onEnded={() => setPlaying(false)} />
+              <audio ref={audioRef} src={assetUrl(fields.audio)} preload="none" onEnded={() => setPlaying(false)} />
             </>
           ) : null}
           <nav className="wd-nav" aria-label="Invitation">

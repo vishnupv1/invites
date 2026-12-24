@@ -182,8 +182,8 @@ function Names({ left, right }: { left: string; right: string }) {
 function Pair({ scene, ms, ratio, className, label }: { scene: string; ms: string; ratio: string; className?: string; label: string }) {
   return (
     <div className={`rt-pair ${className ?? ""}`} data-ms={ms} data-scene={scene} style={{ "--ratio": ratio } as CSSProperties}>
-      <img src={`${ART}/${scene}-frame-01.webp`} alt={label} />
-      <img src={`${ART}/${scene}-frame-02.webp`} alt="" aria-hidden="true" />
+      <img src={`${ART}/${scene}-frame-01.webp`} alt={label} loading={scene === "opening" ? undefined : "lazy"} />
+      <img src={`${ART}/${scene}-frame-02.webp`} alt="" aria-hidden="true" loading={scene === "opening" ? undefined : "lazy"} />
     </div>
   );
 }
@@ -493,14 +493,14 @@ export function RedThreadInvite({
 
               <section className="rt-section" id="rt-gallery">
                 <Chapter />
-                <img className="rt-scene-art rt-reveal" src={`${ART}/gallery-couple.webp`} alt="Bride and groom holding an ornate picture frame together" width="880" height="1100" />
+                <img className="rt-scene-art rt-reveal" src={`${ART}/gallery-couple.webp`} alt="Bride and groom holding an ornate picture frame together" width="880" height="1100" loading="lazy" decoding="async" />
                 <p className="rt-eyebrow">Little moments</p>
                 <h2 className="rt-script rt-reveal">Our moments</h2>
                 <Divider />
                 <div className="rt-shots rt-reveal">
                   {photos.map((src, index) => (
                     <figure key={src}>
-                      <img src={src} alt={`${names} photograph ${index + 1}`} />
+                      <img src={src} alt={`${names} photograph ${index + 1}`} loading="lazy" decoding="async" />
                     </figure>
                   ))}
                 </div>
@@ -509,7 +509,7 @@ export function RedThreadInvite({
 
               <section className="rt-section" id="rt-rsvp">
                 <Chapter />
-                <img className="rt-scene-art rt-postbox-art rt-reveal" src={`${ART}/rsvp-couple-postbox.webp`} alt="Groom carrying the bride as she posts a letter into a vintage red postbox" width="880" height="1100" />
+                <img className="rt-scene-art rt-postbox-art rt-reveal" src={`${ART}/rsvp-couple-postbox.webp`} alt="Groom carrying the bride as she posts a letter into a vintage red postbox" width="880" height="1100" loading="lazy" decoding="async" />
                 <h2 className="rt-script">Kindly reply</h2>
                 {deadline ? <p className="rt-eyebrow">By {deadline}</p> : null}
                 <p><em>We would love to celebrate with you.</em></p>

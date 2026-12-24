@@ -330,7 +330,7 @@ export function StarryFairytaleInvite({
         <div className="sf-side sf-side-l" />
         <div className="sf-side sf-side-r" />
         <div className="sf-card">
-          <img className="sf-flourish" src={`${ART}/flourish.webp`} alt="" />
+          <img className="sf-flourish" src={`${ART}/flourish.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1100 / 216" }} />
           <span className="sf-hosts">
             {hosts.map((line) => (
               <span key={line}>
@@ -344,7 +344,7 @@ export function StarryFairytaleInvite({
           <span className="sf-stamp">{longStamp(fields.date)}</span>
           <span className="sf-line">{clockLine(fields.time)}</span>
           <span className="sf-where">{where}</span>
-          <img className="sf-flourish" src={`${ART}/flourish.webp`} alt="" />
+          <img className="sf-flourish" src={`${ART}/flourish.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1100 / 216" }} />
         </div>
       </section>
 
@@ -447,7 +447,7 @@ export function StarryFairytaleInvite({
       {loop.length ? (
         <section className="sf-wishes" aria-label="Blessings and wishes">
           <div className="sf-wish-head">
-            <img className="sf-flourish" src={`${ART}/flourish.webp`} alt="" />
+            <img className="sf-flourish" src={`${ART}/flourish.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1100 / 216" }} />
             <h2 className="sf-gold">Blessings &amp; wishes</h2>
           </div>
           <div className="sf-marq-clip">

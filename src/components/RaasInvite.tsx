@@ -222,7 +222,7 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
             <div className="er-events">
               {programme.map((item, index) => (
                 <article className="er-card" key={`${item.title}-${index}`}>
-                  <img src={`${ART}/${index % 2 ? "floral.webp" : "divider.webp"}`} alt="" />
+                  <img src={`${ART}/${index % 2 ? "floral.webp" : "divider.webp"}`} alt="" loading="lazy" decoding="async" />
                   <p className="er-eyebrow">Celebration {String(index + 1).padStart(2, "0")}</p>
                   <h3>{item.title}</h3>
                   <p>{[item.kick, item.time, item.text].filter(Boolean).join(" · ")}</p>
@@ -230,12 +230,12 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
                 </article>
               ))}
             </div>
-            <img className="er-divider" src={`${ART}/divider.webp`} alt="" />
+            <img className="er-divider" src={`${ART}/divider.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1200 / 330" }} />
           </div>
         </section>
 
         <section className="er-section is-ivory er-center">
-          <img className="er-corner" src={`${ART}/corner.webp`} alt="" />
+          <img className="er-corner" src={`${ART}/corner.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 700 / 641" }} />
           <div className="er-reveal">
             <p className="er-eyebrow is-dark">Little moments</p>
             <h2>Our story, <em>in colors</em></h2>
@@ -251,7 +251,7 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
                   aria-label={src ? `View photo ${index + 1}` : "Photo placeholder"}
                   onClick={() => src && setPhoto(index)}
                 >
-                  {src ? <img src={src} alt="" /> : <span>✦</span>}
+                  {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <span>✦</span>}
                 </button>
               ))}
             </div>
@@ -264,7 +264,7 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
             <p className="er-eyebrow">Until our forever</p>
             <h2>Every moment <em>brings us closer</em></h2>
             <div className="er-ring">
-              <img src={`${ART}/ring.webp`} alt="" />
+              <img src={`${ART}/ring.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 714 / 700" }} />
               <div className="er-clock" role="timer" aria-label="Countdown to the wedding">
                 {["Days", "Hours", "Min", "Sec"].map((label, index) => (
                   <div key={label}>
@@ -296,16 +296,16 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
         </section>
 
         <section className="er-section is-sand er-center er-reply">
-          <img className="er-reply-feather" src={`${ART}/corner.webp`} alt="" />
+          <img className="er-reply-feather" src={`${ART}/corner.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 700 / 641" }} />
           <div className="er-reveal">
-            <img className="er-reply-mark" src={`${ART}/emblem.webp`} alt="" />
+            <img className="er-reply-mark" src={`${ART}/emblem.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 518 / 520" }} />
             <p className="er-eyebrow is-dark">A place at our celebration</p>
             <h2>Be part of <em>our story</em></h2>
             <p className="er-intro">Kindly let us know if you will celebrate with us.</p>
             <div className="er-rsvp">
               {sent ? (
                 <div className="er-thanks">
-                  <img src={`${ART}/emblem.webp`} alt="" />
+                  <img src={`${ART}/emblem.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 518 / 520" }} />
                   <h3>{attend === "yes" ? `We cannot wait to see you, ${name.trim()}.` : `Thank you for letting us know, ${name.trim()}.`}</h3>
                   <p>Your reply is with {couple.left}{couple.right ? ` and ${couple.right}` : ""}.</p>
                   <button className="er-btn" type="button" onClick={() => setSent(false)}>Edit response</button>
@@ -367,7 +367,7 @@ export function RaasInvite({ fields, quiet = false, onReply }: {
         </section>
 
         <footer className="er-foot er-center">
-          <img src={`${ART}/emblem.webp`} alt="" />
+          <img src={`${ART}/emblem.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 518 / 520" }} />
           <p className="er-eyebrow">Forever in every color</p>
           <h2>{couple.left}{couple.right ? <> <em>&</em> {couple.right}</> : null}</h2>
           <p>With love, gratitude, and the blessings of our families.</p>

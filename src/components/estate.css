@@ -113,8 +113,8 @@
   background-size: 100% 100%;
   pointer-events: none;
 }
-.pe-flap.is-upper { background-image: url("/estate/upper.png"); transform-origin: top center; z-index: 2; }
-.pe-flap.is-lower { background-image: url("/estate/lower.png"); transform-origin: bottom center; z-index: 1; }
+.pe-flap.is-upper { background-image: url("/estate/upper.webp"); transform-origin: top center; z-index: 2; }
+.pe-flap.is-lower { background-image: url("/estate/lower.webp"); transform-origin: bottom center; z-index: 1; }
 .pe-ribbon {
   z-index: 3;
   background-image: url("/estate/ribbon.webp");

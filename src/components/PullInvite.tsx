@@ -332,7 +332,7 @@ export function PullInvite({
               <span key={bar} className={music ? "pl-eq on" : "pl-eq"} style={music ? { animationDuration: `${0.6 + bar * 0.15}s`, animationDelay: `${bar * 0.1}s` } : undefined} />
             ))}
           </button>
-          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} loop /> : null}
+          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} preload="none" loop /> : null}
           <nav className="pl-nav" aria-label="Invitation">
             <a href="#events">EVENTS</a>
             <a href="#gallery">GALLERY</a>

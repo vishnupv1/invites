@@ -225,11 +225,11 @@ export function MarbleInvite({ fields, quiet = false, onReply }: {
             </p>
             <p className="mp-kicker">{stamp}</p>
           </div>
-          <img className="mp-corner" src={`${ART}/floral-corner.webp`} alt="" />
+          <img className="mp-corner" src={`${ART}/floral-corner.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1273 / 1002" }} />
         </section>
 
         <section className="mp-section mp-story">
-          <img className="mp-portrait mp-reveal" src={`${ART}/royal-portrait.webp`} alt="An artistic interpretation of a royal couple beneath a marble arch" />
+          <img className="mp-portrait mp-reveal" src={`${ART}/royal-portrait.webp`} alt="An artistic interpretation of a royal couple beneath a marble arch" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1115 / 558" }} />
           <div className="mp-reveal">
             <p className="mp-kicker">A love that inspired eternity</p>
             <h2>A story remembered in stone.</h2>
@@ -286,7 +286,7 @@ export function MarbleInvite({ fields, quiet = false, onReply }: {
             <p className="mp-kicker">Until our forever</p>
             <h2>Every moment brings us closer.</h2>
             <div className="mp-clock">
-              <img src={`${ART}/countdown-medallion.webp`} alt="" />
+              <img src={`${ART}/countdown-medallion.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1092 / 728" }} />
               <div className="mp-digits" role="timer" aria-label="Countdown to the wedding">
                 {["Days", "Hours", "Min", "Sec"].map((label, index) => (
                   <div key={label}>
@@ -304,7 +304,7 @@ export function MarbleInvite({ fields, quiet = false, onReply }: {
           <div className="mp-reveal">
             <p className="mp-kicker">The royal destination</p>
             <h2>Where forever begins.</h2>
-            <img className="mp-destination" src={`${ART}/taj-silhouette.webp`} alt="" />
+            <img className="mp-destination" src={`${ART}/taj-silhouette.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 966 / 644" }} />
             <div className="mp-panel">
               <p className="mp-kicker">We await your presence at</p>
               <h3>{fields.venue || "The wedding venue"}</h3>
@@ -321,13 +321,13 @@ export function MarbleInvite({ fields, quiet = false, onReply }: {
 
         <section className="mp-section mp-reply">
           <div className="mp-reveal">
-            <img className="mp-emblem" src={`${ART}/eternal-emblem.webp`} alt="" />
+            <img className="mp-emblem" src={`${ART}/eternal-emblem.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 312 / 208" }} />
             <p className="mp-kicker">Your presence, our joy</p>
             <h2>Kindly grace our celebration.</h2>
             <div className="mp-rsvp">
               {sent ? (
                 <div className="mp-thanks">
-                  <img src={`${ART}/eternal-emblem.webp`} alt="" />
+                  <img src={`${ART}/eternal-emblem.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 312 / 208" }} />
                   <h3>{attend === "yes" ? `With joy, ${name.trim()}.` : `Thank you, ${name.trim()}.`}</h3>
                   <p>{attend === "yes" ? `We look forward to celebrating with you.` : `Thank you for letting us know.`}</p>
                   <button className="mp-btn" type="button" onClick={() => setSent(false)}>Edit response</button>
@@ -389,7 +389,7 @@ export function MarbleInvite({ fields, quiet = false, onReply }: {
         </section>
 
         <footer className="mp-foot">
-          <img src={`${ART}/eternal-emblem.webp`} alt="" />
+          <img src={`${ART}/eternal-emblem.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 312 / 208" }} />
           <p className="mp-kicker">An eternal promise</p>
           <h2>
             {couple.left}

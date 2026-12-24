@@ -375,7 +375,7 @@ export function PeaceInvite({
               <span className="pc-eq" /><span className="pc-eq" /><span className="pc-eq" /><span className="pc-eq" />
             </button>
           ) : null}
-          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} loop onEnded={() => setMusic(false)} /> : null}
+          {fields.audio ? <audio ref={audioRef} src={assetUrl(fields.audio)} preload="none" loop onEnded={() => setMusic(false)} /> : null}
 
           <section className="pc-hero" ref={pageRef}>
             {Array.from({ length: desk ? 18 : 12 }, (_, index) => (

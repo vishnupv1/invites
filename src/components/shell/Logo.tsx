@@ -13,7 +13,7 @@ export function Logo({ to = "/", tone = "ink", linked = true, className = "" }: 
   const label = "InvitesReady";
   const inner = (
     <>
-      <img className="ir-logo-mark" src="/brand/logo-mark.png" alt="" />
+      <img className="ir-logo-mark" src="/brand/logo-mark.webp" alt="" />
       <span className="ir-logo-name">INVITES READY</span>
     </>
   );

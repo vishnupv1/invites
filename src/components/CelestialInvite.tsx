@@ -227,7 +227,7 @@ export function CelestialInvite({ fields, quiet = false, onReply }: {
                 </article>
               ))}
             </div>
-            <img className="cv-divider" src={`${ART}/divider.webp`} alt="" />
+            <img className="cv-divider" src={`${ART}/divider.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1000 / 338" }} />
           </div>
         </section>
 
@@ -246,7 +246,7 @@ export function CelestialInvite({ fields, quiet = false, onReply }: {
                   aria-label={src ? `View photo ${index + 1}` : "Photo placeholder"}
                   onClick={() => src && setPhoto(index)}
                 >
-                  {src ? <img src={src} alt="" /> : <span className="cv-placeholder">Your moment here ✦</span>}
+                  {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <span className="cv-placeholder">Your moment here ✦</span>}
                 </button>
               ))}
             </div>
@@ -259,7 +259,7 @@ export function CelestialInvite({ fields, quiet = false, onReply }: {
             <p className="cv-eyebrow">Until our stars align</p>
             <h2>The moments until forever</h2>
             <div className="cv-dial-wrap">
-              <img className="cv-dial" src={`${ART}/dial.webp`} alt="" />
+              <img className="cv-dial" src={`${ART}/dial.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 1088 / 1016" }} />
               <div className="cv-counter" role="timer" aria-label="Time until the wedding">
                 {["Days", "Hours", "Minutes", "Seconds"].map((label, index) => (
                   <div key={label}>
@@ -291,7 +291,7 @@ export function CelestialInvite({ fields, quiet = false, onReply }: {
         </section>
 
         <section className="cv-section cv-center">
-          <img className="cv-corner" src={`${ART}/corner.webp`} alt="" />
+          <img className="cv-corner" src={`${ART}/corner.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 446 / 480" }} />
           <div className="cv-reveal">
             <p className="cv-eyebrow">A place among our stars</p>
             <h2>Will you join our universe?</h2>
@@ -350,7 +350,7 @@ export function CelestialInvite({ fields, quiet = false, onReply }: {
 
         <footer className="cv-section cv-center cv-foot">
           <div className="cv-reveal is-in">
-            <img className="cv-emblem" src={`${ART}/emblem.webp`} alt="" />
+            <img className="cv-emblem" src={`${ART}/emblem.webp`} alt="" loading="lazy" decoding="async" style={{ aspectRatio: "auto 411 / 420" }} />
             <p className="cv-eyebrow">Forever, among the stars</p>
             <h2>{couple.left}{couple.right ? <> <span className="cv-gold">&</span> {couple.right}</> : null}</h2>
             <p className="cv-lead">Thank you for being part of our universe.</p>

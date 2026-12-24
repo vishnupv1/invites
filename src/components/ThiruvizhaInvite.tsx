@@ -575,7 +575,7 @@ export function ThiruvizhaInvite({
   return (
     <article className={entered ? "tv is-entered" : "tv"} data-theme={theme} data-motion={motion ? "on" : "off"} data-lang={lang}>
       <Decor />
-      {allowMusic && fields.audio ? <audio ref={audioRef} className="tv-audio" src={assetUrl(fields.audio)} loop onEnded={() => { playingRef.current = false; setPlaying(false); }} /> : null}
+      {allowMusic && fields.audio ? <audio ref={audioRef} className="tv-audio" src={assetUrl(fields.audio)} preload="none" loop onEnded={() => { playingRef.current = false; setPlaying(false); }} /> : null}
       {world}
       {entered ? null : (
         <section className={open ? "tv-gate is-open" : "tv-gate"}>
