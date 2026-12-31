@@ -7,6 +7,7 @@ import phrases from "../data/template-phrases.json" with { type: "json" };
 import { trackPageView } from "./analytics";
 import { generatedTemplateSeo } from "./template-seo.mjs";
 import { guideBySlug } from "./guides";
+import { blogBySlug, weddingBySlug } from "./blog";
 
 export const SITE = "https://invitesready.com";
 
@@ -73,6 +74,37 @@ function describe(pathname: string): Meta {
       index: true,
       image: HOME_IMAGE,
     };
+  }
+  if (pathname === "/blog") {
+    return {
+      title: SEO_PAGES["/blog"].title,
+      description: SEO_PAGES["/blog"].description,
+      index: true,
+      image: HOME_IMAGE,
+    };
+  }
+  const blogMatch = pathname.match(/^\/blog\/([^/]+)$/);
+  if (blogMatch) {
+    const post = blogBySlug(blogMatch[1]);
+    if (post) {
+      return {
+        title: post.seoTitle,
+        description: post.description,
+        index: post.index,
+        image: HOME_IMAGE,
+        canonical: post.path,
+      };
+    }
+    const place = weddingBySlug(blogMatch[1]);
+    if (place) {
+      return {
+        title: place.seoTitle,
+        description: place.description,
+        index: true,
+        image: HOME_IMAGE,
+        canonical: `/blog/${place.slug}`,
+      };
+    }
   }
   const guideMatch = pathname.match(/^\/guides\/([^/]+)$/);
   if (guideMatch) {

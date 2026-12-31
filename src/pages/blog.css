@@ -1,0 +1,129 @@
+.blog main {
+  width: min(980px, calc(100% - 32px));
+}
+
+.blog-kicker {
+  margin: 0 0 8px;
+  color: #6f635d;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+
+.blog-filters button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(92, 26, 34, 0.28);
+  border-radius: 999px;
+  background: #fffaf4;
+  color: #5c1a22;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.blog-filters button.is-on {
+  background: #5c1a22;
+  color: #fbf7f2;
+}
+
+.blog-table-wrap {
+  overflow-x: auto;
+  margin: 18px 0 28px;
+}
+
+.blog .legal-table {
+  min-width: 720px;
+}
+
+.blog .legal-table a {
+  font-weight: 700;
+}
+
+.blog-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 16px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-cards li {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid rgba(42, 31, 36, 0.12);
+  border-radius: 16px;
+  background: #fffaf4;
+}
+
+.blog-cards a {
+  font-weight: 700;
+}
+
+.blog-cards p {
+  margin: 8px 0 0;
+  color: #6f635d;
+  font-size: 14px;
+}
+
+.blog-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+
+.blog-facts div {
+  padding: 14px;
+  border-radius: 14px;
+  background: #fffaf4;
+  border: 1px solid rgba(42, 31, 36, 0.1);
+}
+
+.blog-facts dt {
+  color: #6f635d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blog-facts dd {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.blog-note {
+  color: #6f635d;
+  font-size: 14px;
+}
+
+.blog h3 {
+  margin: 22px 0 8px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.blog ol {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.blog ol li + li { margin-top: 8px; }
+
+@media (max-width: 720px) {
+  .blog-facts { grid-template-columns: 1fr 1fr; }
+}

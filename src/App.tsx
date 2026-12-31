@@ -32,6 +32,8 @@ const Occasions = page(() => import("./pages/Occasions").then((module) => module
 const Pricing = page(() => import("./pages/Pricing").then((module) => module.Pricing));
 const GuideArticle = page(() => import("./pages/Guides").then((module) => module.GuideArticle));
 const GuidesIndex = page(() => import("./pages/Guides").then((module) => module.GuidesIndex));
+const BlogArticle = page(() => import("./pages/Blog").then((module) => module.BlogArticle));
+const BlogIndex = page(() => import("./pages/Blog").then((module) => module.BlogIndex));
 const Contact = page(() => import("./pages/Legal").then((module) => module.Contact));
 const Privacy = page(() => import("./pages/Legal").then((module) => module.Privacy));
 const Refunds = page(() => import("./pages/Legal").then((module) => module.Refunds));
@@ -144,6 +146,8 @@ export default function App() {
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/guides" element={<GuidesIndex />} />
         <Route path="/guides/:slug" element={<GuideArticle />} />
+        <Route path="/blog" element={<BlogIndex />} />
+        <Route path="/blog/:slug" element={<BlogArticle />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/browse/:id?" element={<BrowsePage />} />
         <Route path="/unauthorized" element={<Unauthorized />} />

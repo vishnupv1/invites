@@ -1,0 +1,1350 @@
+{
+  "updated": "2026-12-31",
+  "sources": {
+    "census": "Census of India 2011, Table C-01, population by religious community. Shares are percentages of people in that state or union territory.",
+    "nfhs": "National Family Health Survey (NFHS-5), 2019-21. Indicator: women age 20-24 years married before age 18.",
+    "law": "Prohibition of Child Marriage Act, 2006. Minimum age is 18 for a bride and 21 for a groom. The 2021 bill to raise the bride's age to 21 lapsed."
+  },
+  "india": {
+    "hindu": 79.8,
+    "muslim": 14.23,
+    "christian": 2.3,
+    "sikh": 1.72,
+    "buddhist": 0.7,
+    "jain": 0.37,
+    "marriedBefore18": { "nfhs4": 26.8, "nfhs5": 23.3, "urban": 14.7, "rural": 27.0 },
+    "medianAgeWomen25to29": 19.7
+  },
+  "places": [
+    {
+      "id": "andhra-pradesh",
+      "slug": "weddings-in-andhra-pradesh",
+      "name": "Andhra Pradesh",
+      "kind": "state",
+      "region": "South",
+      "capital": "Amaravati",
+      "languages": ["Telugu", "Urdu", "English"],
+      "weddingNames": ["Pelli", "Kalyanam"],
+      "season": "November to February is the main wedding window. Many families also use summer muhurthams after exams.",
+      "attire": "The bride often wears a Kanchipuram or Dharmavaram silk saree. The groom wears a silk pancha or a sherwani, depending on the family.",
+      "food": "A wedding meal is usually a banana-leaf or buffet spread with rice, pappu, sambar, rasam, pickles, and sweets such as bobbatlu.",
+      "invitation": "Cards name both sets of parents, the couple, the muhurtham time, and the kalyana mandapam. Telugu and English often appear together.",
+      "ceremonies": ["Nischitartham (engagement)", "Snathakam", "Kashi Yatra", "Jeelakarra Bellam", "Talambralu", "Mangalya dharanam", "Saptapadi", "Appaginthalu"],
+      "religion": { "hindu": 90.93, "muslim": 7.33, "christian": 1.38, "sikh": 0.05, "note": "Census 2011 on present Andhra Pradesh after Telangana was separated. Residual Christian share is approximate." },
+      "marriedBefore18": { "nfhs4": 33.0, "nfhs5": 29.3, "urban": 21.7, "rural": 32.9 },
+      "seoTitle": "Andhra Pradesh Wedding Traditions and Data | InvitesReady",
+      "description": "Andhra Pradesh wedding rites, attire, season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "A Telugu pelli in Andhra Pradesh is built around a morning muhurtham, the tying of the mangalsutra, and a set of rites that families still keep even when the reception is modern.",
+      "sections": [
+        {
+          "heading": "How a Telugu wedding usually runs",
+          "paragraphs": [
+            "The engagement, nischitartham, fixes the match in front of both families. On the wedding day the groom may stage a mock departure for Kashi, and the bride's family brings him back. Jeelakarra bellam, cumin and jaggery placed on each other's heads, is the moment many guests wait for. Talambralu follows, with rice poured over the couple.",
+            "The mangalsutra is tied in the muhurtham, often in the morning. Saptapadi, the seven steps, and appaginthalu, the sending of the bride, close the ritual day. A reception may be the same evening or the next day, especially in Vijayawada, Visakhapatnam, and Tirupati."
+          ]
+        },
+        {
+          "heading": "State data that shapes the wedding calendar",
+          "paragraphs": [
+            "On Census 2011 figures for present-day Andhra Pradesh, about 90.93 percent of people were Hindu, 7.33 percent Muslim, and about 1.38 percent Christian. Hindu rites therefore set the public picture of a wedding, while nikah and church weddings remain common in their own communities.",
+            "NFHS-5 found that 29.3 percent of women aged 20 to 24 in Andhra Pradesh had married before 18, down from 33.0 percent in NFHS-4. The rural figure was 32.9 percent and the urban figure 21.7 percent. The state remains above the national NFHS-5 figure of 23.3 percent. The legal minimum is still 18 for a bride and 21 for a groom."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/template/jasmine", "Jasmine template"], ["/template/templebells", "Temple Bells template"]]
+    },
+    {
+      "id": "arunachal-pradesh",
+      "slug": "weddings-in-arunachal-pradesh",
+      "name": "Arunachal Pradesh",
+      "kind": "state",
+      "region": "Northeast",
+      "capital": "Itanagar",
+      "languages": ["English", "Hindi", "Nyishi", "Adi", "Apatani", "Monpa"],
+      "weddingNames": ["Tribe-specific names", "Nyida", "marriage feast"],
+      "season": "Winter, from November to February, is preferred in the valleys. Hill communities also marry around local festival calendars.",
+      "attire": "Dress follows the tribe: woven jackets and skirts, gale for Apatani women, and Buddhist robes or silk for Monpa ceremonies. Urban weddings often add a white gown or a saree.",
+      "food": "A feast may include rice, smoked meat, boiled greens, apong or local rice beer in some communities, and tea.",
+      "invitation": "Invitations are often bilingual, in English plus the community language, and name the clan or village as well as the couple.",
+      "ceremonies": ["Clan consent", "Bride-price negotiation in some tribes", "Community feast", "Buddhist blessing in Monpa areas", "Church wedding where the family is Christian"],
+      "religion": { "hindu": 29.04, "muslim": 1.95, "christian": 30.26, "sikh": 0.24, "buddhist": 11.77, "other": 26.2, "note": "Census 2011. Other religions and persuasions are a large share in Arunachal Pradesh." },
+      "marriedBefore18": { "nfhs4": 23.5, "nfhs5": 18.9, "urban": 16.7, "rural": 19.3 },
+      "seoTitle": "Arunachal Pradesh Wedding Traditions and Data | InvitesReady",
+      "description": "Arunachal Pradesh wedding customs by community, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "There is no single Arunachal wedding. Nyishi, Adi, Apatani, Galo, Monpa, and other communities each keep their own rules on clan, feast, and who may marry whom.",
+      "sections": [
+        {
+          "heading": "Community first, then the ceremony",
+          "paragraphs": [
+            "Many tribes still treat marriage as an alliance between clans. Elders settle the match, and some communities keep a bride-price in goods or cash. The public event is a feast that can last a day or more, with dance and the sharing of meat and rice.",
+            "Monpa communities in the west follow Tibetan Buddhist rites, with a lama's blessing. Christian families, especially in some eastern and central districts, hold a church wedding and a reception. Hindu rites appear among migrant and some local families in the towns."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011 recorded Christians at 30.26 percent, Hindus at 29.04 percent, Buddhists at 11.77 percent, and other religions and persuasions at 26.20 percent. A wedding page for Arunachal therefore cannot assume one ritual language.",
+            "NFHS-5 put marriage before 18 among women aged 20 to 24 at 18.9 percent, down from 23.5 percent in NFHS-4. The median age at first marriage for women aged 25 to 29 was 21.6 years in the state NFHS-5 report, above the national median of 19.7."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/northeast-indian-wedding-traditions", "Northeast wedding traditions"]]
+    },
+    {
+      "id": "assam",
+      "slug": "weddings-in-assam",
+      "name": "Assam",
+      "kind": "state",
+      "region": "Northeast",
+      "capital": "Dispur",
+      "languages": ["Assamese", "Bengali", "Bodo", "English"],
+      "weddingNames": ["Biya", "Biyah"],
+      "season": "November to February, outside the heaviest monsoon. Many Assamese Hindu weddings avoid the inauspicious months of the local calendar.",
+      "attire": "The bride often wears a mekhela chador in silk, sometimes muga or pat. The groom wears a dhoti and kurta, or a sherwani in town weddings.",
+      "food": "A biya meal may include rice, fish tenga, dal, pitika, and sweets. Muslim weddings in Assam often serve a meat-heavy feast.",
+      "invitation": "Assamese Hindu cards often name the joran and the biya as separate events. English and Assamese are both used.",
+      "ceremonies": ["Juron", "Tel-holudhi", "Nowani", "Biya", "Ashirvad"],
+      "religion": { "hindu": 61.47, "muslim": 34.22, "christian": 3.74, "sikh": 0.07, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 30.8, "nfhs5": 31.8, "urban": 22.3, "rural": 33.4 },
+      "seoTitle": "Assam Wedding Traditions and Data | InvitesReady",
+      "description": "Assamese biya rites, attire, season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "An Assamese Hindu biya is a sequence of turmeric, oil, and community rites, while a large share of weddings in the state follow Muslim nikah customs.",
+      "sections": [
+        {
+          "heading": "Juron, turmeric, and the biya",
+          "paragraphs": [
+            "Juron is the formal offering of clothes and ornaments to the bride. Tel-holudhi anoints the bride and groom with turmeric and oil, often on separate days. Nowani is a ritual bath. The biya itself includes the giving of the bride, hom, and the tying of the knot in Assamese Hindu custom.",
+            "Bodo, Mising, Karbi, and other communities keep their own marriage rites. In the Barak Valley, Bengali Hindu and Muslim weddings follow patterns closer to those of West Bengal and Bangladesh-border families."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 61.47 percent, Muslim 34.22 percent, Christian 3.74 percent. Assam is one of the states where a wedding guide has to cover both a Hindu biya and a nikah in equal seriousness.",
+            "NFHS-5: 31.8 percent of women aged 20 to 24 had married before 18, up from 30.8 percent in NFHS-4. Assam is one of four states where this figure rose. Rural prevalence was 33.4 percent."
+          ]
+        }
+      ],
+      "related": [["/nikah", "Nikah invitations"], ["/wedding", "Wedding invitations"], ["/blog/northeast-indian-wedding-traditions", "Northeast wedding traditions"]]
+    },
+    {
+      "id": "bihar",
+      "slug": "weddings-in-bihar",
+      "name": "Bihar",
+      "kind": "state",
+      "region": "East",
+      "capital": "Patna",
+      "languages": ["Hindi", "Maithili", "Bhojpuri", "Urdu", "English"],
+      "weddingNames": ["Vivah", "Shaadi", "Biyah"],
+      "season": "November to February, and around specific muhurat clusters. Summer weddings also happen after the harvest calendar in some districts.",
+      "attire": "The bride often wears a red or maroon saree or lehenga. The groom wears a sherwani or kurta with a safa. Maithil families may keep distinct ritual dress.",
+      "food": "A wedding feast often includes poori, kheer, dal, seasonal vegetables, and sweets. Maithil and Bhojpuri homes each have their own festive dishes.",
+      "invitation": "Cards name the tilak, the wedding, and the reception. Hindi is common; Maithili or Urdu may appear depending on the family.",
+      "ceremonies": ["Tilak", "Matkor", "Haldi", "Sindoor daan", "Kanyadaan", "Pheras", "Vidaai"],
+      "religion": { "hindu": 82.69, "muslim": 16.87, "christian": 0.12, "sikh": 0.02, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 42.5, "nfhs5": 40.8, "urban": 27.9, "rural": 43.4 },
+      "seoTitle": "Bihar Wedding Traditions and Data | InvitesReady",
+      "description": "Bihar wedding rites, attire, season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "A Bihar wedding is often a multi-day family gathering: tilak, matkor, the wedding night pheras, and a vidaai that the whole neighbourhood may attend.",
+      "sections": [
+        {
+          "heading": "From tilak to vidaai",
+          "paragraphs": [
+            "Tilak confirms the match. Matkor is the ritual digging of earth used in later rites. Haldi is held at both homes. On the wedding day the groom arrives with the baraat, kanyadaan is performed, sindoor is applied, and the couple takes pheras around the fire.",
+            "Maithil weddings in Mithila have their own song and ritual sequence, and Madhubani art still appears on courtyard walls. Muslim families in Bihar hold a nikah and a walima, often with the same emphasis on feeding a large guest list."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 82.69 percent, Muslim 16.87 percent. NFHS-5 found that 40.8 percent of women aged 20 to 24 had married before 18, the second-highest state figure after West Bengal. NFHS-4 was 42.5 percent. Rural prevalence was 43.4 percent.",
+            "The Bihar NFHS-5 report gives a median age at first marriage of 17.7 years for women aged 25 to 29, below the legal age for a bride. Any wedding note on Bihar has to keep that gap between custom, law, and the survey in view."
+          ]
+        }
+      ],
+      "related": [["/shaadi", "Shaadi invitations"], ["/nikah", "Nikah invitations"], ["/blog/marriage-age-by-state", "Marriage age by state"]]
+    },
+    {
+      "id": "chhattisgarh",
+      "slug": "weddings-in-chhattisgarh",
+      "name": "Chhattisgarh",
+      "kind": "state",
+      "region": "Central",
+      "capital": "Raipur",
+      "languages": ["Hindi", "Chhattisgarhi", "English"],
+      "weddingNames": ["Vivah", "Bihanv"],
+      "season": "November to February. Tribal communities also marry around local festival dates.",
+      "attire": "The bride may wear a saree in red or a regional weave. Gond and other tribal brides wear community dress and jewellery. The groom wears a kurta, dhoti, or sherwani.",
+      "food": "Rice is central. A feast may include dal, leafy greens, and sweets. Some tribal weddings serve meat and rice beer according to custom.",
+      "invitation": "Hindi cards are common. Village weddings may still rely on a spoken invitation carried by a relative.",
+      "ceremonies": ["Mayra", "Haldi", "Tel", "Mandap rites", "Pheras", "Vidaai"],
+      "religion": { "hindu": 93.25, "muslim": 2.02, "christian": 1.92, "sikh": 0.27, "note": "Census 2011. Other religions and persuasions were 1.94 percent." },
+      "marriedBefore18": { "nfhs4": 21.3, "nfhs5": 12.1, "urban": 8.1, "rural": 13.2 },
+      "seoTitle": "Chhattisgarh Wedding Traditions and Data | InvitesReady",
+      "description": "Chhattisgarh wedding rites, attire, season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Weddings in Chhattisgarh mix a Hindi-belt Hindu sequence with Gond, Halba, and other tribal marriage customs that still organise the village feast.",
+      "sections": [
+        {
+          "heading": "Town mandap and village rites",
+          "paragraphs": [
+            "In Raipur, Bilaspur, and Durg, a wedding often looks like a north-Indian shaadi: haldi, mehendi, the baraat, pheras, and a reception. Mayra, gifts from the maternal uncle, is an important family rite.",
+            "In Bastar and other tribal districts, marriage may involve clan rules, a community feast, and dress that is specific to the group. Christian weddings appear among some tribal families."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 93.25 percent, Muslim 2.02 percent, Christian 1.92 percent. NFHS-5: 12.1 percent of women aged 20 to 24 had married before 18, down from 21.3 percent in NFHS-4. That is one of the sharper drops in the country.",
+            "The Chhattisgarh NFHS-5 report gives a median age at first marriage of 20.3 years for women aged 25 to 29, above the national median of 19.7."
+          ]
+        }
+      ],
+      "related": [["/shaadi", "Shaadi invitations"], ["/blog/central-indian-wedding-traditions", "Central Indian wedding traditions"]]
+    },
+    {
+      "id": "goa",
+      "slug": "weddings-in-goa",
+      "name": "Goa",
+      "kind": "state",
+      "region": "West",
+      "capital": "Panaji",
+      "languages": ["Konkani", "English", "Marathi", "Hindi"],
+      "weddingNames": ["Lagna", "casamento", "wedding"],
+      "season": "November to February is peak season for both local and destination weddings. The monsoon months are quieter.",
+      "attire": "A Hindu bride may wear a saree in the local style, sometimes with a hol, the traditional Goan saree drape. A Catholic bride often wears a white gown. Destination weddings add resort dress codes.",
+      "food": "Goan wedding food may include fish curry, sorpotel, sannas, and bebinca at a Catholic feast, and a vegetarian or mixed Konkani meal at a Hindu wedding.",
+      "invitation": "Catholic cards often name the church and the reception separately. Hindu cards name the lagna muhurat. English is widely used.",
+      "ceremonies": ["Ros ceremony in some Catholic families", "Church wedding", "Hindu lagna and saptapadi", "Civil registration", "Reception"],
+      "religion": { "hindu": 66.08, "muslim": 8.33, "christian": 25.1, "sikh": 0.1, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 9.8, "nfhs5": 5.8, "urban": 7.7, "rural": 3.2 },
+      "seoTitle": "Goa Wedding Traditions and Data | InvitesReady",
+      "description": "Goan Hindu and Catholic wedding customs, destination season, Census religion shares, and NFHS-5 figures.",
+      "lede": "Goa holds two wedding cultures at once: Konkani Hindu lagnas and Catholic church weddings, plus a large destination-wedding trade on the coast.",
+      "sections": [
+        {
+          "heading": "Lagna, church, and the beach reception",
+          "paragraphs": [
+            "A Goan Hindu wedding follows Konkani rites, with the lagna muhurat, the exchange of garlands, and saptapadi. Some families still keep the hol saree for the bride. A Catholic wedding often includes a church ceremony, sometimes a ros or family blessing before it, and a reception with Goan food.",
+            "From November to February, hotels and villas host destination weddings for families from other states. Those events borrow the venue from Goa and the rituals from the couple's own community."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 66.08 percent, Christian 25.10 percent, Muslim 8.33 percent. NFHS-5: 5.8 percent of women aged 20 to 24 had married before 18, down from 9.8 percent. That is among the lowest state figures."
+          ]
+        }
+      ],
+      "related": [["/template/goa", "Goa template"], ["/wedding", "Wedding invitations"], ["/blog/destination-wedding-states", "Destination wedding states"]]
+    },
+    {
+      "id": "gujarat",
+      "slug": "weddings-in-gujarat",
+      "name": "Gujarat",
+      "kind": "state",
+      "region": "West",
+      "capital": "Gandhinagar",
+      "languages": ["Gujarati", "Hindi", "English"],
+      "weddingNames": ["Lagna", "Vivah"],
+      "season": "November to February, with many dates chosen from the Gujarati panchang. Some communities also marry in the months after Diwali.",
+      "attire": "The bride often wears a panetar or a gharchola, then a reception lehenga. The groom wears a kediyu or sherwani with a paghdi.",
+      "food": "A Gujarati wedding meal is often vegetarian: dal, kadhi, shaak, rotli, rice, farsan, and sweets such as mohanthal or jalebi.",
+      "invitation": "Gujarati cards name the lagna, the reception, and often the garba night. English is added for guests outside the community.",
+      "ceremonies": ["Gol dhana or engagement", "Pithi", "Garba", "Jaan", "Hasta melap", "Mangal pheras", "Vidaai"],
+      "religion": { "hindu": 88.57, "muslim": 9.67, "christian": 0.52, "sikh": 0.1, "jain": 0.96, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 24.9, "nfhs5": 21.8, "urban": 14.2, "rural": 26.9 },
+      "seoTitle": "Gujarat Wedding Traditions and Data | InvitesReady",
+      "description": "Gujarati lagna rites, panetar, garba, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "A Gujarati lagna is known for pithi, garba, the jaan, and pheras, with Jain and Hindu families sharing much of the public celebration.",
+      "sections": [
+        {
+          "heading": "Pithi, garba, and pheras",
+          "paragraphs": [
+            "Pithi is the turmeric rite. Garba nights gather both families before the wedding. On the lagna day the jaan arrives, hasta melap joins the couple's hands, and the mangal pheras are taken around the fire. The bride may wear a panetar gifted by her mama.",
+            "Jain weddings in Gujarat keep a similar social calendar with rites that follow Jain practice. Muslim weddings in Ahmedabad, Surat, and other cities follow nikah and walima customs. Kutchi and Kathiawadi families add regional dress and songs."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 88.57 percent, Muslim 9.67 percent, Jain 0.96 percent. Gujarat has one of the larger Jain shares in India, which shows up in wedding food and ritual.",
+            "NFHS-5: 21.8 percent of women aged 20 to 24 had married before 18, down from 24.9 percent. Rural prevalence was 26.9 percent."
+          ]
+        }
+      ],
+      "related": [["/template/raas", "Raas template"], ["/shaadi", "Shaadi invitations"], ["/wedding", "Wedding invitations"]]
+    },
+    {
+      "id": "haryana",
+      "slug": "weddings-in-haryana",
+      "name": "Haryana",
+      "kind": "state",
+      "region": "North",
+      "capital": "Chandigarh",
+      "languages": ["Hindi", "Haryanvi", "Punjabi", "English"],
+      "weddingNames": ["Shaadi", "Byah"],
+      "season": "November to February. Many families book banquet halls in Gurugram, Faridabad, and the NCR belt.",
+      "attire": "The bride often wears a lehenga. The groom wears a sherwani and safa. Village weddings may keep a dhoti-kurta for some rites.",
+      "food": "A Haryana wedding meal may include dairy-rich dishes, paneer, dal, roti, and sweets. Banquet menus in NCR are often multi-cuisine.",
+      "invitation": "Cards list the sagai, haldi, wedding, and reception. Hindi and English are both common.",
+      "ceremonies": ["Sagai", "Bhaat", "Haldi", "Mehendi", "Baraat", "Pheras", "Vidaai"],
+      "religion": { "hindu": 87.46, "muslim": 7.03, "christian": 0.2, "sikh": 4.91, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 19.4, "nfhs5": 12.5, "urban": 9.9, "rural": 13.7 },
+      "seoTitle": "Haryana Wedding Traditions and Data | InvitesReady",
+      "description": "Haryana wedding rites, NCR banquet season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "A Haryana wedding often combines a village or small-town ritual sequence with the banquet-hall scale of the National Capital Region.",
+      "sections": [
+        {
+          "heading": "Bhaat, baraat, and pheras",
+          "paragraphs": [
+            "Bhaat, gifts from the maternal family, is a marked event. Haldi and mehendi follow. The baraat arrives with music, the couple takes pheras, and vidaai closes the ritual. In Gurugram and Faridabad the same rites are often compressed into a hotel weekend.",
+            "Sikh families, especially closer to Punjab, may hold an Anand Karaj. Muslim weddings follow nikah customs. The public style of many Hindu weddings is close to Delhi and western Uttar Pradesh."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 87.46 percent, Muslim 7.03 percent, Sikh 4.91 percent. NFHS-5: 12.5 percent of women aged 20 to 24 had married before 18, down from 19.4 percent in NFHS-4."
+          ]
+        }
+      ],
+      "related": [["/shaadi", "Shaadi invitations"], ["/blog/north-indian-wedding-traditions", "North Indian wedding traditions"]]
+    },
+    {
+      "id": "himachal-pradesh",
+      "slug": "weddings-in-himachal-pradesh",
+      "name": "Himachal Pradesh",
+      "kind": "state",
+      "region": "North",
+      "capital": "Shimla",
+      "languages": ["Hindi", "Pahari", "English"],
+      "weddingNames": ["Byah", "Shaadi"],
+      "season": "April to June and October to November suit hill venues. Winter weddings happen, but snow can close roads.",
+      "attire": "The bride may wear a traditional Himachali dress with a dhatu, or a lehenga. The groom wears a sherwani or a local coat and cap.",
+      "food": "A Pahari feast may include madra, rice, dal, and meat dishes in non-vegetarian homes. Town weddings often use a north-Indian banquet menu.",
+      "invitation": "Cards name the village or town, the wedding, and sometimes a reception in Shimla, Dharamshala, or Chandigarh.",
+      "ceremonies": ["Sagai", "Haldi", "Dev puja in some families", "Baraat", "Pheras", "Reception"],
+      "religion": { "hindu": 95.17, "muslim": 2.18, "christian": 0.18, "sikh": 1.16, "buddhist": 1.15, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 8.6, "nfhs5": 5.4, "urban": 7.2, "rural": 5.1 },
+      "seoTitle": "Himachal Pradesh Wedding Traditions and Data | InvitesReady",
+      "description": "Himachali wedding customs, hill season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Himachal weddings follow Pahari Hindu custom in the villages and have also become a hill-station destination for couples from the plains.",
+      "sections": [
+        {
+          "heading": "Village rites and hill venues",
+          "paragraphs": [
+            "In many Pahari families the wedding includes worship of the kuldevta or village deity, songs, and a feast for the village. Dress and jewellery change from Kangra to Kinnaur to Shimla hills.",
+            "Buddhist communities in Lahaul-Spiti and Kinnaur keep their own marriage rites. Destination weddings in Shimla, Kasauli, and nearby hills use the landscape and often import a plains-style sangeet and reception."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 95.17 percent, one of the highest Hindu shares among states. Muslim 2.18 percent, Sikh 1.16 percent, Buddhist 1.15 percent.",
+            "NFHS-5: 5.4 percent of women aged 20 to 24 had married before 18, down from 8.6 percent. That is among the lowest state figures."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/destination-wedding-states", "Destination wedding states"]]
+    },
+    {
+      "id": "jharkhand",
+      "slug": "weddings-in-jharkhand",
+      "name": "Jharkhand",
+      "kind": "state",
+      "region": "East",
+      "capital": "Ranchi",
+      "languages": ["Hindi", "Santali", "Nagpuri", "Urdu", "English"],
+      "weddingNames": ["Shaadi", "Bapla in some tribal languages"],
+      "season": "November to February. Tribal weddings also follow community calendars after harvest.",
+      "attire": "Hindu brides often wear a saree or lehenga. Santhal, Munda, Oraon, and Ho brides wear community dress. Grooms wear a kurta, dhoti, or sherwani.",
+      "food": "Rice is central. A feast may include dal, saag, and meat in many tribal and non-vegetarian homes.",
+      "invitation": "Hindi cards are common in towns. Village invitations may be spoken. Church weddings name the parish.",
+      "ceremonies": ["Haldi", "Madwa", "Pheras in Hindu families", "Community feast in tribal weddings", "Church wedding where the family is Christian"],
+      "religion": { "hindu": 67.83, "muslim": 14.53, "christian": 4.3, "sikh": 0.22, "other": 12.84, "note": "Census 2011. Other religions and persuasions include many Sarna and related traditions." },
+      "marriedBefore18": { "nfhs4": 37.9, "nfhs5": 32.2, "urban": 19.4, "rural": 36.1 },
+      "seoTitle": "Jharkhand Wedding Traditions and Data | InvitesReady",
+      "description": "Jharkhand wedding customs, tribal and Hindu rites, Census religion shares, and NFHS-5 figures.",
+      "lede": "Jharkhand weddings range from a Hindi-belt shaadi in Ranchi and Jamshedpur to Santhal, Munda, Oraon, and Ho marriage feasts in the villages.",
+      "sections": [
+        {
+          "heading": "More than one marriage custom",
+          "paragraphs": [
+            "Town Hindu weddings follow haldi, the madwa or mandap, pheras, and vidaai. Muslim families hold a nikah. Christian weddings, including among some tribal communities, centre on the church.",
+            "Sarna and related traditions, counted under other religions in the Census, keep marriage rites tied to the sacred grove and the community. Those weddings are not a variant of a north-Indian pheras ceremony."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 67.83 percent, Muslim 14.53 percent, Christian 4.30 percent, other religions and persuasions 12.84 percent.",
+            "NFHS-5: 32.2 percent of women aged 20 to 24 had married before 18, down from 37.9 percent. Rural prevalence was 36.1 percent."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/east-indian-wedding-traditions", "East Indian wedding traditions"]]
+    },
+    {
+      "id": "karnataka",
+      "slug": "weddings-in-karnataka",
+      "name": "Karnataka",
+      "kind": "state",
+      "region": "South",
+      "capital": "Bengaluru",
+      "languages": ["Kannada", "English", "Tulu", "Konkani", "Urdu"],
+      "weddingNames": ["Maduve", "Lagna"],
+      "season": "November to February in most of the state. Coastal Karnataka also uses dates outside the monsoon.",
+      "attire": "The bride often wears a silk saree, including Mysore silk. Kodava brides wear a distinct Kodagu style. The groom wears a peta and panche, or a sherwani.",
+      "food": "A Kannada wedding meal may be served on a banana leaf: rice, sambar, kosambari, palya, and sweets such as holige or mysore pak.",
+      "invitation": "Kannada and English cards name the muhurtham and the kalyana mantapa. Bengaluru invitations are often bilingual.",
+      "ceremonies": ["Nischitartha", "Kashi Yatre", "Dhare", "Mangalya dharane", "Saptapadi", "Oonjal in some families"],
+      "religion": { "hindu": 84.0, "muslim": 12.92, "christian": 1.87, "sikh": 0.05, "jain": 0.72, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 21.4, "nfhs5": 21.3, "urban": 16.1, "rural": 24.7 },
+      "seoTitle": "Karnataka Wedding Traditions and Data | InvitesReady",
+      "description": "Kannada maduve rites, attire, season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "A Kannada maduve turns on dhare, the giving of the bride, and the tying of the mangalya, with coastal, Kodava, and Bengaluru styles sitting on top of that core.",
+      "sections": [
+        {
+          "heading": "Dhare and the muhurtham",
+          "paragraphs": [
+            "After the engagement, the wedding morning often includes Kashi Yatre, then dhare, where the bride's family pours water over the joined hands. The mangalya is tied in the muhurtham. Saptapadi follows. An evening reception is common in Bengaluru, Mysuru, and Mangaluru.",
+            "Kodava weddings in Kodagu have their own dress, songs, and clan customs. Tulu and Konkani families on the coast keep distinct rites. Muslim weddings in Bengaluru and the north of the state follow nikah and walima."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 84.00 percent, Muslim 12.92 percent, Christian 1.87 percent, Jain 0.72 percent.",
+            "NFHS-5: 21.3 percent of women aged 20 to 24 had married before 18, almost unchanged from 21.4 percent in NFHS-4. Karnataka is one of the few southern states where the figure barely moved."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/template/deepam", "Deepam template"], ["/blog/south-indian-wedding-traditions", "South Indian wedding traditions"]]
+    },
+    {
+      "id": "kerala",
+      "slug": "weddings-in-kerala",
+      "name": "Kerala",
+      "kind": "state",
+      "region": "South",
+      "capital": "Thiruvananthapuram",
+      "languages": ["Malayalam", "English"],
+      "weddingNames": ["Kalyanam", "Vivaham", "nikah", "church wedding"],
+      "season": "December to February is the main window. Many Hindu weddings are held in the morning and finish before noon.",
+      "attire": "A Hindu bride often wears a cream or gold kasavu saree. A Christian bride may wear a white saree or gown and receive the manthrakodi. Muslim brides wear festive dress for the nikah and reception.",
+      "food": "The sadya, a vegetarian feast on a banana leaf, is the classic Hindu wedding meal. Christian and Muslim receptions serve biryani, meat dishes, and payasam according to the family.",
+      "invitation": "Malayalam and English cards name the muhurtham, the church, or the nikah. Guest lists are often large, and a printed or digital card is expected.",
+      "ceremonies": ["Nischayam", "Muhurtham and thaali", "Sadya", "Church wedding and manthrakodi", "Nikah and reception"],
+      "religion": { "hindu": 54.73, "muslim": 26.56, "christian": 18.38, "sikh": 0.01, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 7.6, "nfhs5": 6.3, "urban": 4.1, "rural": 8.2 },
+      "seoTitle": "Kerala Wedding Traditions and Data | InvitesReady",
+      "description": "Kerala Hindu, Christian, and Muslim wedding customs, sadya, Census religion shares, and NFHS-5 figures.",
+      "lede": "Kerala has three large wedding traditions side by side: a short Hindu muhurtham, a Christian church wedding, and a Muslim nikah, each with its own dress and meal.",
+      "sections": [
+        {
+          "heading": "Three wedding calendars in one state",
+          "paragraphs": [
+            "A Malayali Hindu wedding is often compact. The thaali is tied in the muhurtham, the couple is blessed, and guests sit for the sadya. Nair, Namboothiri, Ezhava, and other communities keep different details, but the morning timing is widely shared.",
+            "A Syrian Christian wedding centres on the church, the crowning or blessing according to the denomination, and the manthrakodi, the saree gifted by the groom's family. A Mappila nikah is followed by a reception that can be as large as any Hindu wedding in the state."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 54.73 percent, Muslim 26.56 percent, Christian 18.38 percent. Kerala is the clearest example of why a single 'Indian wedding' template does not fit every family.",
+            "NFHS-5: 6.3 percent of women aged 20 to 24 had married before 18, down from 7.6 percent. Urban prevalence was 4.1 percent. Kerala is among the lowest states on this measure."
+          ]
+        }
+      ],
+      "related": [["/template/backwater", "Backwater template"], ["/nikah", "Nikah invitations"], ["/wedding", "Wedding invitations"]]
+    },
+    {
+      "id": "madhya-pradesh",
+      "slug": "weddings-in-madhya-pradesh",
+      "name": "Madhya Pradesh",
+      "kind": "state",
+      "region": "Central",
+      "capital": "Bhopal",
+      "languages": ["Hindi", "Malvi", "Bundeli", "English"],
+      "weddingNames": ["Shaadi", "Vivah"],
+      "season": "November to February. Palace and heritage venues in Gwalior, Orchha, and Khajuraho also draw destination weddings.",
+      "attire": "The bride often wears a lehenga or saree. The groom wears a sherwani and safa. Tribal communities in the south and east keep their own dress.",
+      "food": "A wedding meal may include dal bafla in Malwa, poori, sweets, and a banquet spread in the cities.",
+      "invitation": "Hindi and English cards list the tilak, sangeet, wedding, and reception.",
+      "ceremonies": ["Tilak", "Haldi", "Sangeet", "Baraat", "Pheras", "Vidaai"],
+      "religion": { "hindu": 90.89, "muslim": 6.57, "christian": 0.29, "sikh": 0.21, "jain": 0.78, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 32.4, "nfhs5": 23.1, "urban": 13.0, "rural": 26.6 },
+      "seoTitle": "Madhya Pradesh Wedding Traditions and Data | InvitesReady",
+      "description": "Madhya Pradesh wedding rites, heritage venues, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Madhya Pradesh weddings follow a north-central Hindu sequence in the cities, with Malwi, Bundeli, and tribal customs still shaping the feast and the songs.",
+      "sections": [
+        {
+          "heading": "City shaadi and regional custom",
+          "paragraphs": [
+            "In Bhopal, Indore, and Jabalpur a wedding often includes tilak, haldi, sangeet, the baraat, pheras, and a reception. Indore and Malwa families may serve dal bafla as a point of pride.",
+            "Gond and other tribal weddings in the state keep community rites. Jain families add their own ritual calendar. Heritage hotels have made parts of the state a destination for couples from other regions."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 90.89 percent, Muslim 6.57 percent, Jain 0.78 percent.",
+            "NFHS-5: 23.1 percent of women aged 20 to 24 had married before 18, down from 32.4 percent in NFHS-4. The drop of more than nine points is one of the largest among major states."
+          ]
+        }
+      ],
+      "related": [["/template/palace", "Palace template"], ["/shaadi", "Shaadi invitations"], ["/blog/central-indian-wedding-traditions", "Central Indian wedding traditions"]]
+    },
+    {
+      "id": "maharashtra",
+      "slug": "weddings-in-maharashtra",
+      "name": "Maharashtra",
+      "kind": "state",
+      "region": "West",
+      "capital": "Mumbai",
+      "languages": ["Marathi", "Hindi", "English", "Urdu"],
+      "weddingNames": ["Lagna", "Vivah"],
+      "season": "November to February. Mumbai and Pune also host weddings through the rest of the dry season.",
+      "attire": "The bride may wear a nauvari saree for the rites and a reception saree or lehenga later. The groom wears a dhoti-kurta with a pheta, or a sherwani.",
+      "food": "A Maharashtrian wedding meal may include puran poli, usal, bhakri or poli, rice, and sweets. Mumbai receptions are often multi-cuisine.",
+      "invitation": "Marathi and English cards name the sakhar puda, the lagna, and the reception. The antarpat and mangalashtaka times matter to guests.",
+      "ceremonies": ["Sakhar puda", "Kelvan", "Haldi", "Antarpat", "Mangalashtaka", "Saptapadi", "Reception"],
+      "religion": { "hindu": 79.83, "muslim": 11.54, "christian": 0.96, "sikh": 0.2, "buddhist": 5.81, "jain": 1.25, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 26.3, "nfhs5": 21.9, "urban": 15.7, "rural": 27.6 },
+      "seoTitle": "Maharashtra Wedding Traditions and Data | InvitesReady",
+      "description": "Marathi lagna rites, nauvari, mangalashtaka, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "A Marathi lagna is marked by the antarpat cloth, the mangalashtaka verses, and saptapadi, with Mumbai and Pune adding a large reception culture.",
+      "sections": [
+        {
+          "heading": "Antarpat and mangalashtaka",
+          "paragraphs": [
+            "Sakhar puda is the engagement, often with sugar exchanged as a sign of the match. Kelvan is a meal hosted for the bride or groom. On the wedding day the antarpat is held between the couple until the auspicious moment, then dropped as the mangalashtaka is sung. Saptapadi follows.",
+            "Maharashtra also has a large Buddhist population, many of them following Ambedkarite Buddhist practice, and Jain, Muslim, and Christian communities with their own weddings. Konkani families on the coast keep a related but distinct lagna."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 79.83 percent, Muslim 11.54 percent, Buddhist 5.81 percent, Jain 1.25 percent.",
+            "NFHS-5: 21.9 percent of women aged 20 to 24 had married before 18, down from 26.3 percent. The Maharashtra NFHS-5 report gives a median age at first marriage of 20.1 years for women aged 25 to 29."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/template/lotus", "Lotus template"], ["/blog/west-indian-wedding-traditions", "West Indian wedding traditions"]]
+    },
+    {
+      "id": "manipur",
+      "slug": "weddings-in-manipur",
+      "name": "Manipur",
+      "kind": "state",
+      "region": "Northeast",
+      "capital": "Imphal",
+      "languages": ["Meitei", "English", "Hindi"],
+      "weddingNames": ["Luhongba", "wedding"],
+      "season": "November to March is the usual dry-season window.",
+      "attire": "A Meitei bride may wear a phanek and innaphi. Hill-tribe brides wear community dress. Church weddings often add a white gown.",
+      "food": "A feast may include rice, eromba, fish, and local sweets. Community weddings feed a large gathering.",
+      "invitation": "Invitations name the luhongba or the church, and often the locality in Imphal or the hill district.",
+      "ceremonies": ["Heijingpot in some Meitei families", "Luhongba", "Church wedding in hill communities", "Reception"],
+      "religion": { "hindu": 41.39, "muslim": 8.4, "christian": 41.29, "sikh": 0.05, "other": 8.19, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 13.7, "nfhs5": 16.3, "urban": 14.2, "rural": 17.6 },
+      "seoTitle": "Manipur Wedding Traditions and Data | InvitesReady",
+      "description": "Meitei luhongba and hill-community wedding customs, Census religion shares, and NFHS-5 figures.",
+      "lede": "Manipur's weddings split between Meitei Hindu luhongba in the valley and Christian church weddings in many hill communities.",
+      "sections": [
+        {
+          "heading": "Valley and hills",
+          "paragraphs": [
+            "A Meitei luhongba includes ritual offerings, the joining of the couple, and a feast. Dress and jewellery are specific to Meitei custom. Pangal Muslim families in the state hold a nikah.",
+            "Naga and Kuki-Zo communities, many of them Christian, centre the wedding on the church and a community meal. Clan rules still matter in who may marry."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 41.39 percent, Christian 41.29 percent, Muslim 8.40 percent, other religions 8.19 percent.",
+            "NFHS-5: 16.3 percent of women aged 20 to 24 had married before 18, up from 13.7 percent in NFHS-4. Manipur is one of four states where this figure rose."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/northeast-indian-wedding-traditions", "Northeast wedding traditions"]]
+    },
+    {
+      "id": "meghalaya",
+      "slug": "weddings-in-meghalaya",
+      "name": "Meghalaya",
+      "kind": "state",
+      "region": "Northeast",
+      "capital": "Shillong",
+      "languages": ["Khasi", "Garo", "English", "Pnar"],
+      "weddingNames": ["Khasi and Garo marriage rites", "church wedding"],
+      "season": "The dry months from November to March. Shillong also hosts destination weddings.",
+      "attire": "Khasi brides wear the jainsem or dhara. Garo brides wear the dakmanda. Church weddings often add a white gown.",
+      "food": "A feast may include rice, meat, and local dishes. Community weddings feed the clan and the neighbourhood.",
+      "invitation": "English is widely used, often with Khasi or Garo. Cards name the church and the reception.",
+      "ceremonies": ["Clan consent", "Church wedding", "Community feast", "Matrilineal household rites in Khasi families"],
+      "religion": { "hindu": 11.53, "muslim": 4.4, "christian": 74.59, "sikh": 0.1, "other": 8.71, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 16.9, "nfhs5": 16.9, "urban": 9.1, "rural": 19.1 },
+      "seoTitle": "Meghalaya Wedding Traditions and Data | InvitesReady",
+      "description": "Khasi and Garo wedding customs, matrilineal practice, Census religion shares, and NFHS-5 figures.",
+      "lede": "Meghalaya is one of the few places in India where Khasi custom is matrilineal: lineage and often the household follow the mother's line, and the youngest daughter inherits.",
+      "sections": [
+        {
+          "heading": "Matrilineal custom and the church",
+          "paragraphs": [
+            "In Khasi custom the groom often moves to the bride's household, or the couple sets up with her family. The youngest daughter, the ka khadduh, traditionally keeps the ancestral home. Garo custom is also matrilineal, with its own clan rules.",
+            "Most weddings today include a Christian church ceremony, because Census 2011 recorded Christians at 74.59 percent. Indigenous faith communities still keep older marriage rites."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Christian 74.59 percent, Hindu 11.53 percent, other religions 8.71 percent, Muslim 4.40 percent.",
+            "NFHS-5: 16.9 percent of women aged 20 to 24 had married before 18, unchanged from NFHS-4."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/northeast-indian-wedding-traditions", "Northeast wedding traditions"]]
+    },
+    {
+      "id": "mizoram",
+      "slug": "weddings-in-mizoram",
+      "name": "Mizoram",
+      "kind": "state",
+      "region": "Northeast",
+      "capital": "Aizawl",
+      "languages": ["Mizo", "English"],
+      "weddingNames": ["Mizo marriage", "inneih"],
+      "season": "November to March, outside the monsoon.",
+      "attire": "The bride may wear a puan and a white gown for church. The groom wears a suit or traditional cloth.",
+      "food": "A wedding feast feeds the church community, with rice, meat, and tea.",
+      "invitation": "Mizo and English cards name the church, the time, and the feast.",
+      "ceremonies": ["Family consent", "Church wedding", "Community feast"],
+      "religion": { "hindu": 2.75, "muslim": 1.35, "christian": 87.16, "sikh": 0.03, "buddhist": 8.51, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 10.9, "nfhs5": 8.0, "urban": 3.2, "rural": 14.0 },
+      "seoTitle": "Mizoram Wedding Traditions and Data | InvitesReady",
+      "description": "Mizo Christian wedding customs, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "A Mizo wedding is usually a church ceremony followed by a community feast, in a state where Census 2011 recorded Christians at 87.16 percent.",
+      "sections": [
+        {
+          "heading": "Church and community",
+          "paragraphs": [
+            "The couple is married in church, then the families host a meal for relatives and the congregation. Mizo custom historically included a bride-price negotiated between families; practice today varies by church and household.",
+            "Buddhist Chakma and other communities keep their own rites. The public wedding culture of Aizawl is still shaped by the church calendar."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Christian 87.16 percent, Buddhist 8.51 percent, Hindu 2.75 percent.",
+            "NFHS-5: 8.0 percent of women aged 20 to 24 had married before 18, down from 10.9 percent. Urban prevalence was 3.2 percent; rural was 14.0 percent."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/christian-wedding-traditions-in-india", "Christian wedding traditions"]]
+    },
+    {
+      "id": "nagaland",
+      "slug": "weddings-in-nagaland",
+      "name": "Nagaland",
+      "kind": "state",
+      "region": "Northeast",
+      "capital": "Kohima",
+      "languages": ["English", "Nagamese", "Ao", "Angami", "Sumi", "Lotha"],
+      "weddingNames": ["Tribe-specific marriage", "church wedding"],
+      "season": "November to March. December also brings the Hornbill Festival, which is cultural rather than a wedding season.",
+      "attire": "Dress follows the tribe: shawls, skirts, and jewellery specific to Ao, Angami, Sumi, Lotha, and other Naga communities. Church weddings add a gown or suit.",
+      "food": "A feast feeds the village or the church community, with rice, meat, and local dishes.",
+      "invitation": "English is the usual written language, with the tribe and village named.",
+      "ceremonies": ["Clan consent", "Church wedding", "Village feast"],
+      "religion": { "hindu": 8.75, "muslim": 2.47, "christian": 87.93, "sikh": 0.1, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 13.4, "nfhs5": 5.6, "urban": 2.4, "rural": 7.3 },
+      "seoTitle": "Nagaland Wedding Traditions and Data | InvitesReady",
+      "description": "Naga wedding customs by tribe, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Naga weddings are tribal before they are anything else: clan rules, a church ceremony, and a feast that the village treats as a public event.",
+      "sections": [
+        {
+          "heading": "Tribe, church, and feast",
+          "paragraphs": [
+            "Each Naga tribe has its own marriage rules, shawl patterns, and songs. A match that crosses clan lines may need elder consent. The church wedding is now the usual public rite, followed by a meal that can include the whole village.",
+            "Kohima and Dimapur also host town weddings that look closer to a mainland reception, while the ritual core remains the church and the community."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Christian 87.93 percent, Hindu 8.75 percent, Muslim 2.47 percent.",
+            "NFHS-5: 5.6 percent of women aged 20 to 24 had married before 18, down from 13.4 percent. That is one of the steepest drops in the northeast."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/christian-wedding-traditions-in-india", "Christian wedding traditions"]]
+    },
+    {
+      "id": "odisha",
+      "slug": "weddings-in-odisha",
+      "name": "Odisha",
+      "kind": "state",
+      "region": "East",
+      "capital": "Bhubaneswar",
+      "languages": ["Odia", "English", "Hindi"],
+      "weddingNames": ["Bahaghara", "Bibaha"],
+      "season": "November to February. Some families also marry in the months around Raja and other local festivals, depending on the panchang.",
+      "attire": "The bride often wears a Sambalpuri, Bomkai, or other Odia silk or cotton saree. The groom wears a dhoti and kurta, or a sherwani.",
+      "food": "A wedding meal may include rice, dalma, saga, and sweets such as chhena poda or rasagola.",
+      "invitation": "Odia and English cards name the bahaghara, the lagna, and the reception.",
+      "ceremonies": ["Nirbandha", "Badua pani or turmeric", "Hathaganthi", "Saptapadi", "Reception"],
+      "religion": { "hindu": 93.63, "muslim": 2.17, "christian": 2.77, "sikh": 0.05, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 21.3, "nfhs5": 20.5, "urban": 14.5, "rural": 21.7 },
+      "seoTitle": "Odisha Wedding Traditions and Data | InvitesReady",
+      "description": "Odia bahaghara rites, attire, season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "An Odia bahaghara has its own sequence of engagement, turmeric, the joining of hands, and saptapadi, with Jagannath culture sitting in the background of many family rites.",
+      "sections": [
+        {
+          "heading": "Bahaghara rites",
+          "paragraphs": [
+            "Nirbandha is the formal engagement. The bride and groom are anointed, often with turmeric. Hathaganthi joins their hands. The couple takes saptapadi, and a reception follows in town weddings.",
+            "Coastal, western, and tribal Odisha do not share one dress or one song. Kandha, Santal, and other communities keep distinct marriage customs. Christian weddings are more visible in some western districts."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 93.63 percent, Christian 2.77 percent, Muslim 2.17 percent.",
+            "NFHS-5: 20.5 percent of women aged 20 to 24 had married before 18, down slightly from 21.3 percent. The Odisha NFHS-5 report gives a median age at first marriage of 20.2 years for women aged 25 to 29."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/east-indian-wedding-traditions", "East Indian wedding traditions"]]
+    },
+    {
+      "id": "punjab",
+      "slug": "weddings-in-punjab",
+      "name": "Punjab",
+      "kind": "state",
+      "region": "North",
+      "capital": "Chandigarh",
+      "languages": ["Punjabi", "Hindi", "English"],
+      "weddingNames": ["Anand Karaj", "Viyah", "Shaadi"],
+      "season": "November to February. Punjab is also known for large multi-day wedding weekends.",
+      "attire": "A Sikh bride may wear a lehenga or salwar kameez with a chunni for Anand Karaj. A Hindu bride often wears a lehenga. The groom wears a sherwani or achkan and a turban or sehra.",
+      "food": "A Punjabi wedding meal may include butter chicken or paneer, dal makhani, naan, and sweets. Langar follows Anand Karaj in many families.",
+      "invitation": "Cards list the maiyan, jaggo, Anand Karaj or pheras, and the reception. Punjabi and English are both used.",
+      "ceremonies": ["Roka", "Maiyan", "Jaggo", "Chooda", "Anand Karaj or pheras", "Reception"],
+      "religion": { "hindu": 38.49, "muslim": 1.93, "christian": 1.26, "sikh": 57.69, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 7.6, "nfhs5": 8.7, "urban": 8.8, "rural": 8.7 },
+      "seoTitle": "Punjab Wedding Traditions and Data | InvitesReady",
+      "description": "Punjabi Anand Karaj and Hindu wedding customs, Census religion shares, and NFHS-5 figures.",
+      "lede": "Punjab is the only large state with a Sikh majority, so Anand Karaj sits beside Hindu pheras as a central wedding rite.",
+      "sections": [
+        {
+          "heading": "Anand Karaj and the wedding weekend",
+          "paragraphs": [
+            "Anand Karaj is held in a gurdwara. The couple circles the Guru Granth Sahib as the lavan hymns are sung. Before that, families may hold maiyan, jaggo, and the chooda ceremony. Langar is served after the rite.",
+            "Hindu weddings in Punjab follow pheras, often with the same pre-wedding parties. The state's wedding industry is known for large guest lists, farmhouses, and destination weekends."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Sikh 57.69 percent, Hindu 38.49 percent, Muslim 1.93 percent, Christian 1.26 percent.",
+            "NFHS-5: 8.7 percent of women aged 20 to 24 had married before 18, up from 7.6 percent in NFHS-4. Punjab is one of four states where this figure rose, though it remains well below the national 23.3 percent."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/sikh-anand-karaj", "Sikh Anand Karaj"], ["/template/palace", "Palace template"]]
+    },
+    {
+      "id": "rajasthan",
+      "slug": "weddings-in-rajasthan",
+      "name": "Rajasthan",
+      "kind": "state",
+      "region": "North",
+      "capital": "Jaipur",
+      "languages": ["Hindi", "Rajasthani", "English"],
+      "weddingNames": ["Shaadi", "Vivah", "Byav"],
+      "season": "November to February. Palace weddings in Jaipur, Udaipur, Jodhpur, and Jaisalmer follow the same dry season.",
+      "attire": "The bride often wears a poshak or a lehenga with heavy jewellery. The groom wears a sherwani, safa, and sometimes a sword as part of the dress.",
+      "food": "A Rajasthani wedding meal may include dal baati churma, gatte, ker sangri, and sweets. Palace weddings often serve a royal banquet.",
+      "invitation": "Cards list the tilak, mehendi, sangeet, wedding, and reception. Destination invitations also name the palace or fort.",
+      "ceremonies": ["Tilak", "Pithi", "Mehendi", "Baraat", "Toran", "Pheras", "Vidaai"],
+      "religion": { "hindu": 88.49, "muslim": 9.07, "christian": 0.14, "sikh": 1.27, "jain": 0.91, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 35.4, "nfhs5": 25.4, "urban": 15.1, "rural": 28.3 },
+      "seoTitle": "Rajasthan Wedding Traditions and Data | InvitesReady",
+      "description": "Rajasthani wedding rites, palace season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Rajasthan is both a home of Rajput and Marwari wedding custom and one of India's main destination-wedding states, with palaces, forts, and a long winter season.",
+      "sections": [
+        {
+          "heading": "Toran, baraat, and pheras",
+          "paragraphs": [
+            "The groom's baraat arrives at the bride's venue, and he touches the toran before entering. Pheras follow. Marwari, Rajput, and other communities each keep extra rites around jewellery, songs, and the sending of the bride.",
+            "Jaipur, Udaipur, and Jodhpur host weddings for families from across India. Those events use Rajasthan as a stage; the rituals still follow the couple's own community."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 88.49 percent, Muslim 9.07 percent, Sikh 1.27 percent, Jain 0.91 percent.",
+            "NFHS-5: 25.4 percent of women aged 20 to 24 had married before 18, down from 35.4 percent in NFHS-4. The drop is large, but the state is still above the national 23.3 percent. Rural prevalence was 28.3 percent."
+          ]
+        }
+      ],
+      "related": [["/template/palace", "Palace template"], ["/shaadi", "Shaadi invitations"], ["/blog/destination-wedding-states", "Destination wedding states"]]
+    },
+    {
+      "id": "sikkim",
+      "slug": "weddings-in-sikkim",
+      "name": "Sikkim",
+      "kind": "state",
+      "region": "Northeast",
+      "capital": "Gangtok",
+      "languages": ["Nepali", "English", "Bhutia", "Lepcha"],
+      "weddingNames": ["Bibaha", "Buddhist marriage rites"],
+      "season": "March to May and October to December suit hill weddings. The monsoon is quieter.",
+      "attire": "Nepali Hindu brides often wear a saree. Bhutia and Lepcha brides wear community dress. Town weddings add a lehenga or gown.",
+      "food": "A feast may include rice, dal, meat or vegetables, and momo or other local dishes depending on the community.",
+      "invitation": "English and Nepali cards are common. Buddhist weddings name the monastery or the lama's blessing.",
+      "ceremonies": ["Hindu pheras in Nepali families", "Buddhist blessing", "Lepcha community rites", "Reception"],
+      "religion": { "hindu": 57.76, "muslim": 1.62, "christian": 9.91, "sikh": 0.31, "buddhist": 27.39, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 15.0, "nfhs5": 10.8, "urban": 8.5, "rural": 12.5 },
+      "seoTitle": "Sikkim Wedding Traditions and Data | InvitesReady",
+      "description": "Sikkim Hindu, Buddhist, and Lepcha wedding customs, Census religion shares, and NFHS-5 figures.",
+      "lede": "Sikkim's weddings follow Nepali Hindu, Bhutia Buddhist, and Lepcha customs, with Gangtok also hosting small destination weddings in the hills.",
+      "sections": [
+        {
+          "heading": "Three communities, three rites",
+          "paragraphs": [
+            "Nepali Hindu weddings in Sikkim follow pheras and a feast close to other Gorkha custom. Bhutia families may seek a lama's blessing and keep Buddhist marriage rites. Lepcha weddings have their own songs and clan rules.",
+            "Christian families, recorded at 9.91 percent in Census 2011, hold church weddings. The state's small size means a wedding is often a community event rather than a hotel production."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 57.76 percent, Buddhist 27.39 percent, Christian 9.91 percent.",
+            "NFHS-5: 10.8 percent of women aged 20 to 24 had married before 18, down from 15.0 percent."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/northeast-indian-wedding-traditions", "Northeast wedding traditions"]]
+    },
+    {
+      "id": "tamil-nadu",
+      "slug": "weddings-in-tamil-nadu",
+      "name": "Tamil Nadu",
+      "kind": "state",
+      "region": "South",
+      "capital": "Chennai",
+      "languages": ["Tamil", "English"],
+      "weddingNames": ["Kalyanam", "Tirumanam"],
+      "season": "January to March is strong on the coast because the northeast monsoon hits October to December. Inland dates also fill November to February.",
+      "attire": "The bride often wears a Kanjivaram silk saree. The groom wears a veshti and angavastram, or a sherwani for the reception.",
+      "food": "A wedding meal is often a banana-leaf feast: rice, sambar, rasam, kootu, poriyal, and payasam.",
+      "invitation": "Tamil and English cards name the muhurtham, which is often in the morning, and the kalyana mandapam. See the Tamil wedding invitation page for wording.",
+      "ceremonies": ["Nichayathartham", "Nalangu", "Kashi Yatra", "Oonjal", "Muhurtham and thaali", "Saptapadi", "Reception"],
+      "religion": { "hindu": 87.58, "muslim": 5.86, "christian": 6.12, "sikh": 0.02, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 16.3, "nfhs5": 12.8, "urban": 10.4, "rural": 15.2 },
+      "seoTitle": "Tamil Nadu Wedding Traditions and Data | InvitesReady",
+      "description": "Tamil kalyanam rites, Kanjivaram, muhurtham timing, Census religion shares, and NFHS-5 figures.",
+      "lede": "A Tamil kalyanam is built around a morning muhurtham, the tying of the thaali, and a banana-leaf meal, with Chettiar, Iyer, Nadar, and other communities keeping their own details.",
+      "sections": [
+        {
+          "heading": "Muhurtham, thaali, and the mandapam",
+          "paragraphs": [
+            "Nichayathartham is the engagement. Nalangu is a playful rite with the couple. On the wedding morning the groom may stage Kashi Yatra, the couple sits on the oonjal, and the thaali is tied in the muhurtham. Saptapadi follows. Guests then eat on a banana leaf.",
+            "Christian weddings in Tamil Nadu centre on the church. Muslim weddings follow nikah and a reception. Chennai, Madurai, Coimbatore, and the temple towns each have a dense mandapam culture."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 87.58 percent, Christian 6.12 percent, Muslim 5.86 percent.",
+            "NFHS-5: 12.8 percent of women aged 20 to 24 had married before 18, down from 16.3 percent. The Thiruvizha invitation template can show a Tamil wedding page in English, Tamil, or both."
+          ]
+        }
+      ],
+      "related": [["/tamil-wedding", "Tamil wedding invitations"], ["/template/thiruvizha", "Thiruvizha template"], ["/blog/south-indian-wedding-traditions", "South Indian wedding traditions"]]
+    },
+    {
+      "id": "telangana",
+      "slug": "weddings-in-telangana",
+      "name": "Telangana",
+      "kind": "state",
+      "region": "South",
+      "capital": "Hyderabad",
+      "languages": ["Telugu", "Urdu", "English"],
+      "weddingNames": ["Pelli", "nikah"],
+      "season": "November to February. Hyderabad also hosts weddings through the rest of the dry months.",
+      "attire": "A Telugu bride often wears a silk saree. A Hyderabadi Muslim bride may wear a gharara, sharara, or lehenga. Grooms wear a sherwani or a pancha.",
+      "food": "A Telugu pelli meal is close to Andhra, with rice and pappu. A Hyderabadi walima is known for biryani, haleem in season, and kebabs.",
+      "invitation": "Telugu, Urdu, and English cards are all used. Hyderabad invitations often name the nikah and the walima as separate events.",
+      "ceremonies": ["Nischitartham", "Pelli muhurtham", "Mangalya dharanam", "Nikah", "Walima"],
+      "religion": { "hindu": 85.1, "muslim": 12.69, "christian": 1.27, "sikh": 0.09, "note": "Census 2011 district totals for present Telangana, which was part of Andhra Pradesh in 2011." },
+      "marriedBefore18": { "nfhs4": 26.2, "nfhs5": 23.5, "urban": 16.7, "rural": 27.4 },
+      "seoTitle": "Telangana Wedding Traditions and Data | InvitesReady",
+      "description": "Telangana pelli and Hyderabad nikah customs, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Telangana holds a Telugu pelli culture and, in Hyderabad, one of India's best-known Muslim wedding cultures, with the nikah and the walima at the centre.",
+      "sections": [
+        {
+          "heading": "Pelli in the districts, nikah in the city",
+          "paragraphs": [
+            "A Telugu wedding in Telangana follows the same core as Andhra: jeelakarra bellam, talambralu, and the mangalsutra in the muhurtham. District weddings still fill kalyana mandapams in Warangal, Karimnagar, and Nizamabad.",
+            "Hyderabad's Deccani Muslim weddings include the nikah, often at home or in a hall, and a walima feast. Hindu, Muslim, and Christian families in the city also use large convention venues."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011 on present Telangana boundaries: Hindu about 85.10 percent, Muslim about 12.69 percent, Christian about 1.27 percent. Hyderabad city has a much higher Muslim share than the state.",
+            "NFHS-5: 23.5 percent of women aged 20 to 24 had married before 18, down from 26.2 percent, almost the same as the national 23.3 percent."
+          ]
+        }
+      ],
+      "related": [["/nikah", "Nikah invitations"], ["/template/gazal", "Gazal template"], ["/wedding", "Wedding invitations"]]
+    },
+    {
+      "id": "tripura",
+      "slug": "weddings-in-tripura",
+      "name": "Tripura",
+      "kind": "state",
+      "region": "Northeast",
+      "capital": "Agartala",
+      "languages": ["Bengali", "Kokborok", "English"],
+      "weddingNames": ["Biye", "Tripuri marriage rites"],
+      "season": "November to February.",
+      "attire": "A Bengali bride often wears a red or white-and-red saree with shankha and pola. Tripuri brides wear community dress. Grooms wear a dhoti-kurta or a sherwani.",
+      "food": "A Bengali wedding meal may include fish, rice, and sweets. Tripuri feasts follow community custom.",
+      "invitation": "Bengali and English cards are common. Kokborok may appear for Tripuri weddings.",
+      "ceremonies": ["Aiburobhat", "Gaye holud", "Saat paak", "Sindoor daan", "Tripuri community rites"],
+      "religion": { "hindu": 83.4, "muslim": 8.6, "christian": 4.35, "sikh": 0.03, "buddhist": 3.41, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 33.1, "nfhs5": 40.1, "urban": 33.7, "rural": 42.4 },
+      "seoTitle": "Tripura Wedding Traditions and Data | InvitesReady",
+      "description": "Tripura Bengali and Tripuri wedding customs, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Most weddings in Tripura follow Bengali Hindu rites, while Tripuri and other indigenous communities keep their own marriage customs.",
+      "sections": [
+        {
+          "heading": "Bengali biye and Tripuri custom",
+          "paragraphs": [
+            "A Bengali wedding in Agartala looks much like one in Kolkata: aiburobhat, gaye holud, saat paak, sindoor daan, and bou bhat. Muslim families hold a nikah.",
+            "Tripuri weddings follow clan and community rules, with Kokborok songs and dress. Buddhist Chakma and Christian communities add their own rites."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 83.40 percent, Muslim 8.60 percent, Christian 4.35 percent, Buddhist 3.41 percent.",
+            "NFHS-5: 40.1 percent of women aged 20 to 24 had married before 18, up from 33.1 percent in NFHS-4. That is the sharpest rise among states, and the third-highest NFHS-5 figure after West Bengal and Bihar."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/marriage-age-by-state", "Marriage age by state"]]
+    },
+    {
+      "id": "uttar-pradesh",
+      "slug": "weddings-in-uttar-pradesh",
+      "name": "Uttar Pradesh",
+      "kind": "state",
+      "region": "North",
+      "capital": "Lucknow",
+      "languages": ["Hindi", "Urdu", "Awadhi", "Bhojpuri", "English"],
+      "weddingNames": ["Shaadi", "Vivah", "nikah"],
+      "season": "November to February. The state hosts a very large share of India's winter weddings.",
+      "attire": "The bride often wears a lehenga or saree. The groom wears a sherwani and safa. Awadh and western UP each have their own jewellery and drape.",
+      "food": "A wedding meal may include Awadhi dishes in Lucknow, poori and kheer in many Hindu homes, and a walima spread at a Muslim wedding.",
+      "invitation": "Hindi, Urdu, and English cards list the tilak or mangni, the wedding or nikah, and the reception.",
+      "ceremonies": ["Tilak", "Haldi", "Sangeet", "Baraat", "Pheras", "Nikah", "Walima", "Vidaai"],
+      "religion": { "hindu": 79.73, "muslim": 19.26, "christian": 0.18, "sikh": 0.32, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 21.1, "nfhs5": 15.8, "urban": 9.6, "rural": 17.9 },
+      "seoTitle": "Uttar Pradesh Wedding Traditions and Data | InvitesReady",
+      "description": "Uttar Pradesh shaadi and nikah customs, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Uttar Pradesh is India's most populous state, so its wedding season is huge: Hindu pheras across the Hindi belt, and nikah and walima in cities such as Lucknow, Aligarh, and Saharanpur.",
+      "sections": [
+        {
+          "heading": "Shaadi and nikah on a large scale",
+          "paragraphs": [
+            "A Hindu wedding in UP often runs tilak, haldi, sangeet, baraat, pheras, and vidaai. Bhojpuri, Awadhi, and western UP songs differ, but the ritual spine is shared. Guest lists in towns can run to several hundred.",
+            "Muslim weddings centre on the nikah and the walima. Lucknow's wedding culture is known for Awadhi food and formal dress. Varanasi, Prayagraj, and Ayodhya also draw temple-town weddings."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 79.73 percent, Muslim 19.26 percent. Uttar Pradesh has one of the largest Muslim populations of any state.",
+            "NFHS-5: 15.8 percent of women aged 20 to 24 had married before 18, down from 21.1 percent. The UP NFHS-5 report gives a median age at first marriage of 19.7 years for women aged 25 to 29, the same as the national median."
+          ]
+        }
+      ],
+      "related": [["/shaadi", "Shaadi invitations"], ["/nikah", "Nikah invitations"], ["/template/vivah", "Vivah template"]]
+    },
+    {
+      "id": "uttarakhand",
+      "slug": "weddings-in-uttarakhand",
+      "name": "Uttarakhand",
+      "kind": "state",
+      "region": "North",
+      "capital": "Dehradun",
+      "languages": ["Hindi", "Garhwali", "Kumaoni", "English"],
+      "weddingNames": ["Shaadi", "Byah"],
+      "season": "April to June and October to November for hill venues. Winter weddings happen in Dehradun and the plains.",
+      "attire": "The bride may wear a Garhwali or Kumaoni dress with a pichora, or a lehenga. The groom wears a sherwani or a local coat.",
+      "food": "A Pahari feast may include rice, dal, and local dishes. Town weddings use a north-Indian banquet menu.",
+      "invitation": "Hindi and English cards name the wedding and, for destination events, the hill town.",
+      "ceremonies": ["Sagai", "Haldi", "Kul puja in some families", "Baraat", "Pheras", "Vidaai"],
+      "religion": { "hindu": 82.97, "muslim": 13.95, "christian": 0.37, "sikh": 2.34, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 13.8, "nfhs5": 9.8, "urban": 10.0, "rural": 9.8 },
+      "seoTitle": "Uttarakhand Wedding Traditions and Data | InvitesReady",
+      "description": "Garhwali and Kumaoni wedding customs, hill season, Census religion shares, and NFHS-5 figures.",
+      "lede": "Uttarakhand weddings keep Garhwali and Kumaoni rites in the hills and a plains-style shaadi in Dehradun, Haridwar, and the Terai.",
+      "sections": [
+        {
+          "heading": "Pahari rites and destination hills",
+          "paragraphs": [
+            "In many hill families the wedding includes worship of the family or village deity, the pichora for the bride, and songs in Garhwali or Kumaoni. The feast is for the village as much as for invited guests.",
+            "Mussoorie, Nainital, and Rishikesh host destination weddings. Haridwar also draws families who want a Ganga-side ceremony."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 82.97 percent, Muslim 13.95 percent, Sikh 2.34 percent.",
+            "NFHS-5: 9.8 percent of women aged 20 to 24 had married before 18, down from 13.8 percent."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/destination-wedding-states", "Destination wedding states"]]
+    },
+    {
+      "id": "west-bengal",
+      "slug": "weddings-in-west-bengal",
+      "name": "West Bengal",
+      "kind": "state",
+      "region": "East",
+      "capital": "Kolkata",
+      "languages": ["Bengali", "English", "Hindi", "Urdu"],
+      "weddingNames": ["Biye", "Bibaha"],
+      "season": "November to February. Kolkata's wedding season fills banquet halls and community grounds.",
+      "attire": "The bride often wears a red benarasi or tant saree with shankha, pola, and a mukut. The groom wears a dhoti and panjabi, with a topor.",
+      "food": "A Bengali wedding meal may include fish, luchi, kosha mangsho, and sweets such as mishti doi and sandesh.",
+      "invitation": "Bengali and English cards name the gaye holud, the biye, and the bou bhat.",
+      "ceremonies": ["Aiburobhat", "Gaye holud", "Dodhi mangal", "Saat paak", "Sindoor daan", "Bou bhat"],
+      "religion": { "hindu": 70.54, "muslim": 27.01, "christian": 0.72, "sikh": 0.07, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 41.6, "nfhs5": 41.6, "urban": 26.2, "rural": 48.1 },
+      "seoTitle": "West Bengal Wedding Traditions and Data | InvitesReady",
+      "description": "Bengali biye rites, attire, season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "A Bengali biye is known for gaye holud, the topor and mukut, saat paak, sindoor daan, and the bou bhat feast the next day.",
+      "sections": [
+        {
+          "heading": "From aiburobhat to bou bhat",
+          "paragraphs": [
+            "Aiburobhat is the last meal of the bride or groom before the wedding. Gaye holud sends turmeric from one house to the other. On the wedding day the bride circles the groom in saat paak, sindoor is applied, and the couple is blessed. Bou bhat is the reception meal hosted after the bride arrives at her new home.",
+            "Muslim weddings in West Bengal follow nikah and a reception, with a large guest list in Kolkata and the districts. The state's wedding look, red and white, shankha and pola, is one of the most recognisable in India."
+          ]
+        },
+        {
+          "heading": "State data",
+          "paragraphs": [
+            "Census 2011: Hindu 70.54 percent, Muslim 27.01 percent.",
+            "NFHS-5: 41.6 percent of women aged 20 to 24 had married before 18, unchanged from NFHS-4 and the highest state figure in that survey. Rural prevalence was 48.1 percent."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/nikah", "Nikah invitations"], ["/blog/marriage-age-by-state", "Marriage age by state"]]
+    },
+    {
+      "id": "andaman-and-nicobar-islands",
+      "slug": "weddings-in-andaman-and-nicobar",
+      "name": "Andaman and Nicobar Islands",
+      "kind": "ut",
+      "region": "Islands",
+      "capital": "Sri Vijaya Puram",
+      "languages": ["Hindi", "Bengali", "Tamil", "Telugu", "English"],
+      "weddingNames": ["Wedding", "community rites"],
+      "season": "November to April, outside the main monsoon.",
+      "attire": "Settler families wear the dress of their mainland community: Bengali, Tamil, Telugu, or Ranchi styles. Island destination weddings add beach dress codes.",
+      "food": "Wedding food follows the settler community, with seafood common at receptions.",
+      "invitation": "English and Hindi cards are common. Destination invitations name the island and the resort.",
+      "ceremonies": ["Rites of the settler community", "Church wedding in some families", "Beach reception"],
+      "religion": { "hindu": 69.45, "muslim": 8.52, "christian": 21.28, "sikh": 0.34, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 16.4, "nfhs5": 16.2, "urban": 17.4, "rural": 15.3 },
+      "seoTitle": "Andaman Wedding Traditions and Data | InvitesReady",
+      "description": "Andaman and Nicobar wedding customs, settler communities, Census religion shares, and NFHS-5 figures.",
+      "lede": "Weddings in the Andaman and Nicobar Islands follow the customs of settler communities from the mainland, plus indigenous island cultures and a growing beach-wedding trade.",
+      "sections": [
+        {
+          "heading": "Settler rites and island venues",
+          "paragraphs": [
+            "Bengali, Tamil, Telugu, and Ranchi families keep the wedding rites they brought from the mainland. Christian communities, including Karen settlers, hold church weddings. Nicobarese custom is distinct and not a copy of a mainland shaadi.",
+            "Resorts on the islands also host destination weddings for couples from other states."
+          ]
+        },
+        {
+          "heading": "Union territory data",
+          "paragraphs": [
+            "Census 2011: Hindu 69.45 percent, Christian 21.28 percent, Muslim 8.52 percent.",
+            "NFHS-5: 16.2 percent of women aged 20 to 24 had married before 18, almost unchanged from 16.4 percent."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/template/beach", "Beach template"]]
+    },
+    {
+      "id": "chandigarh",
+      "slug": "weddings-in-chandigarh",
+      "name": "Chandigarh",
+      "kind": "ut",
+      "region": "North",
+      "capital": "Chandigarh",
+      "languages": ["Hindi", "Punjabi", "English"],
+      "weddingNames": ["Anand Karaj", "Shaadi"],
+      "season": "November to February.",
+      "attire": "Punjabi and north-Indian wedding dress: lehenga, sherwani, turban or safa.",
+      "food": "Punjabi and multi-cuisine banquet menus.",
+      "invitation": "English, Hindi, and Punjabi cards list the wedding weekend events.",
+      "ceremonies": ["Maiyan", "Jaggo", "Anand Karaj or pheras", "Reception"],
+      "religion": { "hindu": 80.78, "muslim": 4.87, "christian": 0.83, "sikh": 13.11, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 12.7, "nfhs5": 9.7, "urban": 9.8, "rural": null },
+      "seoTitle": "Chandigarh Wedding Traditions and Data | InvitesReady",
+      "description": "Chandigarh wedding customs, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Chandigarh weddings draw on Punjab and Haryana custom, with gurdwaras, banquet halls, and a compact city calendar.",
+      "sections": [
+        {
+          "heading": "A city wedding weekend",
+          "paragraphs": [
+            "Sikh families hold Anand Karaj in the city's gurdwaras. Hindu families hold pheras and a reception. The pre-wedding sequence of maiyan, mehendi, and jaggo is common.",
+            "Because Chandigarh is the shared capital of Punjab and Haryana, guest lists often cross both states."
+          ]
+        },
+        {
+          "heading": "Union territory data",
+          "paragraphs": [
+            "Census 2011: Hindu 80.78 percent, Sikh 13.11 percent, Muslim 4.87 percent.",
+            "NFHS-5: 9.7 percent of women aged 20 to 24 had married before 18, down from 12.7 percent. The survey did not publish a rural figure for Chandigarh."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/sikh-anand-karaj", "Sikh Anand Karaj"]]
+    },
+    {
+      "id": "dadra-and-nagar-haveli-and-daman-and-diu",
+      "slug": "weddings-in-dnh-and-daman-diu",
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "kind": "ut",
+      "region": "West",
+      "capital": "Daman",
+      "languages": ["Gujarati", "Hindi", "English", "Portuguese-influenced local speech"],
+      "weddingNames": ["Lagna", "Adivasi marriage rites"],
+      "season": "November to February.",
+      "attire": "Gujarati wedding dress in many Hindu families. Warli, Dhodia, and other Adivasi brides wear community dress. Daman and Diu also keep coastal Catholic wedding dress in some families.",
+      "food": "Gujarati vegetarian meals, coastal fish dishes, and Adivasi feast food depending on the family.",
+      "invitation": "Gujarati, Hindi, and English cards are used.",
+      "ceremonies": ["Gujarati lagna rites", "Adivasi community marriage", "Church wedding in some Catholic families"],
+      "religion": { "hindu": 92.51, "muslim": 5.49, "christian": 1.35, "sikh": 0.07, "note": "Census 2011 combined figures for the two former union territories." },
+      "marriedBefore18": { "nfhs4": 26.8, "nfhs5": 26.4, "urban": 26.7, "rural": 26.2 },
+      "seoTitle": "Daman, Diu and DNH Wedding Data | InvitesReady",
+      "description": "Wedding customs in Dadra and Nagar Haveli and Daman and Diu, with Census and NFHS-5 figures.",
+      "lede": "This union territory joins Gujarati lagna custom, Adivasi marriage rites, and a smaller coastal Catholic tradition from the former Portuguese enclaves.",
+      "sections": [
+        {
+          "heading": "Three local wedding cultures",
+          "paragraphs": [
+            "Silvassa and nearby villages have a large Adivasi population, including Warli and Dhodia communities, with marriage feasts tied to the village. Daman and Diu add Gujarati Hindu weddings and some Catholic church weddings.",
+            "The territory was formed in 2020 by merging Dadra and Nagar Haveli with Daman and Diu, so older data is often published for the two units separately."
+          ]
+        },
+        {
+          "heading": "Union territory data",
+          "paragraphs": [
+            "Census 2011 combined: Hindu 92.51 percent, Muslim 5.49 percent, Christian 1.35 percent.",
+            "NFHS-5: 26.4 percent of women aged 20 to 24 had married before 18. NFHS-4 for Dadra and Nagar Haveli alone was 26.8 percent. The figure is above the national 23.3 percent."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/west-indian-wedding-traditions", "West Indian wedding traditions"]]
+    },
+    {
+      "id": "delhi",
+      "slug": "weddings-in-delhi",
+      "name": "Delhi",
+      "kind": "ut",
+      "region": "North",
+      "capital": "New Delhi",
+      "languages": ["Hindi", "Punjabi", "Urdu", "English"],
+      "weddingNames": ["Shaadi", "Anand Karaj", "nikah"],
+      "season": "November to February. Industry estimates for the 2026 winter season put Delhi-NCR at about 5 lakh weddings.",
+      "attire": "Lehenga and sherwani dominate hotel weddings. Community dress still appears for Anand Karaj, nikah, and south-Indian families living in the city.",
+      "food": "Banquet menus are multi-cuisine. Community weddings still serve Punjabi, Mughlai, or regional meals.",
+      "invitation": "English and Hindi cards list the engagement, mehendi, sangeet, wedding, and reception. Farmhouse and hotel names matter to guests.",
+      "ceremonies": ["Roka", "Mehendi", "Sangeet", "Pheras, Anand Karaj, or nikah", "Reception"],
+      "religion": { "hindu": 81.68, "muslim": 12.86, "christian": 0.87, "sikh": 3.4, "jain": 0.99, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 14.3, "nfhs5": 9.9, "urban": 9.8, "rural": 11.4 },
+      "seoTitle": "Delhi Wedding Traditions and Data | InvitesReady",
+      "description": "Delhi wedding customs, banquet season, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Delhi weddings are cosmopolitan: Punjabi, Hindu, Muslim, Jain, and migrant communities from every state, usually staged in banquet halls and farmhouses.",
+      "sections": [
+        {
+          "heading": "A city of every Indian wedding",
+          "paragraphs": [
+            "A Delhi wedding weekend often includes mehendi, sangeet, the main rite, and a reception. The rite itself follows the family's community: pheras, Anand Karaj, nikah, or a south-Indian muhurtham.",
+            "Trade estimates for the 21 November to 15 December 2026 season put Delhi-NCR at about 5 lakh weddings and ₹2.5 lakh crore of related business. Those are industry projections, not Census counts."
+          ]
+        },
+        {
+          "heading": "Union territory data",
+          "paragraphs": [
+            "Census 2011: Hindu 81.68 percent, Muslim 12.86 percent, Sikh 3.40 percent, Jain 0.99 percent.",
+            "NFHS-5: 9.9 percent of women aged 20 to 24 had married before 18, down from 14.3 percent."
+          ]
+        }
+      ],
+      "related": [["/shaadi", "Shaadi invitations"], ["/nikah", "Nikah invitations"], ["/wedding", "Wedding invitations"]]
+    },
+    {
+      "id": "jammu-and-kashmir",
+      "slug": "weddings-in-jammu-and-kashmir",
+      "name": "Jammu and Kashmir",
+      "kind": "ut",
+      "region": "North",
+      "capital": "Srinagar and Jammu",
+      "languages": ["Kashmiri", "Dogri", "Urdu", "Hindi", "English"],
+      "weddingNames": ["Nikah", "Kashmiri wedding", "Dogri wedding"],
+      "season": "April to October is easier for travel. Winter weddings happen, especially in Jammu.",
+      "attire": "A Kashmiri bride may wear a pheran-related festive dress or a lehenga. A Dogra bride often wears a saree or lehenga. Grooms wear a sherwani or local dress.",
+      "food": "A Kashmiri wedding is known for the wazwan, a multi-course meat feast. Jammu weddings often serve Dogra and north-Indian dishes.",
+      "invitation": "Urdu, Kashmiri, Dogri, Hindi, and English all appear. Cards name the nikah or the pheras and the feast.",
+      "ceremonies": ["Nikah", "Wazwan", "Dogri pheras", "Kashmiri Pandit wedding rites"],
+      "religion": { "hindu": 28.44, "muslim": 68.31, "christian": 0.28, "sikh": 1.87, "buddhist": 0.9, "note": "Census 2011 for the former state of Jammu and Kashmir, which then included Ladakh." },
+      "marriedBefore18": { "nfhs4": 8.7, "nfhs5": 4.5, "urban": 2.0, "rural": 5.3 },
+      "seoTitle": "Jammu and Kashmir Wedding Traditions | InvitesReady",
+      "description": "Kashmiri and Dogra wedding customs, wazwan, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Jammu and Kashmir holds Kashmiri Muslim weddings with the wazwan, Dogra Hindu weddings in Jammu, and Kashmiri Pandit rites, each with its own dress and meal.",
+      "sections": [
+        {
+          "heading": "Wazwan, Dogra pheras, and Pandit rites",
+          "paragraphs": [
+            "A Kashmiri Muslim wedding centres on the nikah and the wazwan, served on a large platter to seated guests. Songs and the sending of the bride follow local custom.",
+            "In Jammu, Dogra Hindu weddings follow pheras and a north-Indian sequence. Kashmiri Pandit weddings keep a distinct ritual, including the livun and other family rites, often now held outside the Valley as well as in it."
+          ]
+        },
+        {
+          "heading": "Union territory data",
+          "paragraphs": [
+            "Census 2011, on the former state that included Ladakh: Muslim 68.31 percent, Hindu 28.44 percent, Sikh 1.87 percent. Ladakh became a separate union territory in 2019.",
+            "NFHS-5 for the present Jammu and Kashmir union territory: 4.5 percent of women aged 20 to 24 had married before 18, down from 8.7 percent. That is among the lowest figures in India."
+          ]
+        }
+      ],
+      "related": [["/nikah", "Nikah invitations"], ["/wedding", "Wedding invitations"], ["/blog/muslim-wedding-traditions-in-india", "Muslim wedding traditions"]]
+    },
+    {
+      "id": "ladakh",
+      "slug": "weddings-in-ladakh",
+      "name": "Ladakh",
+      "kind": "ut",
+      "region": "North",
+      "capital": "Leh",
+      "languages": ["Ladakhi", "Hindi", "English", "Urdu"],
+      "weddingNames": ["Ladakhi marriage", "nikah"],
+      "season": "June to September, when roads and weather are more reliable. Winter weddings are local and smaller.",
+      "attire": "A Ladakhi bride may wear a perak headdress and goncha. Muslim brides in Kargil wear festive local dress. Town weddings add a lehenga or suit.",
+      "food": "A feast may include skyu, momo, butter tea, and meat dishes. Muslim weddings in Kargil follow local Balti and Purig custom.",
+      "invitation": "English and local languages. Destination invitations name Leh or the village.",
+      "ceremonies": ["Buddhist blessing in Leh", "Community feast", "Nikah in Kargil"],
+      "religion": { "hindu": 12.11, "muslim": 46.41, "christian": 0.46, "sikh": 0.83, "buddhist": 39.65, "note": "Census 2011 district totals for present Ladakh, which was part of Jammu and Kashmir in 2011." },
+      "marriedBefore18": { "nfhs4": 4.9, "nfhs5": 2.5, "urban": 0.0, "rural": 3.1 },
+      "seoTitle": "Ladakh Wedding Traditions and Data | InvitesReady",
+      "description": "Ladakhi Buddhist and Muslim wedding customs, Census religion shares, and NFHS-5 figures.",
+      "lede": "Ladakh's weddings follow Buddhist custom in much of Leh and Muslim custom in much of Kargil, with a short summer season for travel.",
+      "sections": [
+        {
+          "heading": "Leh and Kargil",
+          "paragraphs": [
+            "A Buddhist Ladakhi wedding may include a lama's blessing, the perak for the bride, and a village feast. Polyandry was historically practised in some families; it is now rare.",
+            "Kargil's weddings are largely Muslim, with a nikah and a community meal. Leh town also hosts destination weddings for couples from the plains in summer."
+          ]
+        },
+        {
+          "heading": "Union territory data",
+          "paragraphs": [
+            "Census 2011 on present Ladakh: Muslim 46.41 percent, Buddhist 39.65 percent, Hindu 12.11 percent.",
+            "NFHS-5: 2.5 percent of women aged 20 to 24 had married before 18, down from 4.9 percent. That is the second-lowest figure after Lakshadweep. Sample sizes in small union territories need cautious reading."
+          ]
+        }
+      ],
+      "related": [["/wedding", "Wedding invitations"], ["/blog/destination-wedding-states", "Destination wedding states"]]
+    },
+    {
+      "id": "lakshadweep",
+      "slug": "weddings-in-lakshadweep",
+      "name": "Lakshadweep",
+      "kind": "ut",
+      "region": "Islands",
+      "capital": "Kavaratti",
+      "languages": ["Malayalam", "Jeseri", "English"],
+      "weddingNames": ["Nikah", "Kalyanam"],
+      "season": "October to May, outside the main monsoon.",
+      "attire": "Festive island dress, often with a Malayali influence. Brides wear sarees or local festive clothes for the nikah and the feast.",
+      "food": "A wedding feast may include rice, fish, and island dishes, with sweets.",
+      "invitation": "Malayalam and English. Guest lists are island-wide rather than city-wide.",
+      "ceremonies": ["Nikah", "Family feast", "Community gathering"],
+      "religion": { "hindu": 2.77, "muslim": 96.58, "christian": 0.49, "sikh": 0.01, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 1.9, "nfhs5": 1.3, "urban": 1.9, "rural": 0.0 },
+      "seoTitle": "Lakshadweep Wedding Traditions and Data | InvitesReady",
+      "description": "Lakshadweep nikah customs, Census religion shares, and NFHS-5 marriage-age figures.",
+      "lede": "Lakshadweep is India's most Muslim union territory by Census share, so the nikah and a community feast are the usual wedding form.",
+      "sections": [
+        {
+          "heading": "Island nikah",
+          "paragraphs": [
+            "A wedding on the islands is a community event. The nikah is followed by a meal that can include a large share of the island's households. Custom has a Malayali Muslim flavour, with Jeseri spoken alongside Malayalam.",
+            "Travel to the islands is regulated, so destination weddings are rare compared with Goa or the Andamans."
+          ]
+        },
+        {
+          "heading": "Union territory data",
+          "paragraphs": [
+            "Census 2011: Muslim 96.58 percent, Hindu 2.77 percent.",
+            "NFHS-5: 1.3 percent of women aged 20 to 24 had married before 18, the lowest figure in India. The sample is small, so the number should be read with care."
+          ]
+        }
+      ],
+      "related": [["/nikah", "Nikah invitations"], ["/blog/muslim-wedding-traditions-in-india", "Muslim wedding traditions"]]
+    },
+    {
+      "id": "puducherry",
+      "slug": "weddings-in-puducherry",
+      "name": "Puducherry",
+      "kind": "ut",
+      "region": "South",
+      "capital": "Puducherry",
+      "languages": ["Tamil", "French", "English", "Malayalam", "Telugu"],
+      "weddingNames": ["Kalyanam", "church wedding"],
+      "season": "January to March on the coast, similar to Tamil Nadu.",
+      "attire": "Tamil wedding dress is common: silk saree and veshti. Christian brides may wear a white saree or gown. French-era Catholic families keep church wedding dress.",
+      "food": "Tamil banana-leaf meals, and French-influenced dishes at some receptions.",
+      "invitation": "Tamil, English, and sometimes French. Cards name the temple, church, or hall.",
+      "ceremonies": ["Tamil muhurtham", "Church wedding", "Reception"],
+      "religion": { "hindu": 87.3, "muslim": 6.05, "christian": 6.29, "sikh": 0.02, "note": "Census 2011." },
+      "marriedBefore18": { "nfhs4": 10.7, "nfhs5": 6.5, "urban": 8.6, "rural": 1.0 },
+      "seoTitle": "Puducherry Wedding Traditions and Data | InvitesReady",
+      "description": "Puducherry Tamil and Christian wedding customs, Census religion shares, and NFHS-5 figures.",
+      "lede": "Puducherry weddings are mostly Tamil in form, with a Christian church tradition shaped by the territory's French past, and smaller Malayalam and Telugu communities in Mahe and Yanam.",
+      "sections": [
+        {
+          "heading": "Tamil rites and a coastal church",
+          "paragraphs": [
+            "A Hindu wedding in Puducherry follows the Tamil muhurtham, thaali, and banana-leaf meal. Catholic families hold a church wedding, sometimes with a reception in the French Quarter or a beach hotel.",
+            "The union territory also includes Karaikal, Mahe, and Yanam, so a wedding may follow Tamil, Malayalam, or Telugu custom depending on the enclave."
+          ]
+        },
+        {
+          "heading": "Union territory data",
+          "paragraphs": [
+            "Census 2011: Hindu 87.30 percent, Christian 6.29 percent, Muslim 6.05 percent.",
+            "NFHS-5: 6.5 percent of women aged 20 to 24 had married before 18, down from 10.7 percent."
+          ]
+        }
+      ],
+      "related": [["/tamil-wedding", "Tamil wedding invitations"], ["/template/thiruvizha", "Thiruvizha template"]]
+    }
+  ]
+}

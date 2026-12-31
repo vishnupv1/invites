@@ -19,6 +19,10 @@
     "/guides": {
       "title": "Wedding Invitation Guides | InvitesReady",
       "description": "Guides for digital wedding invitations, WhatsApp sharing, and collecting RSVPs."
+    },
+    "/blog": {
+      "title": "Indian Wedding Blog: State Traditions and Data | InvitesReady",
+      "description": "State-by-state notes on Indian wedding rites, seasons, Census religion shares, and NFHS-5 marriage-age figures."
     }
   },
   "categories": {

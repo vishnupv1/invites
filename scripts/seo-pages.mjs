@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { parseGuide } from "../src/lib/guide-markdown.mjs";
+import { parseArticle } from "../src/lib/blog-markdown.mjs";
 import { generatedTemplateSeo } from "../src/lib/template-seo.mjs";
 import { templateFacts } from "../src/lib/template-facts.mjs";
 import { writeShareImages } from "./og-images.mjs";
@@ -17,6 +18,7 @@ const legalPages = JSON.parse(fs.readFileSync(path.join(root, "src/data/legal-pa
 const phrases = JSON.parse(fs.readFileSync(path.join(root, "src/data/template-phrases.json"), "utf8"));
 const occasionContent = JSON.parse(fs.readFileSync(path.join(root, "src/data/occasion-content.json"), "utf8"));
 const pageCopy = JSON.parse(fs.readFileSync(path.join(root, "src/data/page-copy.json"), "utf8"));
+const weddingStates = JSON.parse(fs.readFileSync(path.join(root, "src/data/wedding-states.json"), "utf8"));
 const templateMeta = JSON.parse(fs.readFileSync(path.join(root, "src/data/template-meta.json"), "utf8"));
 const HOME_DESCRIPTION = seoCopy.pages["/"].description;
 const CONTACT_EMAIL = "invitesreadyforyou@gmail.com";
@@ -31,6 +33,7 @@ const STATIC = [
   ["/occasions", seoCopy.pages["/occasions"].title, seoCopy.pages["/occasions"].description, HOME_IMAGE, "Invitations for every celebration"],
   ["/pricing", seoCopy.pages["/pricing"].title, seoCopy.pages["/pricing"].description, HOME_IMAGE, "Pay once, only when you publish"],
   ["/guides", seoCopy.pages["/guides"].title, seoCopy.pages["/guides"].description, HOME_IMAGE, "Wedding invitation guides"],
+  ["/blog", seoCopy.pages["/blog"].title, seoCopy.pages["/blog"].description, HOME_IMAGE, "Wedding notes by state"],
   ["/browse", seoCopy.pages["/browse"].title, seoCopy.pages["/browse"].description, BROWSE_IMAGE, "All invitation templates"],
   ["/privacy", "Privacy policy | InvitesReady", "How InvitesReady collects, uses, and stores account details, invitation content, guest replies, and payments.", HOME_IMAGE],
   ["/terms", "Terms of use | InvitesReady", "The terms for creating an account, designing an invitation, and buying a template on InvitesReady.", HOME_IMAGE],
@@ -112,6 +115,7 @@ const SITE_LINKS = [
   ["/features", "Features"],
   ["/faq", "Questions"],
   ["/occasions", "Celebrations"],
+  ["/blog", "Blog"],
   ["/pricing", "Pricing"],
   ["/contact", "Contact"],
 ];
@@ -292,6 +296,7 @@ function staticLastmod(pathname) {
   if (pathname === "/occasions") return gitDay(path.join(root, "src/data/seo-copy.json"));
   if (pathname === "/pricing") return gitDay(path.join(root, "src/pages/Pricing.tsx"));
   if (pathname === "/guides") return gitDay(path.join(root, "src/data/page-copy.json"));
+  if (pathname === "/blog") return gitDay(path.join(root, "src/data/page-copy.json"));
   return null;
 }
 
@@ -304,6 +309,19 @@ function readGuides() {
       const guide = parseGuide(name.replace(/\.md$/, ""), fs.readFileSync(file, "utf8"));
       guide.file = file;
       return guide;
+    })
+    .sort((a, b) => a.title.localeCompare(b.title));
+}
+
+function readBlogPosts() {
+  const dir = path.join(root, "content/blog");
+  return fs.readdirSync(dir)
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => {
+      const file = path.join(dir, name);
+      const post = parseArticle(name.replace(/\.md$/, ""), fs.readFileSync(file, "utf8"), "/blog");
+      post.file = file;
+      return post;
     })
     .sort((a, b) => a.title.localeCompare(b.title));
 }
@@ -326,6 +344,75 @@ function guideHtml(guide) {
     if (block.type === "ul") return `<ul>${block.items.map((item) => `<li>${renderParts(item)}</li>`).join("")}</ul>`;
     return `<p>${renderParts(block.parts)}</p>`;
   }).join("");
+}
+
+function articleHtml(article) {
+  return article.blocks.map((block) => {
+    if (block.type === "h2") return `<h2>${escapeText(block.text)}</h2>`;
+    if (block.type === "h3") return `<h3>${escapeText(block.text)}</h3>`;
+    if (block.type === "ul") return `<ul>${block.items.map((item) => `<li>${renderParts(item)}</li>`).join("")}</ul>`;
+    if (block.type === "ol") return `<ol>${block.items.map((item) => `<li>${renderParts(item)}</li>`).join("")}</ol>`;
+    if (block.type === "table") {
+      const head = `<tr>${block.headers.map((cell) => `<th>${renderParts(cell)}</th>`).join("")}</tr>`;
+      const body = block.rows.map((row) => `<tr>${row.map((cell) => `<td>${renderParts(cell)}</td>`).join("")}</tr>`).join("");
+      return `<table>${head}${body}</table>`;
+    }
+    return `<p>${renderParts(block.parts)}</p>`;
+  }).join("");
+}
+
+function placeHtml(place) {
+  const religion = [
+    `Hindu ${place.religion.hindu}%`,
+    `Muslim ${place.religion.muslim}%`,
+    `Christian ${place.religion.christian}%`,
+    place.religion.sikh != null ? `Sikh ${place.religion.sikh}%` : "",
+    place.religion.buddhist != null ? `Buddhist ${place.religion.buddhist}%` : "",
+    place.religion.jain != null ? `Jain ${place.religion.jain}%` : "",
+    place.religion.other != null ? `Other ${place.religion.other}%` : "",
+  ].filter(Boolean).join(" · ");
+  const rural = place.marriedBefore18.rural == null ? "—" : `${place.marriedBefore18.rural}%`;
+  return [
+    `<p>${escapeText(place.lede)}</p>`,
+    `<p>${escapeText(place.kind === "ut" ? "Union territory" : "State")} · ${escapeText(place.region)} · Capital: ${escapeText(place.capital)}</p>`,
+    `<p>Languages: ${escapeText(place.languages.join(", "))}</p>`,
+    `<p>Wedding names: ${escapeText(place.weddingNames.join(", "))}</p>`,
+    `<p>Season: ${escapeText(place.season)}</p>`,
+    "<h2>Census 2011 religion</h2>",
+    `<p>${escapeText(religion)}</p>`,
+    `<p>${escapeText(place.religion.note)}</p>`,
+    "<h2>NFHS-5 marriage before 18</h2>",
+    `<p>Women aged 20 to 24: ${place.marriedBefore18.nfhs5}% in NFHS-5, ${place.marriedBefore18.nfhs4}% in NFHS-4. Urban ${place.marriedBefore18.urban}%, rural ${rural}. The national NFHS-5 figure is ${weddingStates.india.marriedBefore18.nfhs5}%.</p>`,
+    "<h2>Ceremonies</h2>",
+    `<ul>${place.ceremonies.map((item) => `<li>${escapeText(item)}</li>`).join("")}</ul>`,
+    "<h2>Attire, food, and the invitation</h2>",
+    `<p>${escapeText(place.attire)}</p>`,
+    `<p>${escapeText(place.food)}</p>`,
+    `<p>${escapeText(place.invitation)}</p>`,
+    ...place.sections.flatMap((section) => [
+      `<h2>${escapeText(section.heading)}</h2>`,
+      ...section.paragraphs.map((paragraph) => `<p>${escapeText(paragraph)}</p>`),
+    ]),
+    "<h2>Related</h2>",
+    linkList([...place.related, ["/blog/indian-weddings-by-state", "Indian weddings by state"], ["/blog", "All wedding notes"]]),
+    `<p>${escapeText(weddingStates.sources.census)} ${escapeText(weddingStates.sources.nfhs)} ${escapeText(weddingStates.sources.law)}</p>`,
+  ].join("");
+}
+
+function blogIndexHtml() {
+  const posts = readBlogPosts().filter((post) => post.index);
+  const rows = weddingStates.places.map((place) => (
+    `<tr><td><a href="/blog/${escapeAttr(place.slug)}">${escapeText(place.name)}</a></td><td>${escapeText(place.region)}</td><td>${place.religion.hindu}%</td><td>${place.religion.muslim}%</td><td>${place.religion.christian}%</td><td>${place.marriedBefore18.nfhs5}%</td></tr>`
+  )).join("");
+  return [
+    prose("blog"),
+    "<h2>Articles</h2>",
+    linkList(posts.map((post) => [post.path, post.title])),
+    "<h2>State and union territory data</h2>",
+    `<p>Religion shares are from Census 2011. The last column is NFHS-5 (2019-21): women aged 20 to 24 married before 18. India overall was ${weddingStates.india.marriedBefore18.nfhs5} percent.</p>`,
+    `<table><tr><th>Place</th><th>Region</th><th>Hindu</th><th>Muslim</th><th>Christian</th><th>Married before 18</th></tr>${rows}</table>`,
+    `<p>${escapeText(weddingStates.sources.census)} ${escapeText(weddingStates.sources.nfhs)} ${escapeText(weddingStates.sources.law)}</p>`,
+  ].join("");
 }
 
 function lineFor(template) {
@@ -368,6 +455,20 @@ function bodyFor(page, templates, events) {
     ]));
   } else if (page.path === "/guides") {
     parts.push(breadcrumb([{ href: "/", label: "Home" }, { label: "Guides" }]));
+  } else if (page.post) {
+    parts.push(breadcrumb([
+      { href: "/", label: "Home" },
+      { href: "/blog", label: "Blog" },
+      { label: page.post.title },
+    ]));
+  } else if (page.place) {
+    parts.push(breadcrumb([
+      { href: "/", label: "Home" },
+      { href: "/blog", label: "Blog" },
+      { label: page.place.name },
+    ]));
+  } else if (page.path === "/blog") {
+    parts.push(breadcrumb([{ href: "/", label: "Home" }, { label: "Blog" }]));
   }
   parts.push(`<h1>${escapeText(heading)}</h1>`, `<p>${escapeText(page.description)}</p>`);
   if (page.lead && page.lead !== page.description) parts.push(`<p>${escapeText(page.lead)}</p>`);
@@ -421,6 +522,13 @@ function bodyFor(page, templates, events) {
   } else if (page.guide) {
     parts.push(`<p>${escapeText(page.guide.author)} · <time datetime="${escapeAttr(page.guide.date)}">${escapeText(page.guide.date)}</time></p>`);
     parts.push(guideHtml(page.guide));
+  } else if (page.path === "/blog") {
+    parts.push(blogIndexHtml());
+  } else if (page.post) {
+    parts.push(`<p>${escapeText(page.post.author)} · <time datetime="${escapeAttr(page.post.date)}">${escapeText(page.post.date)}</time></p>`);
+    parts.push(articleHtml(page.post));
+  } else if (page.place) {
+    parts.push(placeHtml(page.place));
   }
   if (page.path === "/" || page.path === "/how") {
     parts.push(
@@ -570,6 +678,61 @@ function graphFor(page, templates) {
       { href: "/", label: "Home" },
       { href: "/guides", label: "Guides" },
     ]));
+  } else if (page.post) {
+    graph.push({
+      "@type": "Article",
+      headline: page.post.title,
+      description: page.post.description,
+      datePublished: page.post.date,
+      dateModified: page.post.date,
+      author: { "@type": "Organization", name: page.post.author },
+      publisher: {
+        "@type": "Organization",
+        name: "InvitesReady",
+        logo: { "@type": "ImageObject", url: `${SITE}/brand/logo-mark.png` },
+      },
+      mainEntityOfPage: `${SITE}${page.post.path}`,
+    });
+    graph.push(breadcrumbList([
+      { href: "/", label: "Home" },
+      { href: "/blog", label: "Blog" },
+      { href: page.post.path, label: page.post.title },
+    ]));
+  } else if (page.place) {
+    graph.push({
+      "@type": "Article",
+      headline: `Weddings in ${page.place.name}`,
+      description: page.place.description,
+      datePublished: weddingStates.updated,
+      dateModified: weddingStates.updated,
+      author: { "@type": "Organization", name: "InvitesReady" },
+      publisher: {
+        "@type": "Organization",
+        name: "InvitesReady",
+        logo: { "@type": "ImageObject", url: `${SITE}/brand/logo-mark.png` },
+      },
+      mainEntityOfPage: `${SITE}/blog/${page.place.slug}`,
+    });
+    graph.push(breadcrumbList([
+      { href: "/", label: "Home" },
+      { href: "/blog", label: "Blog" },
+      { href: `/blog/${page.place.slug}`, label: page.place.name },
+    ]));
+  } else if (page.path === "/blog") {
+    graph.push(breadcrumbList([
+      { href: "/", label: "Home" },
+      { href: "/blog", label: "Blog" },
+    ]));
+    graph.push({
+      "@type": "ItemList",
+      name: "Indian wedding notes by state",
+      itemListElement: weddingStates.places.map((place, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${SITE}/blog/${place.slug}`,
+        name: place.name,
+      })),
+    });
   } else if (page.event) {
     const matches = templates.filter((template) => template.events.includes(page.event.id));
     graph.push({
@@ -706,6 +869,30 @@ function pages(templates, events) {
       lastmod: gitDay(guide.file),
     });
   }
+  for (const post of readBlogPosts().filter((item) => item.index)) {
+    list.push({
+      path: post.path,
+      title: post.seoTitle,
+      heading: post.title,
+      description: post.description,
+      image: HOME_IMAGE,
+      post,
+      index: post.index,
+      lastmod: gitDay(post.file),
+    });
+  }
+  for (const place of weddingStates.places) {
+    list.push({
+      path: `/blog/${place.slug}`,
+      title: place.seoTitle,
+      heading: `Weddings in ${place.name}`,
+      description: place.description,
+      image: HOME_IMAGE,
+      place,
+      index: true,
+      lastmod: weddingStates.updated,
+    });
+  }
   for (const topic of seoCopy.topics) {
     list.push({
       path: topic.path,
@@ -840,7 +1027,7 @@ function wordCount(text) {
   return String(text).split(/\s+/).filter(Boolean).length;
 }
 
-for (const id of ["how", "features", "guides"]) {
+for (const id of ["how", "features", "guides", "blog"]) {
   const count = wordCount(pageCopy[id].join(" "));
   if (count < 200) throw new Error(`SEO: /${id} copy is ${count} words`);
 }

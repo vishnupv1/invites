@@ -8,6 +8,7 @@ const SITE = [
   ["/pricing", "Pricing"],
   ["/faq", "Questions"],
   ["/occasions", "Celebrations"],
+  ["/blog", "Blog"],
   ["/feedback", "Feedback"],
   ["/contact", "Contact"],
   ["/privacy", "Privacy"],
