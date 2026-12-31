@@ -22,7 +22,10 @@
     { "source": "/griha-pravesh", "destination": "/housewarming", "permanent": true },
     { "source": "/c/:id", "destination": "/occasions", "permanent": true },
     { "source": "/template/baptism", "destination": "/template/baptism2", "permanent": true },
-    { "source": "/open/baptism", "destination": "/open/baptism2", "permanent": true }
+    { "source": "/browse/baptism", "destination": "/template/baptism2", "permanent": true },
+    { "source": "/open/baptism", "destination": "/open/baptism2", "permanent": true },
+    { "source": "/template/pastal", "destination": "/browse", "permanent": true },
+    { "source": "/browse/pastal", "destination": "/browse", "permanent": true }
   ],
   "headers": [
     {
